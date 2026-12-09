@@ -19,3 +19,7 @@ Thumbs.db
 
 # Raw personal data — only anonymised evidence goes in the repo
 evidence/raw/
+
+.taste-skill/
+.playwright-cli/
+shots/

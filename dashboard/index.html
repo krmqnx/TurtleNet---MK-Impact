@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TurtleNet · Al Dhafra Marine Monitoring (prototype)</title>
 <link rel="icon" href="assets/icon.png">
+<meta name="theme-color" content="#072a4c">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <aside class="nav">
   <a class="brand" href="../"><img src="assets/icon.png" alt=""><div><b>TurtleNet</b><span>Guardian of Al Dhafra</span></div></a>
-  <button class="nv active" data-view="overview"><i>◎</i>Overview</button>
-  <button class="nv" data-view="sound"><i>∿</i>Sound Lab <em>live AI</em></button>
-  <button class="nv" data-view="pods"><i>⬡</i>Turtle pods</button>
-  <button class="nv" data-view="energy"><i>☀</i>Energy</button>
-  <button class="nv" data-view="test"><i>✓</i>User test</button>
-  <button class="nv" data-view="about"><i>i</i>About</button>
+  <button class="nv active" data-view="overview"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></i>Overview</button>
+  <button class="nv" data-view="sound"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l2-6 3 12 3-9 2 6 2-3h5"/></svg></i>Sound Lab <em>live AI</em></button>
+  <button class="nv" data-view="pods"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/></svg></i>Turtle pods</button>
+  <button class="nv" data-view="energy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></i>Energy</button>
+  <button class="nv" data-view="test"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></i>User test</button>
+  <button class="nv" data-view="about"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.5"/></svg></i>About</button>
   <div class="navfoot">
     <div class="proto">Student hackathon prototype</div>
     <p>Sound Lab analyses real audio in your browser. Sensor readings, pods and alerts elsewhere are <b>simulated</b> for the demo.</p>
@@ -45,7 +46,7 @@
   <section class="view active" id="v-overview">
     <div class="kpis" id="kpis"></div>
     <div class="ovgrid">
-      <div class="card mapcard"><div class="ch"><b>Marawah &amp; Al Yasat reserves</b><span class="muted small">Reserve outlines are approximate</span></div><div id="map"></div></div>
+      <div class="card dark mapcard"><div class="ch"><b>Marawah &amp; Al Yasat reserves</b><span class="muted small">Reserve outlines are approximate</span></div><div id="map"></div></div>
       <div class="card alerts"><div class="ch"><b>Alerts</b><span class="legend"><i class="l y"></i>Watch <i class="l o"></i>Likely <i class="l r"></i>Confirmed</span></div><div id="alertList" class="alist"></div></div>
     </div>
     <div class="card"><div class="ch"><b>Live event log</b><span class="muted">updates every 5 s</span></div><div id="log" class="log"></div></div>
@@ -65,7 +66,7 @@
         <audio id="player" controls></audio>
         <div class="muted small" id="srcinfo"></div>
       </div>
-      <div class="card result" id="result">
+      <div class="card dark result" id="result">
         <div class="ch"><b>What the AI hears</b></div>
         <div class="rlabel" id="rlabel">Waiting for a sound…</div>
         <div class="rconf"><div class="bar"><div id="rbar"></div></div><span id="rconf"></span></div>
@@ -74,7 +75,7 @@
         <button class="btn p" id="sendDet" disabled>Send to alerts as Pod A2</button>
       </div>
     </div>
-    <div class="card"><div class="ch"><b>Spectrogram</b><span class="muted small">Time runs left to right, pitch goes up. Engines sit in 50–1000 Hz, dolphin whistles in 5–20 kHz.</span></div><canvas id="spec" height="300"></canvas></div>
+    <div class="card dark"><div class="ch"><b>Spectrogram</b><span class="muted small">Time runs left to right, pitch goes up. Engines sit in 50–1000 Hz, dolphin whistles in 5–20 kHz.</span></div><canvas id="spec" height="300"></canvas></div>
     <div class="card how"><b>How it works</b><p>The clip is split into short windows and turned into a frequency spectrum (FFT). Boat engines and propellers put most of their energy below 1 kHz with steady tonal lines. Dolphin whistles are narrow, sweeping tones between 5 and 20 kHz. The classifier measures both patterns and gives a label with a confidence. It runs fully in the browser; nothing is uploaded.</p></div>
   </section>
 
@@ -82,7 +83,7 @@
   <section class="view" id="v-pods">
     <div class="podsel" id="buoySel"></div>
     <div class="podgrid">
-      <div class="card tether"><div class="ch"><b>Pod positions</b><span class="muted small">40 m tether, each pod roams within ~35 m</span></div><svg id="radar" viewBox="-110 -110 220 220"></svg>
+      <div class="card dark tether"><div class="ch"><b>Pod positions</b><span class="muted small">40 m tether, each pod roams within ~35 m</span></div><svg id="radar" viewBox="-110 -110 220 220"></svg>
         <div class="muted small">Hydrophone listening range: engines ~1–3 km, dolphins ~0.5–1 km (depends on sea noise).</div></div>
       <div class="podcards" id="podCards"></div>
     </div>
@@ -91,7 +92,7 @@
   <!-- ENERGY -->
   <section class="view" id="v-energy">
     <div class="kpis" id="ekpis"></div>
-    <div class="card"><div class="ch"><b>Buoy energy today</b><span class="muted">300 W panel · ~1,200 Wh/day design value · LiFePO4 1,000 Wh</span></div><canvas id="echart" height="280"></canvas></div>
+    <div class="card dark"><div class="ch"><b>Buoy energy today</b><span class="muted">300 W panel · ~1,200 Wh/day design value · LiFePO4 1,000 Wh</span></div><canvas id="echart" height="280"></canvas></div>
     <div class="egrid">
       <div class="card"><b>Power modes</b>
         <ul class="modes"><li><span class="pill ok">Normal</span>Hydrophones listen in cycles; full sensor sweep every 10 min.</li>
@@ -123,7 +124,7 @@
   </section>
 </main>
 
-<div class="modal" id="modal"><div class="mbox"><div class="mh"><b id="mTitle"></b><button id="mClose">✕</button></div><pre id="mBody"></pre><div class="mf"><span class="muted small">Demo only: no real message is sent.</span><button class="btn p" id="mOk">Mark as sent</button></div></div></div>
+<div class="modal" id="modal"><div class="mbox"><div class="mh"><b id="mTitle"></b><button id="mClose" aria-label="Close">✕</button></div><pre id="mBody"></pre><div class="mf"><span class="muted small">Demo only: no real message is sent.</span><button class="btn p" id="mOk">Mark as sent</button></div></div></div>
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="js/land.js"></script>
