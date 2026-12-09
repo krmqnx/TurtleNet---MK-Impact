@@ -62,7 +62,9 @@ h2{font:760 clamp(34px,4.2vw,60px)/1 var(--disp);font-stretch:90%;letter-spacing
 h3{font:680 21px/1.2 var(--disp);margin:0 0 8px;letter-spacing:-.01em}
 .head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:44px}.head h2{margin:0}
 .intro{color:var(--ink2);margin:0;max-width:36em}
-.watch{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.watch{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:16px}
+.watch .t-sun{grid-row:span 2;display:flex;flex-direction:column;padding:34px 32px}.watch .t-sun svg{width:76px;height:76px;margin-bottom:auto}.watch .t-sun h3{font-size:clamp(28px,2.6vw,38px);margin-top:40px}.watch .t-sun p{font-size:17px;max-width:24em}
+.watch .t-coral{grid-column:span 2;display:grid;grid-template-columns:auto 1fr;column-gap:24px;align-items:start}.watch .t-coral svg{grid-row:span 2;margin:0}.watch .t-coral h3{font-size:26px}
 .watch article{padding:26px 24px 28px;border-radius:22px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
 .watch article:hover{transform:translateY(-2px);box-shadow:0 18px 30px -20px rgba(11,37,69,.55)}
 .watch svg{width:52px;height:52px;margin-bottom:46px}
@@ -110,14 +112,14 @@ h3{font:680 21px/1.2 var(--disp);margin:0 0 8px;letter-spacing:-.01em}
   .bar nav{display:none}.bar .btn{margin-left:auto}
   .hero-in{grid-template-columns:1fr;padding-bottom:64px}.hero-pod{max-width:560px}
   .stamp{width:96px;height:96px;top:-30%;font-size:10.5px}.stamp b{font-size:16px}
-  .facts,.watch{grid-template-columns:repeat(2,1fr)}.facts div:nth-child(3){padding-left:0;border-left:0}
+  .facts{grid-template-columns:repeat(2,1fr)}.watch{grid-template-columns:1fr 1fr}.watch .t-sun{grid-row:auto;grid-column:span 2}.watch .t-sun h3{margin-top:24px}.facts div:nth-child(3){padding-left:0;border-left:0}
   .head{grid-template-columns:1fr;gap:16px}
   .steps{grid-template-columns:1fr 1fr;row-gap:40px}.steps:before{display:none}
   .podgrid{grid-template-columns:1fr}
   .cols{grid-template-columns:1fr}.cols>div+div{padding-left:0;border-left:0;border-top:1px solid rgba(11,37,69,.25)}}
 @media (max-width:560px){
   .bar{gap:12px}.bar .btn{padding:0 14px;font-size:14px}
-  .watch,.steps{grid-template-columns:1fr}.watch svg{margin-bottom:22px}
+  .watch,.steps{grid-template-columns:1fr}.watch .t-sun,.watch .t-coral{grid-column:auto}.watch .t-coral{display:block}.watch .t-coral svg{margin-bottom:22px}.watch svg{margin-bottom:22px}
   .ctas .btn{flex:1 1 100%}
   .legend-sea{flex-direction:column;gap:2px;font-size:12px}
   .facts dd{font-size:38px}.facts div{padding-right:12px}.facts div+div{padding-left:12px}
