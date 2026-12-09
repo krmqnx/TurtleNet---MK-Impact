@@ -105,9 +105,9 @@
   <!-- TEST -->
   <section class="view" id="v-test">
     <div class="card"><div class="ch"><b>Check-in 3 user test</b><span class="muted">each tester does 3 tasks; results stay in this browser and export as CSV</span></div>
-      <div class="tform"><input id="tName" placeholder="Tester name"><input id="tRole" placeholder="Role (e.g. teacher, fisherman, ranger)"><button class="btn p" id="tStart">Start test</button></div>
+      <div class="tform"><input id="tName" aria-label="Tester name" placeholder="Tester name"><input id="tRole" aria-label="Tester role" placeholder="Role (e.g. teacher, fisherman, ranger)"><button class="btn p" id="tStart">Start test</button></div>
       <div id="tTasks" class="ttasks"></div>
-      <div class="tform"><select id="tRate"><option value="">How useful is TurtleNet? (1–5)</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><input id="tNote" placeholder="Comment / what should change?"><button class="btn" id="tSave">Save result</button></div>
+      <div class="tform"><select id="tRate" aria-label="How useful is TurtleNet, 1 to 5"><option value="">How useful is TurtleNet? (1–5)</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><input id="tNote" aria-label="Comment" placeholder="Comment / what should change?"><button class="btn" id="tSave">Save result</button></div>
     </div>
     <div class="card"><div class="ch"><b>Results</b><span><button class="btn" id="tCsv">Export CSV</button> <button class="btn ghost" id="tClear">Clear</button></span></div><table class="tbl" id="tTable"></table></div>
   </section>
