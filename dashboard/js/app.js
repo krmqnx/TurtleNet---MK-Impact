@@ -73,14 +73,14 @@
       <canvas class="spark" data-p="${p.id}" width="300" height="40"></canvas><div class="muted small">temperature (teal) · oxygen (orange), last 5 min</div></div>`).join('');
     $$('canvas.spark').forEach(c => { const p = S.podById(c.dataset.p), g = c.getContext('2d'); g.clearRect(0, 0, 300, 40);
       const line = (arr, col) => { if (arr.length < 2) return; const mn = Math.min(...arr) - .05, mx = Math.max(...arr) + .05; g.strokeStyle = col; g.lineWidth = 1.6; g.beginPath(); arr.forEach((v, i) => { const x = i / (arr.length - 1) * 298 + 1, y = 38 - (v - mn) / (mx - mn) * 36; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); };
-      line(p.hist.temp, '#6fe0cf'); line(p.hist.do, '#ff8a3d'); });
+      line(p.hist.temp, '#0a9e90'); line(p.hist.do, '#f0603f'); });
   }
   // energy
   function renderEnergy() {
     kpi($('#ekpis'), [[Math.round(S.solarW) + ' W', 'solar now'], [Math.round(S.loadW) + ' W', 'load now (buoy + 4 pods)'], [Math.round(S.solarToday) + ' Wh', 'produced today'], [Math.round(S.usedToday) + ' Wh', 'used today'], [S.mode, 'power mode', S.mode === 'Storm' ? 'alert' : '']]);
     const c = $('#echart'); c.width = c.clientWidth; const g = c.getContext('2d'), W = c.width, H = c.height, pad = 34; g.clearRect(0, 0, W, H);
     g.strokeStyle = 'rgba(234,223,200,.16)'; g.fillStyle = '#93aaa6'; g.font = '12px Instrument, sans-serif';
-    for (let h = 0; h <= 24; h += 3) { const x = pad + h / 24 * (W - pad - 10); g.beginPath(); g.moveTo(x, 10); g.lineTo(x, H - 22); g.stroke(); g.fillText(h + ':00', x - 12, H - 6); }
+    for (let h = 0; h <= 24; h += 3) { const x = pad + h / 24 * (W - pad - 10); g.beginPath(); g.moveTo(x, 10); g.lineTo(x, H - 22); g.stroke(); g.fillText(h + ':00', Math.min(x - 12, W - 36), H - 6); }
     for (let w = 0; w <= 200; w += 50) { const y = H - 22 - w / 200 * (H - 40); g.fillText(w + ' W', 2, y + 4); }
     const X = h => pad + h / 24 * (W - pad - 10), Y = w => H - 22 - w / 200 * (H - 40);
     g.beginPath(); for (let h = 0; h <= 24; h += .1) { const w = Math.max(0, Math.sin(Math.PI * (h - 6) / 12)) * 160; h ? g.lineTo(X(h), Y(w)) : g.moveTo(X(h), Y(w)); } g.lineTo(X(24), Y(0)); g.lineTo(X(0), Y(0)); g.fillStyle = 'rgba(255,201,74,.25)'; g.fill(); g.strokeStyle = '#f5c451'; g.lineWidth = 2; g.stroke();
