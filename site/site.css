@@ -174,3 +174,4 @@ h3{font:680 21px/1.2 var(--disp);margin:0 0 8px;letter-spacing:-.01em}
   .ex-dots{top:76px;transform:none;right:14px;flex-direction:row;gap:7px}.ex-dots li{font-size:0!important}.ex-dots li:after{width:8px;height:8px}
 }
 @media (prefers-reduced-motion:reduce){.ex-sea:before,.ex-card .hint:before{animation:none}.ex-card{transition:opacity .2s}}
+.ex-load{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08);transition:opacity .6s}.ex-load i{display:block;height:100%;width:0;background:var(--sun);transition:width .2s}.explore.loaded .ex-load{opacity:0}
