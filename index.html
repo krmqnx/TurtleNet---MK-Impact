@@ -83,21 +83,66 @@
   </div>
 </section>
 
-<section class="sec" id="pod">
-  <div class="wrap">
-    <h2>Inside a turtle pod</h2>
-    <div class="podgrid">
-      <figure class="frame"><img src="site/pod-top.jpg" alt="Top view of the pod: two vertical thrusters in the shell sit either side of the centre of mass, the tether leaves from the back" width="585" height="243" loading="lazy"></figure>
-      <dl class="spec">
-        <div><dt>Nose</dt><dd>Oil sensor: UV fluorescence and refractive index</dd></div>
-        <div><dt>Shell</dt><dd>Two hydrophones, GPS and LoRa antenna, status light, two heave thrusters so the pod rises level</dd></div>
-        <div><dt>Belly</dt><dd>Probe bay for temperature, salinity, oxygen, chlorophyll, pH and turbidity, plus downward sonar</dd></div>
-        <div><dt>Rear</dt><dd>Two guarded ducted thrusters and the 40 m power and data tether</dd></div>
-        <div><dt>Storms</dt><dd>Pods settle on the seabed and wait with the tether slack</dd></div>
-      </dl>
+<section class="explore" id="pod" aria-label="Take the pod apart">
+  <div class="ex-stick">
+    <div class="ex-sea" aria-hidden="true"></div>
+    <canvas id="ex3d" aria-hidden="true"></canvas>
+    <div class="ex-ui">
+      <div class="ex-cards">
+        <article class="ex-card on">
+          <h2>Take a turtle pod apart</h2>
+          <p>Each pod is about a metre long, the size of a big green turtle. Scroll and it opens up, one system at a time. Every step has something you can try.</p>
+          <p class="hint">Keep scrolling</p>
+        </article>
+        <article class="ex-card">
+          <h3>Inside the shell</h3>
+          <p>The fibreglass shell lifts off a sealed titanium capsule. It holds the controller, the AI chip that listens, and a backup battery.</p>
+          <dl class="read"><div><dt>Backup battery</dt><dd>~3 days</dd></div><div><dt>Rated depth</dt><dd>20 m</dd></div><div><dt>Power and data</dt><dd>40 m tether</dd></div></dl>
+        </article>
+        <article class="ex-card">
+          <h3>The oil sensor in the nose</h3>
+          <p>UV light makes oil glow, and oil bends light more than water does. When both agree, the pod reports oil.</p>
+          <div class="sim"><div class="seg"><button data-oil="0" aria-pressed="true">Clean water</button><button data-oil="1" aria-pressed="false">Oil sheen</button></div>
+            <dl class="read"><div><dt>Refractive index</dt><dd id="riVal">1.333</dd></div><div><dt>UV glow</dt><dd id="uvVal">faint</dd></div></dl>
+            <p class="verdict ok" id="oilVerdict">Clean seawater. Nothing to report.</p></div>
+        </article>
+        <article class="ex-card">
+          <h3>Two hydrophones that listen</h3>
+          <p>Underwater microphones on the shell hear engines a few kilometres away. With two of them the pod can tell which way the sound came from.</p>
+          <div class="sim"><div class="seg"><button data-sound="boat" aria-pressed="false">Play a boat</button><button data-sound="dolphin" aria-pressed="false">Play dolphins</button></div>
+            <p class="verdict" id="hearVerdict">Pick a sound. Turn your volume on.</p></div>
+        </article>
+        <article class="ex-card">
+          <h3>The probe bay underneath</h3>
+          <p>Six probes sample the water every few minutes. Push the slider to see how an algae bloom shows up.</p>
+          <div class="sim"><dl class="read four"><div><dt>Temp °C</dt><dd id="tVal">27.4</dd></div><div><dt>Salinity</dt><dd id="sVal">41.8</dd></div><div><dt>Oxygen mg/L</dt><dd id="o2Val">6.6</dd></div><div><dt>Chlorophyll</dt><dd id="chlVal">1.2</dd></div></dl>
+            <label class="slide">Algae bloom<input type="range" id="algae" min="0" max="100" value="0"></label>
+            <p class="verdict ok" id="probeVerdict">Water looks healthy.</p></div>
+        </article>
+        <article class="ex-card">
+          <h3>Sonar looking down</h3>
+          <p>Short sonar pings map the seabed and spot nets or objects that should not be there.</p>
+          <div class="sim"><canvas id="sonarTrace" width="360" height="90" aria-label="Live seabed depth trace"></canvas>
+            <dl class="read"><div><dt>Seabed below</dt><dd><span id="depthVal">8.0</span> m</dd></div></dl></div>
+        </article>
+        <article class="ex-card">
+          <h3>Thrusters and tether</h3>
+          <p>Two rear thrusters move it around the buoy, and two in the shell lift it straight up. The tether brings power and data.</p>
+          <div class="sim"><div class="seg"><button data-move="rise" aria-pressed="false">Rise to the surface</button><button data-move="storm" aria-pressed="false">Storm mode</button></div>
+            <p class="verdict" id="moveVerdict">Try a move.</p></div>
+        </article>
+        <article class="ex-card">
+          <h3>Four pods on every buoy</h3>
+          <p>Each pod roams up to 35 m around its solar buoy. Everything they find lands on one dashboard for the rangers.</p>
+          <div class="ctas"><a class="btn coral" href="dashboard/">Open the dashboard</a><a class="btn line light" href="dashboard/#sound">Try the sound AI</a></div>
+        </article>
+      </div>
+      <ol class="ex-dots" aria-label="Steps">
+        <li class="on">Pod</li><li>Inside</li><li>Oil</li><li>Sound</li><li>Water</li><li>Seabed</li><li>Move</li><li>Together</li>
+      </ol>
     </div>
-    <figure class="frame parts"><img src="site/pod-parts.jpg" alt="Close-ups of the pod's oil sensor, hydrophones, thruster, sonar, probe bay, propulsion thrusters, antenna and tether" width="1172" height="151" loading="lazy"></figure>
   </div>
+  <noscript><div class="wrap"><img src="site/pod-top.jpg" alt="Top view of the pod"></div></noscript>
 </section>
 
 <section class="sec turq" id="status">
@@ -120,5 +165,7 @@
   </div>
 </footer>
 <script src="site/sea.js"></script>
+<script type="importmap">{"imports":{"three":"./site/vendor/three.module.min.js"}}</script>
+<script type="module" src="site/explore.js"></script>
 </body>
 </html>
