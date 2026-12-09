@@ -8,7 +8,7 @@
   ];
   const buoys = [
     { id: 'A', name: 'Buoy A · Marawah', lat: 24.37, lon: 53.24, reserve: 0, battery: 82, wave: 0.6 },
-    { id: 'B', name: 'Buoy B · Al Yasat', lat: 24.24, lon: 52.01, reserve: 1, battery: 77, wave: 0.8 },
+    { id: 'B', name: 'Buoy B · Al Yasat', lat: 24.31, lon: 51.92, reserve: 1, battery: 77, wave: 0.8 },
   ];
   const STATES = ['Patrolling', 'Listening', 'Sampling water', 'Resting on seabed'];
   const pods = [];
@@ -55,7 +55,8 @@
   function confirmAlert(id) { const a = S.alerts.find(x => x.id === id); if (!a) return; if (a.level !== 'r') { const r = { ...a, level: 'r', title: a.title + ' (confirmed)', detail: 'Confirmed by operator · ' + a.detail }; a.status = 'done'; return addAlert(r); } a.status = 'sent'; emit(); }
   function dismissAlert(id) { const a = S.alerts.find(x => x.id === id); if (a) { a.status = 'done'; log(`Alert dismissed by operator: ${a.title}`); emit(); } }
   function seed() { for (let i = 0; i < 40; i++) tick(); S.solarToday = 690; S.usedToday = 495;
-    addAlert({ level: 'y', kind: 'boat', pod: 'A4', title: 'Boat passing near reserve edge', detail: 'Marawah · daytime · engine ~95 Hz · moving steadily (transit) · 2.1 km', conf: 0.62 }); S.alerts[0].status = 'done'; }
+    addAlert({ level: 'y', kind: 'boat', pod: 'A4', title: 'Boat passing near reserve edge', detail: 'Marawah · daytime · engine ~95 Hz · moving steadily (transit) · 2.1 km', conf: 0.62 }); S.alerts[0].status = 'done';
+    addAlert({ level: 'y', kind: 'water', pod: 'B2', title: 'Chlorophyll creeping up', detail: 'Al Yasat · 4.6 µg/L, up 30% since morning · oxygen still normal (6.4 mg/L) · watch for red tide', conf: 0.58 }); }
   S.tick = tick; S.scenarios = scenarios; S.addAlert = addAlert; S.confirm = confirmAlert; S.dismiss = dismissAlert; S.podLatLon = podLatLon; S.podById = podById; S.log_ = log; S.on = f => S.listeners.push(f); S.seed = seed;
   root.TNSim = S;
 })(this);

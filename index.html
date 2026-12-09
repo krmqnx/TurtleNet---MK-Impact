@@ -1,1 +1,99 @@
-<!DOCTYPE html><meta charset="utf-8"><title>TurtleNet</title><meta http-equiv="refresh" content="0; url=dashboard/"><a href="dashboard/">Open the TurtleNet dashboard</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TurtleNet: robotic turtles that listen to Al Dhafra's sea</title>
+<meta name="description" content="TurtleNet is a student hackathon concept: a solar buoy with four tethered robotic turtle pods that listen for illegal boats, check for oil and watch water health in Marawah and Al Yasat reserves.">
+<link rel="icon" href="site/icon.png">
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="./"><img src="site/icon.png" alt=""><span>TurtleNet</span></a>
+  <nav><a href="#watch">What it watches</a><a href="#how">How it works</a><a href="#pod">The pod</a><a href="#status">Status</a></nav>
+  <a class="btn solid" href="dashboard/">Open the dashboard</a>
+</header>
+
+<section class="hero">
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <p class="kicker">Tatweer Hackathon 2026, Environment track</p>
+      <h1>Robotic turtles that listen to Al&nbsp;Dhafra's sea.</h1>
+      <p class="lede">One solar buoy, four tethered turtle pods. They hear boats that should not be in the reserve, tell engines from dolphins, check for oil and warn about red tide, then a ranger decides what happens next.</p>
+      <div class="ctas"><a class="btn solid" href="dashboard/">Open the dashboard</a><a class="btn line" href="dashboard/#sound">Try the sound AI</a></div>
+    </div>
+    <figure class="hero-pod"><img src="site/pod-front.jpg" alt="Concept render of the TurtleNet pod: a teal robotic turtle with hydrophones, thrusters and a tether"></figure>
+  </div>
+  <div class="legend-sea" aria-hidden="true"><span class="e">boat engine, 50–1000 Hz</span><span class="w">dolphin whistle, 5–20 kHz</span></div>
+</section>
+
+<section class="facts" aria-label="Key numbers">
+  <div><b>4</b><span>turtle pods per buoy</span></div>
+  <div><b>35 m</b><span>each pod roams around its buoy</span></div>
+  <div><b>3–12 m</b><span>working depth, rated to 20 m</span></div>
+  <div><b>300 W</b><span>solar panel powers buoy and pods</span></div>
+</section>
+
+<section class="sec" id="watch">
+  <h2>What one buoy watches</h2>
+  <p class="intro">Marawah and Al Yasat hold some of the Gulf's largest dugong and sea turtle populations. Fixed sensors only hear what passes them. TurtleNet's pods move to the sound, rise to check the surface and come back.</p>
+  <div class="watch">
+    <article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30h30l6-8H12z M18 22v-8h10l4 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 38c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/></svg>
+      <h3>Boats inside the reserve</h3><p>Hydrophones pick up engine noise at night or in no-fishing zones. Stop-start patterns that look like net hauling raise the alert.</p></article>
+    <article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c6 9 11 15 11 21a11 11 0 0 1-22 0c0-6 5-12 11-21z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M18 29a6 6 0 0 0 6 6" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/></svg>
+      <h3>Oil on the water</h3><p>The pod rises and checks the surface with UV fluorescence and refractive index. Seawater reads about 1.333, oil about 1.45.</p></article>
+    <article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 34c6-10 12-10 18 0s12 10 18 0" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16" cy="16" r="3" fill="currentColor"/><circle cx="28" cy="12" r="2" fill="currentColor"/><circle cx="34" cy="20" r="2.5" fill="currentColor"/></svg>
+      <h3>Red tide and water health</h3><p>Temperature, salinity, oxygen, chlorophyll, pH and turbidity every few minutes. Rising chlorophyll with falling oxygen is an early red-tide sign.</p></article>
+    <article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 26c8-10 22-12 32-4l4-6v18l-4-6c-10 8-24 6-32-2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="14" cy="24" r="1.8" fill="currentColor"/></svg>
+      <h3>Dolphins and marine life</h3><p>Whistles are logged for researchers, and a vessel close to dolphins is flagged. Unknown sounds are kept for experts to review.</p></article>
+  </div>
+</section>
+
+<section class="sec how" id="how">
+  <h2>From a sound to a ranger's decision</h2>
+  <ol class="steps">
+    <li><b>Listen</b><p>Two hydrophones on each pod record the sea in short cycles to save power.</p></li>
+    <li><b>Recognise</b><p>An AI model turns the sound into a spectrum and labels it: boat, dolphins, both, or just the sea.</p></li>
+    <li><b>Check</b><p>Pods move closer, and a second sensor has to agree before an alert goes up a level.</p></li>
+    <li><b>Decide</b><p>A ranger sees a yellow, orange or red alert. Only a confirmed red alert goes to EAD and the Coast Guard.</p></li>
+  </ol>
+  <div class="demo">
+    <div><h3>The recognition step already works</h3><p>Upload a recording, or record one with a microphone or a home-made hydrophone, and the dashboard's Sound Lab labels it in your browser. Nothing is uploaded.</p></div>
+    <a class="btn solid" href="dashboard/#sound">Open Sound Lab</a>
+  </div>
+</section>
+
+<section class="sec pod" id="pod">
+  <h2>Inside a turtle pod</h2>
+  <div class="podgrid">
+    <figure><img src="site/pod-top.jpg" alt="Top view of the pod showing two vertical thrusters in the shell and the tether at the back"><figcaption>Top view. Two heave thrusters sit either side of the centre of mass so the pod rises level.</figcaption></figure>
+    <dl class="spec">
+      <div><dt>Nose</dt><dd>Oil sensor: UV fluorescence and refractive index</dd></div>
+      <div><dt>Shell</dt><dd>Two hydrophones, GPS and LoRa antenna, status light</dd></div>
+      <div><dt>Belly</dt><dd>Probe bay for temperature, salinity, oxygen, chlorophyll, pH and turbidity, plus downward sonar</dd></div>
+      <div><dt>Rear</dt><dd>Two guarded ducted thrusters and the 40 m power and data tether</dd></div>
+      <div><dt>Storms</dt><dd>Pods settle on the seabed and wait with the tether slack</dd></div>
+    </dl>
+  </div>
+  <figure class="parts"><img src="site/pod-parts.jpg" alt="Close-ups of the pod's oil sensor, hydrophones, thruster, sonar, probe bay, propulsion thrusters, antenna and tether"></figure>
+</section>
+
+<section class="sec status" id="status">
+  <h2>Where the project is</h2>
+  <div class="cols">
+    <div><h3>Working now</h3><ul><li>Sound AI that tells boats from dolphins, in the browser</li><li>Dashboard with map, alerts, pods and energy views</li><li>User-test mode that records task times and feedback</li></ul></div>
+    <div><h3>Simulated for the demo</h3><ul><li>Pod and buoy sensor readings</li><li>Positions, alerts and power figures</li><li>Sample sounds are synthetic until we record real ones</li></ul></div>
+    <div><h3>Next</h3><ul><li>Test the AI on real underwater recordings</li><li>Build one working sensor capsule</li><li>Get feedback from EAD and marine experts</li></ul></div>
+  </div>
+  <p class="note">TurtleNet is an early student concept. Figures are design estimates and may change after expert feedback.</p>
+</section>
+
+<footer class="foot">
+  <div><b>Team MK Impact</b><span>Moaz Ibrahim and Kareem Bahgat, Al Falah Academy</span></div>
+  <div><a href="https://github.com/krmqnx/Dhafra-SaltPrint---MK-Impact">Source code on GitHub</a><span>MIT licence</span></div>
+</footer>
+<script src="site/sea.js"></script>
+</body>
+</html>
