@@ -10,8 +10,8 @@ TurtleNet is an idea for watching the protected marine reserves of Al Dhafra (Ma
 
 ## Live site
 
-- Project page: **https://krmqnx.github.io/Dhafra-SaltPrint---MK-Impact/**
-- Dashboard: **https://krmqnx.github.io/Dhafra-SaltPrint---MK-Impact/dashboard/**
+- Project page: **https://krmqnx.github.io/TurtleNet---MK-Impact/**
+- Dashboard: **https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/**
 
 Run it locally with any static server from the repo root, for example `python3 -m http.server 8000`.
 
