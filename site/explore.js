@@ -1,7 +1,7 @@
 // Scroll-driven 3D tour of the TurtleNet pod: it comes apart chapter by chapter, each with a small simulation.
 import * as THREE from 'three';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
-import { buildTurtle } from './turtle3d.js';
+import { buildTurtle } from './turtle3d.js?v=20261209c';
 
 const sec = document.querySelector('.explore');
 const canvas = document.getElementById('ex3d');
