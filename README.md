@@ -1,112 +1,54 @@
-<p align="center">
-  <img src="assets/logo.png" alt="Dhafra Salt Print logo" width="420">
-</p>
+# TurtleNet — Guardian of Al Dhafra's waters
 
-<h3 align="center">Know your farm's salt footprint. Protect Liwa's water.</h3>
+**Team MK Impact** · Moaz Ibrahim & Kareem Bahgat · Tatweer Hackathon Edition 2 (2026) · Environment track
 
-<p align="center">
-  Tatweer Hackathon — Edition 2 · <b>Environment Track</b> · Team <b>MK Impact</b>
-</p>
+> An early-stage **student hackathon concept**. Not a commercial product and not deployed at sea.
 
----
+TurtleNet is an idea for watching the protected marine reserves of Al Dhafra (Marawah and Al Yasat). One solar buoy controls 4 small robotic "turtle" pods on tethers. The pods move to listen, measure and check, and a web dashboard turns their readings into alerts for rangers.
 
-## 1. The problem
+![Turtle pod concept](design/renders/turtle-pod-4-views.jpg)
 
-**Where:** the farms and *ezbas* (family farms with camels and livestock) of **Liwa Oasis, Al Dhafra Region, Abu Dhabi**.
-**Who:** farm owners and the farm workers who run the farm's small desalination unit every day.
+## Live dashboard
 
-Liwa's groundwater is salty, so many farms run a small **reverse-osmosis (RO) desalination unit** to get fresh water. Every RO unit also produces **brine** (reject water) that is much saltier than the well water it came from.
+**https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/** (GitHub Pages)
 
-- In Abu Dhabi, private desalination units run on about **1,150 farms** (≈5% of the emirate's 25,000 farms). *(Environment Agency – Abu Dhabi research, published in Agricultural Water Management, 2023)*
-- On many farms the brine is dumped into **unlined pits in sandy, permeable soil**, so the salt goes back down into the same groundwater. *(UAE University field study of 25 farm RO units in Abu Dhabi)*
-- EAD-linked modelling shows this kind of brine loading can raise aquifer salinity by about **2.6 dS/m every year**, making the water less useful each season.
+Run it locally with any static server, for example `cd dashboard && python3 -m http.server 8000`.
 
-**Nobody measures how much salt each farm sends back into the ground.** Farmers can't manage what they can't see, and the agencies have no farm-by-farm picture of where the salt is building up.
-
-## 2. Our solution
-
-**Dhafra Salt Print** is an AI assistant that calculates each farm's **"salt footprint"** — the kilograms of salt it returns to Liwa's groundwater every month — helps the farm reduce it, and rewards farms that protect the aquifer.
-
-### How it works
-
-| Step | What happens |
+| View | What it does |
 |---|---|
-| 📸 **1. Snap** | A farm worker takes a photo of the RO unit's display (flow / TDS / EC) or of a water-test sheet, and can add a **voice note in their own language** (Urdu, Bengali, Hindi, Arabic, English) over WhatsApp or Telegram. |
-| 🤖 **2. Read** | AI vision reads the numbers from the photo and **asks the worker to confirm** them ("I read 4,500 ppm — correct?"). |
-| 🧮 **3. Calculate** | The system calculates the farm's **Salt Print** (kg of salt returned to the ground) using salt mass-balance formulas run in code. |
-| 💧 **4. Advise** | In the worker's language: a **blending ratio** (mix well water with desalinated water) for each crop, so the RO unit runs less and makes less brine; a **safe-range alert** for livestock drinking water (the final decision stays with the owner); and **where the brine should go** — a lined evaporation pond, or irrigating **salt-tolerant forage (halophytes)**. |
-| 📊 **5. Report** | The farm owner receives a weekly **Arabic summary** of the farm's Salt Print and how it changed. |
-| 🗺️ **6. Map** | An anonymised **Liwa Salt Map** dashboard shows where brine is concentrating, farm area by farm area — built for the Environment Agency and local authorities. |
-| 🌴 **7. Reward** | Farms with a low Salt Print earn an **"Aquifer-Friendly Farm"** badge that can appear on their shop in our community-track app *Hala Dhafra*, so visitors can choose to buy from them. Protecting the water becomes good for business. |
+| Overview | Map of both reserves, buoys and pods, live alerts (yellow / orange / red), and demo scenarios: illegal boat, oil, red tide, rare species, storm |
+| Sound Lab | **Real, working AI**: upload, record (mic or DIY hydrophone) or pick a clip. It is classified in the browser as *boat / dolphin / boat + dolphin / ambient* using FFT band energy, engine tonal lines and 5–20 kHz whistle detection |
+| Pods | Radar of the 4 pods around a buoy with 12 live readings each |
+| Energy | Solar input vs load, operating modes, per-pod energy budget |
+| User test | Timed tasks for real testers, with ratings and CSV export (for Check-in 3) |
 
-## 3. Why it is new
+### What is real and what is simulated
 
-Existing tools give general farming advice or study brine in research farms. **None of them measures a farm's salt footprint or turns it into a public, rewarded badge.** A full comparison of existing solutions will be added in `docs/`.
+- **Real:** the sound classifier (`dashboard/js/classifier.js`) runs on any audio you give it, and so does the user-test logger.
+- **Simulated:** the buoy and pod sensor readings, positions and alerts (`dashboard/js/sim.js`). No hardware is deployed yet.
+- **Sample clips** in `dashboard/samples/` are *synthetic*, made by `dashboard/tools/make-test-clips.js`. Testing on real underwater recordings is the next step.
 
-## 4. What the MVP includes
+## System concept (may change after expert feedback)
 
-| Works for real ✅ | Simulated in the MVP 🧪 |
-|---|---|
-| Chat bot (WhatsApp/Telegram) that accepts photos and voice notes | Payment / subscription |
-| AI reading of numbers from photos, with user confirmation | Official integration with EAD / ADAFSA systems |
-| Salt Print calculator and blending-ratio calculator | Live sensor (IoT) readings — the MVP uses photos instead |
-| Multilingual replies + Arabic weekly owner report | "Aquifer-Friendly Farm" badge shown in Hala Dhafra (mock-up link) |
-| Liwa Salt Map dashboard (anonymised) | |
+- **Buoy:** 300 W solar panel, LiFePO4 battery, LoRa / 4G / satellite link, GPS.
+- **4 turtle pods per buoy**, each on a 40 m power and data tether, roaming up to ~35 m from the buoy, working at 3–12 m depth (rated 20 m). Two rear ducted thrusters and two heave thrusters balanced around the centre of mass.
+- **Sensors per pod:** hydrophones (engines 50 Hz–3 kHz, dolphin whistles 5–20 kHz), oil check in the nose (UV fluorescence + refractive index: water ≈ 1.333, oil ≈ 1.45), temperature, salinity, dissolved oxygen, chlorophyll, pH, turbidity, IMU.
+- **Alerts:** yellow (watch), orange (likely), red (confirmed by a person, then sent to the authorities). Storm mode parks the pods on the seabed.
 
-## 5. Tech stack (planned)
+## Repository
 
-- **Bot:** Telegram Bot API / WhatsApp (via automation platform)
-- **AI:** vision + language model for reading photos, voice-to-text, translation and plain-language advice
-- **Backend & data:** web app + hosted database (farms, readings, Salt Print history)
-- **Map dashboard:** web map of anonymised farm areas
-- **Calculations:** deterministic formulas in code (not left to the AI)
+```
+dashboard/   static web app (HTML/CSS/JS, Leaflet), served by GitHub Pages
+design/      logo, turtle pod renders, early 3D models (GLB)
+docs/        concept presentation and cover letter (PDF)
+```
 
-> The AI reads, translates and explains. **The numbers are always calculated by code** and confirmed by the user.
+## Credits and tools
 
-## 6. Proof & evidence
-
-Everything we collect will go into an `evidence/` folder:
-
-- Pre-test and post-test surveys with real farm users
-- Screen recordings of real users (with written consent, names removed)
-- Metrics logged automatically by the app
-
-## 7. Partnership
-
-Local partner(s) in Al Dhafra and proof of contact will be kept in a `partnership/` folder.
-
-## 8. Sustainability
-
-- **Free for farms** at the basic level; revenue from a premium owner dashboard and from the badge listing in Hala Dhafra.
-- **Value for government:** a farm-level salt map that doesn't exist today — a clear reason for an agency to adopt and run the platform after the hackathon.
-- Operated by MK Impact during the pilot, with the goal of handing it to (or partnering with) a government or research entity.
-
-## 9. Safety & privacy
-
-- Livestock and crop water advice is **advisory only**; the farm owner makes the final decision.
-- Personal data is collected **only with consent**. Names and exact farm locations are **removed** before anything is shared or submitted.
-- The public map shows **areas, not individual farms**.
-
-## 10. Timeline
-
-| Date (2026) | Milestone |
-|---|---|
-| 5 Dec | Check-in 1 — team, track, problem |
-| 10 Dec | Check-in 2 — plan and first work |
-| 15 Dec | Working core tested with at least 2 real users |
-| 19 Dec | Final submission — MVP, demo video (≤3 min), deck (≤8 slides), evidence |
-
-## 11. AI tools used
-
-Claude (Anthropic), Codex and ChatGPT (OpenAI), and Gemini (Google) — a full list with what each was used for will be added in `docs/`.
-
-## 12. Team — MK Impact
-
-- **Moaz Ibrahim**
-- **Karim Bahgat**
-
-*Innovate for a Better Tomorrow.*
+- Map: [Leaflet](https://leafletjs.com) (BSD-2), tiles © OpenStreetMap contributors © CARTO.
+- Reserve outlines on the map are approximate, for illustration only.
+- AI tools used: Claude (code, writing, analysis), ChatGPT (logo and turtle concept images), Meta AI (design critique).
 
 ## License
 
-Open source under the [MIT License](LICENSE).
+MIT, see [LICENSE](LICENSE).

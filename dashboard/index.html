@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TurtleNet · Al Dhafra Marine Monitoring (prototype)</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside class="nav">
+  <div class="brand"><img src="assets/icon.png" alt=""><div><b>TurtleNet</b><span>Guardian of Al Dhafra</span></div></div>
+  <button class="nv active" data-view="overview"><i>◎</i>Overview</button>
+  <button class="nv" data-view="sound"><i>∿</i>Sound Lab <em>live AI</em></button>
+  <button class="nv" data-view="pods"><i>⬡</i>Turtle pods</button>
+  <button class="nv" data-view="energy"><i>☀</i>Energy</button>
+  <button class="nv" data-view="test"><i>✓</i>User test</button>
+  <button class="nv" data-view="about"><i>i</i>About</button>
+  <div class="navfoot">
+    <div class="pill warn">Prototype · student hackathon concept</div>
+    <p>Sound Lab analyses real audio in your browser. Sensor readings, pods and alerts elsewhere are <b>simulated</b> for the demo.</p>
+    <p>Team MK Impact · Moaz Ibrahim &amp; Kareem Bahgat</p>
+  </div>
+</aside>
+
+<main>
+  <header class="top">
+    <div><h1 id="vtitle">Overview</h1><div class="sub" id="clock">—</div></div>
+    <div class="topr">
+      <div class="scen"><span>Demo scenario</span>
+        <button data-scen="boat">Night boat in reserve</button>
+        <button data-scen="oil">Oil sheen</button>
+        <button data-scen="redtide">Red tide risk</button>
+        <button data-scen="species">Unknown sound</button>
+        <button data-scen="storm">Storm</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- OVERVIEW -->
+  <section class="view active" id="v-overview">
+    <div class="kpis" id="kpis"></div>
+    <div class="ovgrid">
+      <div class="card mapcard"><div class="ch"><b>Marawah &amp; Al Yasat reserves</b><span class="muted">reserve outlines approximate · 2 buoys × 4 turtle pods</span></div><div id="map"></div></div>
+      <div class="card alerts"><div class="ch"><b>Alerts</b><span class="legend"><i class="l y"></i>Watch <i class="l o"></i>Likely <i class="l r"></i>Confirmed</span></div><div id="alertList" class="alist"></div></div>
+    </div>
+    <div class="card"><div class="ch"><b>Live event log</b><span class="muted">updates every 5 s</span></div><div id="log" class="log"></div></div>
+  </section>
+
+  <!-- SOUND LAB -->
+  <section class="view" id="v-sound">
+    <div class="slgrid">
+      <div class="card">
+        <div class="ch"><b>1 · Choose a sound</b></div>
+        <div class="srcbtns">
+          <label class="btn p">Upload recording<input type="file" id="file" accept="audio/*" hidden></label>
+          <button class="btn" id="rec">● Record from microphone / DIY hydrophone</button>
+        </div>
+        <div class="muted small">Or try a test clip:</div>
+        <div id="samples" class="samples"></div>
+        <audio id="player" controls></audio>
+        <div class="muted small" id="srcinfo"></div>
+      </div>
+      <div class="card result" id="result">
+        <div class="ch"><b>2 · AI result</b></div>
+        <div class="rlabel" id="rlabel">Waiting for a sound…</div>
+        <div class="rconf"><div class="bar"><div id="rbar"></div></div><span id="rconf"></span></div>
+        <p id="rwhy" class="muted"></p>
+        <div class="bands" id="bands"></div>
+        <button class="btn p" id="sendDet" disabled>Send as detection from Pod A2 → alerts</button>
+      </div>
+    </div>
+    <div class="card"><div class="ch"><b>3 · Spectrogram</b><span class="muted">time → · frequency ↑ (log scale) · engine band 50–1000 Hz · dolphin whistle band 5–20 kHz</span></div><canvas id="spec" height="300"></canvas></div>
+    <div class="card how"><b>How it works</b><p>The clip is split into short windows and turned into a frequency spectrum (FFT). Boat engines and propellers put most of their energy below 1 kHz with steady tonal lines. Dolphin whistles are narrow, sweeping tones between 5 and 20 kHz. The classifier measures both patterns and gives a label with a confidence. It runs fully in the browser; nothing is uploaded.</p></div>
+  </section>
+
+  <!-- PODS -->
+  <section class="view" id="v-pods">
+    <div class="podsel" id="buoySel"></div>
+    <div class="podgrid">
+      <div class="card tether"><div class="ch"><b>Pod positions</b><span class="muted">40 m tether · each pod roams within ~35 m</span></div><svg id="radar" viewBox="-110 -110 220 220"></svg>
+        <div class="muted small">Hydrophone listening range: engines ~1–3 km, dolphins ~0.5–1 km (depends on sea noise).</div></div>
+      <div class="podcards" id="podCards"></div>
+    </div>
+  </section>
+
+  <!-- ENERGY -->
+  <section class="view" id="v-energy">
+    <div class="kpis" id="ekpis"></div>
+    <div class="card"><div class="ch"><b>Buoy energy today</b><span class="muted">300 W panel · ~1,200 Wh/day design value · LiFePO4 1,000 Wh</span></div><canvas id="echart" height="280"></canvas></div>
+    <div class="egrid">
+      <div class="card"><b>Power modes</b>
+        <ul class="modes"><li><span class="pill ok">Normal</span>Hydrophones listen in cycles; full sensor sweep every 10 min.</li>
+        <li><span class="pill">Sleep</span>Battery &lt; 30%: listen 10 s each minute, thrusters off.</li>
+        <li><span class="pill warn">Storm</span>Waves &gt; 4 m: pods settle on the seabed, tethers slack, non-essentials off.</li></ul></div>
+      <div class="card"><b>Per pod budget (estimate)</b><table class="tbl" id="budget"></table></div>
+    </div>
+  </section>
+
+  <!-- TEST -->
+  <section class="view" id="v-test">
+    <div class="card"><div class="ch"><b>Check-in 3 user test</b><span class="muted">each tester does 3 tasks; results stay in this browser and export as CSV</span></div>
+      <div class="tform"><input id="tName" placeholder="Tester name"><input id="tRole" placeholder="Role (e.g. teacher, fisherman, ranger)"><button class="btn p" id="tStart">Start test</button></div>
+      <div id="tTasks" class="ttasks"></div>
+      <div class="tform"><select id="tRate"><option value="">How useful is TurtleNet? (1–5)</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><input id="tNote" placeholder="Comment / what should change?"><button class="btn" id="tSave">Save result</button></div>
+    </div>
+    <div class="card"><div class="ch"><b>Results</b><span><button class="btn" id="tCsv">Export CSV</button> <button class="btn ghost" id="tClear">Clear</button></span></div><table class="tbl" id="tTable"></table></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="view" id="v-about">
+    <div class="about">
+      <div class="card"><img src="assets/turtle-pod.jpg" alt="TurtleNet turtle pod concept render" class="hero"></div>
+      <div class="card"><b>What is TurtleNet?</b>
+        <p>A solar buoy anchored in Marawah or Al Yasat reserve with 4 tethered robotic turtle pods. The pods move around the buoy, listen for boat engines and dolphins, measure water quality, and rise to the surface to confirm oil. Everything reaches this dashboard, which sends 3-level alerts to the Environment Agency – Abu Dhabi and the Coast Guard after a human confirms.</p>
+        <p><b>Each pod measures:</b> sound (2 hydrophones), seabed and objects (sonar), temperature, salinity, dissolved oxygen, chlorophyll (red-tide early warning), pH, turbidity, oil (UV fluorescence + refractive index), position (GPS at surface + IMU).</p>
+        <p class="muted">This is an early concept for the Tatweer Hackathon (Edition 2, Environment track). Figures are estimates, not field-tested.</p></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal"><div class="mbox"><div class="mh"><b id="mTitle"></b><button id="mClose">✕</button></div><pre id="mBody"></pre><div class="mf"><span class="muted small">Demo only: no real message is sent.</span><button class="btn p" id="mOk">Mark as sent</button></div></div></div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/classifier.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
