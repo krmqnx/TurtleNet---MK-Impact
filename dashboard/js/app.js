@@ -14,17 +14,17 @@
   // nautical-chart base drawn locally (works offline): graticule, land, reserves
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('Coastline: world-geojson (simplified)');
   const grat = L.layerGroup().addTo(map);
-  for (let la = 23; la <= 26; la += 0.25) L.polyline([[la, 50], [la, 56]], { color: '#eadfc8', weight: la % 1 ? .4 : .8, opacity: la % 1 ? .07 : .14, interactive: false }).addTo(grat);
-  for (let lo = 50; lo <= 56; lo += 0.25) L.polyline([[22, lo], [27, lo]], { color: '#eadfc8', weight: lo % 1 ? .4 : .8, opacity: lo % 1 ? .07 : .14, interactive: false }).addTo(grat);
-  S.reserves.forEach(r => L.polygon(r.poly, { color: '#6fe0cf', weight: 1.5, dashArray: '5 6', fillColor: '#3cc6b4', fillOpacity: .12 }).addTo(map).bindTooltip(r.name, { sticky: true }));
+  for (let la = 23; la <= 26; la += 0.25) L.polyline([[la, 50], [la, 56]], { color: '#bfe9ff', weight: la % 1 ? .4 : .8, opacity: la % 1 ? .10 : .2, interactive: false }).addTo(grat);
+  for (let lo = 50; lo <= 56; lo += 0.25) L.polyline([[22, lo], [27, lo]], { color: '#bfe9ff', weight: lo % 1 ? .4 : .8, opacity: lo % 1 ? .10 : .2, interactive: false }).addTo(grat);
+  S.reserves.forEach(r => L.polygon(r.poly, { color: '#5ff5df', weight: 2, dashArray: '6 6', fillColor: '#00d9c0', fillOpacity: .2 }).addTo(map).bindTooltip(r.name, { sticky: true }));
   if (window.TN_LAND) {
-    L.geoJSON(window.TN_LAND, { interactive: false, style: { color: '#b9a57c', weight: 4, opacity: .18, fill: false } }).addTo(map);
-    L.geoJSON(window.TN_LAND, { interactive: false, style: { color: '#cdb98f', weight: 1, fillColor: '#d9c9a3', fillOpacity: 1 } }).addTo(map);
+    L.geoJSON(window.TN_LAND, { interactive: false, style: { color: '#5ff5df', weight: 7, opacity: .22, fill: false } }).addTo(map);
+    L.geoJSON(window.TN_LAND, { interactive: false, style: { color: '#fff4dc', weight: 1.2, fillColor: '#f2d9a6', fillOpacity: 1 } }).addTo(map);
   }
   [['Al Dhafra', 23.75, 53.3], ['Ruwais', 24.06, 52.72], ['Abu Dhabi', 24.40, 54.42]].forEach(([n, la, lo]) => L.marker([la, lo], { interactive: false, icon: L.divIcon({ className: '', html: `<div class="landlab">${n}</div>` }) }).addTo(map));
   const pulse = c => L.divIcon({ className: '', html: `<div class="pulse ${c || ''}"></div>`, iconSize: [18, 18], iconAnchor: [9, 9] });
   const bMarkers = {}; S.buoys.forEach(b => { bMarkers[b.id] = L.marker([b.lat, b.lon], { icon: pulse() }).addTo(map).bindPopup(''); });
-  const pMarkers = {}; S.pods.forEach(p => { pMarkers[p.id] = L.circleMarker(S.podLatLon(p), { radius: 4, color: '#041b22', weight: 1.5, fillColor: '#eadfc8', fillOpacity: 1 }).addTo(map).bindTooltip(p.id); });
+  const pMarkers = {}; S.pods.forEach(p => { pMarkers[p.id] = L.circleMarker(S.podLatLon(p), { radius: 4, color: '#031a33', weight: 1.5, fillColor: '#ffc94a', fillOpacity: 1 }).addTo(map).bindTooltip(p.id); });
   const aLayer = L.layerGroup().addTo(map);
   S.buoys.forEach(b => L.marker([b.lat, b.lon], { interactive: false, icon: L.divIcon({ className: '', iconSize: null, iconAnchor: [-24, 44], html: `<div class="maplab">${b.name.split(' · ')[1] || b.name}<small>Buoy ${b.id} · 4 pods</small></div>` }) }).addTo(map));
 
@@ -38,7 +38,7 @@
       $$('[data-c]').forEach(b => b.onclick = () => { const a = S.alerts.find(x => x.id == b.dataset.c); if (a.level === 'r') openMsg(a); else S.confirm(a.id); });
       $$('[data-d]').forEach(b => b.onclick = () => S.dismiss(+b.dataset.d));
       $('#log').innerHTML = S.log.slice(0, 40).map(l => `<div><span>${l.t}</span> ${l.msg}</div>`).join('');
-      S.pods.forEach(p => pMarkers[p.id].setLatLng(S.podLatLon(p)).setStyle({ fillColor: p.state.startsWith('Surfacing') ? '#ff8a3d' : '#eadfc8' }));
+      S.pods.forEach(p => pMarkers[p.id].setLatLng(S.podLatLon(p)).setStyle({ fillColor: p.state.startsWith('Surfacing') ? '#ff5f7e' : '#ffc94a' }));
       S.buoys.forEach(b => bMarkers[b.id].setPopupContent(`<b>${b.name}</b><br>Battery ${Math.round(b.battery)}% · waves ${b.wave} m<br>4 pods · tether 40 m`));
       aLayer.clearLayers(); open.forEach(a => { const p = S.podById(a.pod.split('·')[0]); if (p) L.marker(S.podLatLon(p), { icon: pulse(a.level) }).addTo(aLayer).bindPopup(`<b>${a.title}</b><br>${a.detail}`); });
     }
@@ -83,7 +83,7 @@
     for (let h = 0; h <= 24; h += 3) { const x = pad + h / 24 * (W - pad - 10); g.beginPath(); g.moveTo(x, 10); g.lineTo(x, H - 22); g.stroke(); g.fillText(h + ':00', x - 12, H - 6); }
     for (let w = 0; w <= 200; w += 50) { const y = H - 22 - w / 200 * (H - 40); g.fillText(w + ' W', 2, y + 4); }
     const X = h => pad + h / 24 * (W - pad - 10), Y = w => H - 22 - w / 200 * (H - 40);
-    g.beginPath(); for (let h = 0; h <= 24; h += .1) { const w = Math.max(0, Math.sin(Math.PI * (h - 6) / 12)) * 160; h ? g.lineTo(X(h), Y(w)) : g.moveTo(X(h), Y(w)); } g.lineTo(X(24), Y(0)); g.lineTo(X(0), Y(0)); g.fillStyle = 'rgba(245,196,81,.18)'; g.fill(); g.strokeStyle = '#f5c451'; g.lineWidth = 2; g.stroke();
+    g.beginPath(); for (let h = 0; h <= 24; h += .1) { const w = Math.max(0, Math.sin(Math.PI * (h - 6) / 12)) * 160; h ? g.lineTo(X(h), Y(w)) : g.moveTo(X(h), Y(w)); } g.lineTo(X(24), Y(0)); g.lineTo(X(0), Y(0)); g.fillStyle = 'rgba(255,201,74,.25)'; g.fill(); g.strokeStyle = '#f5c451'; g.lineWidth = 2; g.stroke();
     g.strokeStyle = '#6fe0cf'; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(X(0), Y(30)); g.lineTo(X(24), Y(30)); g.stroke(); g.setLineDash([]);
     const now = new Date(), hn = now.getHours() + now.getMinutes() / 60; g.strokeStyle = '#fff'; g.beginPath(); g.moveTo(X(hn), 10); g.lineTo(X(hn), H - 22); g.stroke();
     g.fillStyle = '#f5c451'; g.fillText('solar production (~1,200 Wh/day)', X(7), 22); g.fillStyle = '#6fe0cf'; g.fillText('average load ~30 W (~720 Wh/day: 4 pods × ~123 + buoy ~230)', X(13.2), Y(30) - 6); g.fillStyle = '#fff'; g.fillText('now', X(hn) + 4, 22);
