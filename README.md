@@ -8,11 +8,12 @@ TurtleNet is an idea for watching the protected marine reserves of Al Dhafra (Ma
 
 ![Turtle pod concept](design/renders/turtle-pod-4-views.jpg)
 
-## Live dashboard
+## Live site
 
-**https://krmqnx.github.io/Dhafra-SaltPrint---MK-Impact/dashboard/** (GitHub Pages)
+- Project page: **https://krmqnx.github.io/Dhafra-SaltPrint---MK-Impact/**
+- Dashboard: **https://krmqnx.github.io/Dhafra-SaltPrint---MK-Impact/dashboard/**
 
-Run it locally with any static server, for example `cd dashboard && python3 -m http.server 8000`.
+Run it locally with any static server from the repo root, for example `python3 -m http.server 8000`.
 
 | View | What it does |
 |---|---|
@@ -38,6 +39,7 @@ Run it locally with any static server, for example `cd dashboard && python3 -m h
 ## Repository
 
 ```
+index.html   project landing page (assets in site/)
 dashboard/   static web app (HTML/CSS/JS, Leaflet), served by GitHub Pages
 design/      logo, turtle pod renders, early 3D models (GLB)
 docs/        concept presentation and cover letter (PDF)
@@ -45,7 +47,8 @@ docs/        concept presentation and cover letter (PDF)
 
 ## Credits and tools
 
-- Map: [Leaflet](https://leafletjs.com) (BSD-2), tiles © OpenStreetMap contributors © CARTO.
+- Map: [Leaflet](https://leafletjs.com) (BSD-2), drawn offline with a simplified coastline from [world-geojson](https://github.com/georgique/world-geojson).
+- Fonts: Bricolage Grotesque and Instrument Sans (SIL Open Font License).
 - Reserve outlines on the map are approximate, for illustration only.
 - AI tools used: Claude (code, writing, analysis), ChatGPT (logo and turtle concept images), Meta AI (design critique).
 
