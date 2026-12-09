@@ -175,3 +175,12 @@ h3{font:680 21px/1.2 var(--disp);margin:0 0 8px;letter-spacing:-.01em}
 }
 @media (prefers-reduced-motion:reduce){.ex-sea:before,.ex-card .hint:before{animation:none}.ex-card{transition:opacity .2s}}
 .ex-load{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08);transition:opacity .6s}.ex-load i{display:block;height:100%;width:0;background:var(--sun);transition:width .2s}.explore.loaded .ex-load{opacity:0}
+
+/* cards: contents arrive one after another */
+.ex-card>*{opacity:0;transform:translateY(12px);transition:opacity .4s var(--ease),transform .55s var(--ease)}
+.ex-card.on>*{opacity:1;transform:none}
+.ex-card.on>*:nth-child(2){transition-delay:.08s}.ex-card.on>*:nth-child(3){transition-delay:.16s}.ex-card.on>*:nth-child(4){transition-delay:.24s}.ex-card.on>*:nth-child(5){transition-delay:.32s}
+.ex-card .read dd{transition:color .3s}
+.ex-card.on .verdict{animation:vpop .5s var(--ease) .3s both}
+@keyframes vpop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.ex-card>*{transition:none;opacity:1;transform:none}.ex-card.on .verdict{animation:none}}
