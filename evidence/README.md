@@ -1,0 +1,21 @@
+# Evidence — TurtleNet (Environment track)
+
+Everything here is real material from our work. Phone numbers are blacked out for privacy. Nothing has been edited except that.
+
+| Folder | What is inside | Date |
+|---|---|---|
+| [`partnership/ead/`](partnership/ead/) | Our request to the Environment Agency – Abu Dhabi (sent through TAMM), EAD's reply asking for 7 points of detail, our two replies (cover letter, deck, 3D models, then a technical appendix in Arabic) | 7–8 Dec 2026 |
+| [`partnership/outreach/`](partnership/outreach/) | Other support requests (to be added by the team) | — |
+| [`meetings/2026-12-04-idea-review/`](meetings/2026-12-04-idea-review/) | Screenshots from our team call reviewing our earlier Environment idea (*Mazare'na*, a farm platform) before we dropped it and moved to TurtleNet | 4 Dec 2026, 5:02–5:03 AM |
+| [`meetings/2026-12-09-team-meeting/`](meetings/2026-12-09-team-meeting/) | Agenda of our 9 December team meeting (both tracks) and the meeting notes | 9 Dec 2026 |
+| [`scientific-review/`](scientific-review/) | Our 2-page research paper with the physics calculations (energy, tether, pressure, storm mode, detection), **submitted to our school physics teacher for review**. Not signed yet | 7 Dec 2026 |
+| [`design-history/`](design-history/) | An earlier concept image of the turtle pod (with a camera), before we removed the camera and moved to the current design | 8 Dec 2026 |
+| [`user-testing/`](user-testing/) | Results of real user tests for Check-in 3 (to be added) | by 15 Dec |
+
+The cover letter and presentation we sent to EAD are in [`../docs/`](../docs/).
+
+## How the idea changed
+
+1. **SandPass** (desert eco-navigation) — dropped, weak impact.
+2. **Mazare'na** (farm irrigation and salinity platform) — dropped, too close to existing products.
+3. **Smart Coral → Smart Turtle → TurtleNet** — a seabed monitoring "coral", then a turtle-shaped pod, then a solar buoy with 4 moving turtle pods and a dashboard as the core.

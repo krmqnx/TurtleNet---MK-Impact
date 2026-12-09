@@ -8,6 +8,12 @@ TurtleNet is an idea for watching the protected marine reserves of Al Dhafra (Ma
 
 ![Turtle pod concept](design/renders/turtle-pod-4-views.jpg)
 
+## Check-in 2 (10 December 2026)
+
+- **Plan** (what we build, for whom, what is done by 15 December): [PLAN.md](PLAN.md)
+- **First piece of work:** the live dashboard below, with a working boat / dolphin sound classifier
+- **Evidence** (EAD outreach, team meetings, physics review, design history): [evidence/](evidence/)
+
 ## Live site
 
 - Project page: **https://krmqnx.github.io/TurtleNet---MK-Impact/**
@@ -43,6 +49,8 @@ index.html   project landing page (assets in site/)
 dashboard/   static web app (HTML/CSS/JS, Leaflet), served by GitHub Pages
 design/      logo, turtle pod renders, early 3D models (GLB)
 docs/        concept presentation and cover letter (PDF)
+evidence/    partnership emails, meetings, scientific review, user tests
+PLAN.md      build plan and milestones
 ```
 
 ## Credits and tools
