@@ -9,7 +9,7 @@ function init() {
   const dots = [...sec.querySelectorAll('.ex-dots li')];
   const N = cards.length;
   const g = canvas.getContext('2d');
-  const NA = 95, NB = 95, V = '20261209d';
+  const NA = 95, NB = 95, V = '20261209f';
   const pad = n => String(n).padStart(3, '0');
   const A = [], B = []; let HI = null;
   const load = (src) => new Promise(res => { const im = new Image(); im.decoding = 'async'; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
@@ -53,9 +53,9 @@ function init() {
     if (s < 1.35) return { img: nearest(B, Math.round(clamp((s - .8) / .55) * (NB - 1))) || nearest(A, NA - 1), view: VIEW.ex, ch: 1 };
     const hi = HI || nearest(B, NB - 1);
     if (s < 1.6) return { img: hi, view: mix(VIEW.ex, VIEW.cap, ease(clamp((s - 1.35) / .25)), false), ch: 1 };
-    const k = Math.min(N - 1, Math.floor(s)), f = s - k;
+    const k = Math.min(N - 1, Math.floor(s + .003)), f = Math.max(0, s - k);
     const from = VIEW[order[k]] || VIEW.full, to = VIEW[order[Math.min(N - 1, k + 1)]] || VIEW.full;
-    if (k >= N - 1 || f < .5) return { img: hi, view: from, ch: k };
+    if (k >= N - 1 || f < .5) return { img: hi, view: from, ch: k, hold: true };
     const w = ease(clamp((f - .5) / .45));
     return { img: hi, view: mix(from, to, w, true), ch: f > .75 ? k + 1 : k };
   }
@@ -63,23 +63,96 @@ function init() {
   let BG = '#00325e';
   const S = { oil: false, sound: null, soundT: 0, algae: 0, lift: 0, liftT: 0, storm: false };
 
+  // ---- life: bubbles, light rays, drift, callouts ----
+  const FX = { px: 0, py: 0, mx: 0, my: 0, call: 0, shownAt: 0, last: 0, lastProg: 0, vel: 0 };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const bubbles = Array.from({ length: 46 }, () => ({ x: Math.random(), y: Math.random(), r: rnd(1.5, 6), sp: rnd(.03, .09), w: rnd(0, 7), z: rnd(.4, 1) }));
+  const snow = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: rnd(.6, 1.8), sp: rnd(.004, .014), w: rnd(0, 7) }));
+  addEventListener('pointermove', e => { FX.mx = e.clientX / innerWidth - .5; FX.my = e.clientY / innerHeight - .5; }, { passive: true });
+  const CALL = {
+    1: [[.54, .5, 'Titanium capsule', '#ffffff']],
+    2: [[.105, .71, 'UV + refractive oil sensor', '#ff7a59']],
+    3: [[.32, .16, 'Hydrophone', '#ffc83d'], [.39, .2, 'Hydrophone', '#ffc83d']],
+    4: [[.389, .94, 'Water probes', '#3fe0c5']],
+    5: [[.61, .9, 'Down-looking sonar', '#8fe9ff']],
+    6: [[.838, .49, 'Rear thruster', '#ff7a59'], [.932, .46, 'Rear thruster', '#ff7a59']],
+    7: [[.105, .71, 'Oil', '#ff7a59'], [.32, .16, 'Sound', '#ffc83d'], [.389, .94, 'Water', '#3fe0c5'], [.61, .9, 'Seabed', '#8fe9ff'], [.885, .47, 'Move', '#ff7a59']],
+  };
+  function rays(t) { // soft light shafts from the surface, drawn over the pod
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 5; i++) {
+      const x0 = W * (.2 + i * .17) + Math.sin(t * .21 + i * 1.7) * W * .04, wd = W * (.05 + .03 * Math.sin(i * 2.1 + 1)), sk = W * .14;
+      const a = .05 + .03 * Math.sin(t * .45 + i * 1.3);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.transform(1, 0, -sk / H, 1, x0, 0);
+      const gx = g.createLinearGradient(-wd, 0, wd, 0); gx.addColorStop(0, 'rgba(170,230,255,0)'); gx.addColorStop(.5, `rgba(170,230,255,${a})`); gx.addColorStop(1, 'rgba(170,230,255,0)');
+      g.fillStyle = gx; const steps = 6; for (let j = 0; j < steps; j++) { g.globalAlpha = 1 - j / steps; g.fillRect(-wd, H * .85 * j / steps, wd * 2, H * .85 / steps + 1); }
+    }
+    g.restore(); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function particles(dt, t) {
+    g.save();
+    const push = FX.vel * 26; // bubbles stream past when you scroll
+    snow.forEach(p => { p.y += (p.sp - push * .25) * dt; p.y = (p.y + 1.1) % 1.1; const x = (p.x + Math.sin(t * .3 + p.w) * .01) * W - FX.px * .4;
+      g.fillStyle = 'rgba(220,245,255,.35)'; g.beginPath(); g.arc(x, p.y * H, p.r, 0, 7); g.fill(); });
+    bubbles.forEach(b => { b.y -= (b.sp + push * b.z) * dt; if (b.y < -.05) { b.y = 1.05; b.x = Math.random(); } if (b.y > 1.06) { b.y = -.04; b.x = Math.random(); }
+      const x = (b.x + Math.sin(t * 1.4 + b.w) * .006) * W - FX.px * b.z * 1.5, y = b.y * H, r = b.r * b.z;
+      g.strokeStyle = `rgba(210,245,255,${.35 * b.z})`; g.lineWidth = 1; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
+      g.fillStyle = `rgba(255,255,255,${.5 * b.z})`; g.beginPath(); g.arc(x - r * .35, y - r * .35, r * .28, 0, 7); g.fill(); });
+    g.restore();
+  }
+  function scan(P, k) { // a light sweep across the pod while it comes apart
+    if (k <= 0 || k >= 1) return; const bw = P.iw * P.sc, x = P.x + bw * (.08 + k * .84), a = Math.sin(Math.PI * k);
+    g.save(); g.globalCompositeOperation = 'lighter';
+    const band = g.createLinearGradient(x - 110, 0, x + 6, 0); band.addColorStop(0, 'rgba(63,224,197,0)'); band.addColorStop(1, 'rgba(63,224,197,.3)');
+    const n = 24; for (let j = 0; j < n; j++) { const v = Math.sin(Math.PI * (j + .5) / n), y0 = Math.round(H * j / n), y1 = Math.round(H * (j + 1) / n); g.globalAlpha = a * v;
+      g.fillStyle = band; g.fillRect(x - 110, y0, 116, y1 - y0); g.fillStyle = 'rgba(200,255,245,.85)'; g.fillRect(x + 4, y0, 2, y1 - y0); }
+    g.restore();
+  }
+  function callouts(list, at, t) {
+    const k = clamp((t - FX.shownAt - .25) / .7), e = 1 - Math.pow(1 - k, 3), A = FX.call; if (A < .02) return;
+    g.save(); g.font = `650 ${mobile ? 12 : 14}px "Instrument Sans", system-ui, sans-serif`; g.textBaseline = 'middle';
+    list.forEach(([nx, ny, label, col], i) => {
+      const [x, y] = at(nx, ny); const dirX = x > W * .78 ? -1 : 1;
+      const ex = x + dirX * (mobile ? 34 : 56) * (i % 2 ? .7 : 1), ey = y + (ny > .5 ? 1 : -1) * (mobile ? 44 : 70) * (i % 2 ? 1.5 : 1);
+      const hx = ex + dirX * (mobile ? 20 : 34);
+      // pulse rings
+      for (let r = 0; r < 2; r++) { const ph = (t * .8 + r * .5) % 1; g.strokeStyle = col; g.globalAlpha = A * (1 - ph) * .9; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 6 + ph * 26, 0, 7); g.stroke(); }
+      g.globalAlpha = A; g.fillStyle = col; g.beginPath(); g.arc(x, y, 4.5, 0, 7); g.fill();
+      g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 4.5, 0, 7); g.stroke();
+      // leader line draws itself in
+      const L1 = Math.hypot(ex - x, ey - y), L2 = Math.abs(hx - ex), tot = L1 + L2, d = e * tot;
+      g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y);
+      if (d <= L1) g.lineTo(x + (ex - x) * d / L1, y + (ey - y) * d / L1); else { g.lineTo(ex, ey); g.lineTo(ex + dirX * (d - L1), ey); } g.stroke();
+      if (k > .55) { const ta = A * clamp((k - .55) / .45), tw = g.measureText(label).width, padX = 10, bh = mobile ? 24 : 28;
+        const bx = dirX > 0 ? hx + 4 : hx - 4 - tw - padX * 2; g.globalAlpha = ta;
+        g.fillStyle = 'rgba(4,30,58,.82)'; g.beginPath(); g.roundRect(bx, ey - bh / 2, tw + padX * 2, bh, bh / 2); g.fill();
+        g.fillStyle = col; g.fillRect(dirX > 0 ? bx : bx + tw + padX * 2 - 3, ey - bh / 2 + 7, 3, bh - 14);
+        g.fillStyle = '#fff'; g.fillText(label, bx + padX, ey + 1); }
+    });
+    g.restore();
+  }
+
   function place(img, view) {
     const iw = img.naturalWidth, ih = img.naturalHeight;
     const base = mobile ? (W / iw) * 1.22 : Math.max(W / iw, H / ih);
     const sc = base * view[2];
     const fx = mobile ? .5 : view[2] < 1 ? .58 : lerp(.62, .66, clamp(view[2] - 1)), fy = mobile ? .32 : .52;
-    return { x: fx * W - view[0] * iw * sc, y: fy * H - view[1] * ih * sc + S.lift * H, sc, iw, ih };
+    return { x: fx * W - view[0] * iw * sc + FX.px, y: fy * H - view[1] * ih * sc + S.lift * H + FX.py, sc, iw, ih };
   }
 
   function draw(t) {
     const s = smooth * (N - 1), st = stateAt(s);
-    if (st.ch !== shown) { shown = st.ch; cards.forEach((c, k) => c.classList.toggle('on', k === shown)); dots.forEach((d, k) => { d.classList.toggle('on', k === shown); d.classList.toggle('past', k < shown); }); }
+    const dt = Math.min(.05, t - (FX.last || t)); FX.last = t;
+    FX.call = lerp(FX.call, st.hold && CALL[st.ch] ? 1 : 0, .12);
+    const still2 = still; FX.px = lerp(FX.px, still2 ? 0 : FX.mx * (mobile ? 0 : -18), .05); FX.py = lerp(FX.py, still2 ? 0 : Math.sin(t * .9) * (mobile ? 3 : 6) + FX.my * (mobile ? 0 : -10), .08);
+    if (st.ch !== shown) { FX.shownAt = t; shown = st.ch; cards.forEach((c, k) => c.classList.toggle('on', k === shown)); dots.forEach((d, k) => { d.classList.toggle('on', k === shown); d.classList.toggle('past', k < shown); }); }
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.fillStyle = st.swim ? '#0a4f6e' : BG; g.fillRect(0, 0, W, H);
-    if (!st.img) return;
+        if (!st.img) return;
     const P = place(st.img, st.view);
     g.imageSmoothingQuality = 'high';
     g.drawImage(st.img, P.x, P.y, P.iw * P.sc, P.ih * P.sc);
+    if (!still && !st.swim) rays(t);
     if (st.swim) { // melt the water frame's edges into the page colour
       const bw = P.iw * P.sc, bh = P.ih * P.sc, fb = '10,79,110';
       let gr = g.createLinearGradient(0, P.y + bh * .78, 0, P.y + bh); gr.addColorStop(0, `rgba(${fb},0)`); gr.addColorStop(1, `rgba(${fb},1)`); g.fillStyle = gr; g.fillRect(P.x, P.y + bh * .78, bw, bh * .22 + 1);
@@ -102,7 +175,7 @@ function init() {
     }
     if (ch === 4 && onHi) { // probe tips sampling
       const tips = [.336, .362, .389, .416, .443]; const cols = ['#5fd4ff', '#5fd4ff', '#ffc83d', '#8bd450', '#ffc83d'];
-      tips.forEach((nx, i) => { const [x, y] = at(nx, .95); g.globalAlpha = .4 + .5 * Math.max(0, Math.sin(t * 3 + i)); g.fillStyle = cols[i]; g.beginPath(); g.arc(x, y, (6 + S.algae * 8) * u, 0, 7); g.fill(); });
+      tips.forEach((nx, i) => { const [x, y] = at(nx, .94); g.globalAlpha = .4 + .5 * Math.max(0, Math.sin(t * 3 + i)); g.fillStyle = cols[i]; g.beginPath(); g.arc(x, y, (6 + S.algae * 8) * u, 0, 7); g.fill(); });
     }
     if (ch === 5 && onHi) { // sonar ping
       const [x, y] = at(.61, .9); const ph = (t * .7) % 1, L = 520 * u;
@@ -115,6 +188,9 @@ function init() {
         g.strokeStyle = 'rgba(255,140,60,.6)'; g.lineWidth = 4 * u; g.setLineDash([14 * u, 18 * u]); g.beginPath(); g.arc(0, 0, 40 * u, 0, 7); g.stroke(); g.setLineDash([]); g.setTransform(dpr, 0, 0, dpr, 0, 0); });
     }
     g.restore();
+    if (s >= .8 && s < 1.35) scan(P, (s - .8) / .55);
+    if (!still) particles(dt, t);
+    if (onHi && CALL[ch]) callouts(CALL[ch], at, t);
     const cx = W * (mobile ? .5 : .62), cy = H * (mobile ? .32 : .5);
     const vg = g.createRadialGradient(cx, cy, Math.min(W, H) * .4, cx, cy, Math.max(W, H) * .85);
     vg.addColorStop(0, 'rgba(7,42,76,0)'); vg.addColorStop(1, 'rgba(7,42,76,.6)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
@@ -125,7 +201,7 @@ function init() {
   function loop() {
     requestAnimationFrame(loop);
     if (!visible) return;
-    smooth = still ? prog : lerp(smooth, prog, .16);
+    const before = smooth; smooth = still ? prog : lerp(smooth, prog, .16); if (Math.abs(prog - smooth) < 2e-4) smooth = prog; FX.vel = lerp(FX.vel, smooth - before, .2);
     S.lift = lerp(S.lift, S.liftT, .06);
     draw(performance.now() / 1000);
   }
