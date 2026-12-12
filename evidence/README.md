@@ -9,10 +9,10 @@ Everything here is real material from our work. Phone numbers are blacked out fo
 | [`meetings/2026-12-04-idea-review/`](meetings/2026-12-04-idea-review/) | Screenshots from our team call reviewing our earlier Environment idea (*Mazare'na*, a farm platform) before we dropped it and moved to TurtleNet | 4 Dec 2026, 5:02–5:03 AM |
 | [`meetings/2026-12-09-team-meeting/`](meetings/2026-12-09-team-meeting/) | Agenda of our 9 December team meeting (both tracks) and the meeting notes | 9 Dec 2026 |
 | [`scientific-review/`](scientific-review/) | Our 2-page research paper with the physics calculations (energy, tether, pressure, storm mode, detection), **submitted to our school physics teacher for review**. Not signed yet | 7 Dec 2026 |
-| [`design-history/`](design-history/) | An earlier concept image of the turtle pod (with a camera), before we removed the camera and moved to the current design | 8 Dec 2026 |
-| [`user-testing/`](user-testing/) | Results of real user tests for Check-in 3 (to be added) | by 15 Dec |
+| [`design-history/`](design-history/) | How the turtle pod changed: the early camera concept, four design iterations, the dropped reef shelter, and why each change was made | 8–9 Dec 2026 |
+| [`user-testing/`](user-testing/) | Real user tests for Milestone 3: testers, feedback template, CSV results, recordings | by 15 Dec |
 
-The cover letter and presentation we sent to EAD are in [`../docs/`](../docs/).
+The cover letter and presentation we sent to EAD are in [`../docs/`](../docs/), with our prior-art note and the list of AI tools we used.
 
 ## How the idea changed
 

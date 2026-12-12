@@ -14,6 +14,26 @@ TurtleNet is an idea for watching the protected marine reserves of Al Dhafra (Ma
 - **First piece of work:** the live dashboard below, with a working boat / dolphin sound classifier
 - **Evidence** (EAD outreach, team meetings, physics review, design history): [evidence/](evidence/)
 
+## Quick links for judges
+
+| | |
+|---|---|
+| Live dashboard | https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/ |
+| Project page | https://krmqnx.github.io/TurtleNet---MK-Impact/ |
+| Build plan | [PLAN.md](PLAN.md) |
+| Evidence (EAD outreach, meetings, physics review, design history, user tests) | [evidence/](evidence/) |
+| What already exists and what is new | [docs/PRIOR-ART.md](docs/PRIOR-ART.md) |
+| AI tools we used | [docs/AI-TOOLS.md](docs/AI-TOOLS.md) |
+| Screenshots | [docs/screenshots/](docs/screenshots/) |
+
+## Screenshots
+
+| Overview: map, live alerts, demo scenarios | Sound Lab: real in-browser classifier |
+|---|---|
+| ![Dashboard overview](docs/screenshots/02-dashboard-overview.png) | ![Sound Lab result](docs/screenshots/03-sound-lab.png) |
+| **Turtle pods: 4 pods around a buoy** | **Energy: solar input vs load** |
+| ![Pods view](docs/screenshots/04-pods.png) | ![Energy view](docs/screenshots/05-energy.png) |
+
 ## Live site
 
 - Project page: **https://krmqnx.github.io/TurtleNet---MK-Impact/**
@@ -47,9 +67,9 @@ Run it locally with any static server from the repo root, for example `python3 -
 ```
 index.html   project landing page (assets in site/)
 dashboard/   static web app (HTML/CSS/JS, Leaflet), served by GitHub Pages
-design/      logo, turtle pod renders, early 3D models (GLB)
-docs/        concept presentation and cover letter (PDF)
-evidence/    partnership emails, meetings, scientific review, user tests
+design/      logo, turtle pod renders (final: design/renders/turtle-pod-final.jpg), early 3D models (GLB)
+docs/        EAD presentation and cover letter (PDF), prior-art note, AI tools used, screenshots
+evidence/    partnership emails, meetings, scientific review, design history, user tests
 PLAN.md      build plan and milestones
 ```
 
@@ -58,7 +78,7 @@ PLAN.md      build plan and milestones
 - Map: [Leaflet](https://leafletjs.com) (BSD-2), drawn offline with a simplified coastline from [world-geojson](https://github.com/georgique/world-geojson).
 - Fonts: Bricolage Grotesque and Instrument Sans (SIL Open Font License).
 - Reserve outlines on the map are approximate, for illustration only.
-- AI tools used: Claude (code, writing, analysis), ChatGPT (logo and turtle concept images), Meta AI (design critique).
+- AI tools used: see [docs/AI-TOOLS.md](docs/AI-TOOLS.md).
 
 ## License
 
