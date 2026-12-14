@@ -2,6 +2,9 @@
 
 Milestone 3 needs at least 2 real people who tried TurtleNet themselves, a short recording, and written feedback per tester.
 
+- Test script (5 tasks, 3 questions, pass rule): [`TEST-SCRIPT.md`](TEST-SCRIPT.md)
+- Recordings go in [`videos/`](videos/), written feedback and CSV results in [`feedback/`](feedback/)
+
 | Tester (role) | Relation to the problem | Status |
 |---|---|---|
 | Physics teacher | Reviews our physics values and calculations (energy, tether, pressure, detection) | Planned |

@@ -22,17 +22,23 @@ TurtleNet is an idea for watching the protected marine reserves of Al Dhafra (Ma
 | Project page | https://krmqnx.github.io/TurtleNet---MK-Impact/ |
 | Build plan | [PLAN.md](PLAN.md) |
 | Evidence (EAD outreach, meetings, physics review, design history, user tests) | [evidence/](evidence/) |
+| Data sources and what the real data shows | [dashboard/DATA-SOURCES.md](dashboard/DATA-SOURCES.md) |
+| User test script, tester videos and feedback | [evidence/user-testing/](evidence/user-testing/) |
 | What already exists and what is new | [docs/PRIOR-ART.md](docs/PRIOR-ART.md) |
 | AI tools we used | [docs/AI-TOOLS.md](docs/AI-TOOLS.md) |
 | Screenshots | [docs/screenshots/](docs/screenshots/) |
 
 ## Screenshots
 
-| Overview: map, live alerts, demo scenarios | Sound Lab: real in-browser classifier |
+| Overview: real map, live alerts, sea state | Water & zones: 8 readings per turtle zone |
 |---|---|
-| ![Dashboard overview](docs/screenshots/02-dashboard-overview.png) | ![Sound Lab result](docs/screenshots/03-sound-lab.png) |
-| **Turtle pods: 4 pods around a buoy** | **Energy: solar input vs load** |
-| ![Pods view](docs/screenshots/04-pods.png) | ![Energy view](docs/screenshots/05-energy.png) |
+| ![Overview](docs/screenshots/02-dashboard-overview.png) | ![Water and zones](docs/screenshots/03-water-and-zones.png) |
+| **Reserve analytics: real ships, species records, trends** | **Agents room: 6 AI agents, a human approves** |
+| ![Reserve analytics](docs/screenshots/04-reserve-analytics.png) | ![Agents room](docs/screenshots/05-agents-room.png) |
+| **Turtles & buoys: 4 pods around each buoy** | **Arabic interface** |
+| ![Turtles and buoys](docs/screenshots/07-turtles-and-buoys.png) | ![Arabic overview](docs/screenshots/11-overview-arabic.png) |
+
+More in [docs/screenshots/](docs/screenshots/).
 
 ## Live site
 
@@ -41,19 +47,34 @@ TurtleNet is an idea for watching the protected marine reserves of Al Dhafra (Ma
 
 Run it locally with any static server from the repo root, for example `python3 -m http.server 8000`.
 
+Everything works in **English and Arabic**. A **Demo mode** button walks through the main story in 5 steps, with the line to say at each step.
+
 | View | What it does |
 |---|---|
-| Overview | Map of both reserves, buoys and pods, live alerts (yellow / orange / red), and demo scenarios: illegal boat, oil, red tide, rare species, storm |
+| Overview | Real map of both reserves (official outlines, coastline, depth), live alerts (yellow / orange / red), live sea state, marine life, buoy battery, reserve health. Demo scenarios sit behind one **Scenarios** button: night boat, Coast Guard patrol, new animal, oil sheen, red tide, unknown sound, storm |
+| Water & zones | One page per turtle zone: temperature, salinity, oxygen, pH, chlorophyll (red-tide risk), turbidity, oil check, underwater noise, 24 h / 7 day charts, zone health, and a table comparing all 8 zones |
+| Reserve analytics | Marawah, Al Yasat or both: key findings, weekly report for EAD, water-quality trends, **real ship detections** (satellite radar + AIS), **real species records**, boats and speed-limit breaks, coverage |
+| Agents room | 6 AI agents (Watch, Fleet, Water, Reporter, Maintenance, Life) that hand work to each other, start their own missions, and show every step. A ranger approves anything that leaves the reserve. Autonomy level and guardrails are always visible |
 | Sound Lab | **Real, working AI**: upload, record (mic or DIY hydrophone) or pick a clip. It is classified in the browser as *boat / dolphin / boat + dolphin / ambient* using FFT band energy, engine tonal lines and 5–20 kHz whistle detection |
-| Pods | Radar of the 4 pods around a buoy with 12 live readings each |
+| Turtles & buoys | A page per buoy and per numbered turtle: battery, depth, health checks, tether, coordination radar (each turtle guards one direction, 2 must agree before orange) |
 | Energy | Solar input vs load, operating modes, per-pod energy budget |
 | User test | Timed tasks for real testers, with ratings and CSV export (for Check-in 3) |
+| Settings | Language, sound, autonomy, alert routing (demo contacts), thresholds, photo policy |
 
 ### What is real and what is simulated
 
-- **Real:** the sound classifier (`dashboard/js/classifier.js`) runs on any audio you give it, and so does the user-test logger.
-- **Simulated:** the buoy and pod sensor readings, positions and alerts (`dashboard/js/sim.js`). No hardware is deployed yet.
+Every card in the dashboard carries a tag: **Real data**, **Ocean model** or **Simulated**. Full list with numbers: [dashboard/DATA-SOURCES.md](dashboard/DATA-SOURCES.md).
+
+- **Real:** reserve outlines and coastline (OpenStreetMap), water depth (GEBCO), species records inside each reserve (GBIF), 12 months of ship detections (Global Fishing Watch: Sentinel-1 radar matched to AIS), speed limits (Abu Dhabi Maritime Safety Map 2025), and the Sound Lab classifier on any audio you give it.
+- **Ocean model:** sea temperature, waves, current and wind, live from Open-Meteo Marine (a saved snapshot is shown when offline).
+- **Simulated:** the turtle and buoy sensor readings, boats and alerts, because the device is still a prototype. They start from today's real sea temperature and real buoy depth.
+- **AI agents:** inside claude.ai the planner can call Claude; on this public site it runs on built-in rules, and each incident says which planner ran.
 - **Sample clips** in `dashboard/samples/` are *synthetic*, made by `dashboard/tools/make-test-clips.js`. Testing on real underwater recordings is the next step.
+
+### What the real data shows
+
+- **Marawah:** 1,344 radar ship detections in 12 months, **32% sending no AIS signal**. **Al Yasat:** 52 detections, **73% with no AIS**. Radar passes only every few days and misses small boats, so the real number is higher.
+- The public record has **0 dolphin observations** and only **2 dugong observations** inside both reserves (3,931 green turtle records come from one 2016–2019 tracking study). TurtleNet would add continuous, located sightings from the water.
 
 ## System concept (may change after expert feedback)
 
@@ -75,9 +96,13 @@ PLAN.md      build plan and milestones
 
 ## Credits and tools
 
-- Map: [Leaflet](https://leafletjs.com) (BSD-2), drawn offline with a simplified coastline from [world-geojson](https://github.com/georgique/world-geojson).
+- Map: [Leaflet](https://leafletjs.com) (BSD-2). Coastline and reserve outlines © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL). Depth: [GEBCO](https://www.gebco.net) grid.
+- Sea state: [Open-Meteo](https://open-meteo.com) Marine and Forecast APIs (CC BY 4.0).
+- Species records: [GBIF](https://www.gbif.org) occurrence data (each dataset under its own licence).
+- Ship detections and AIS: [Global Fishing Watch](https://globalfishingwatch.org) API, non-commercial use.
+- Speed rules: Abu Dhabi Maritime Safety Map (2025).
 - Fonts: Bricolage Grotesque and Instrument Sans (SIL Open Font License).
-- Reserve outlines on the map are approximate, for illustration only.
+- Agent avatars made by the team with ChatGPT image generation.
 - AI tools used: see [docs/AI-TOOLS.md](docs/AI-TOOLS.md).
 
 ## License
