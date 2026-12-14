@@ -54,17 +54,18 @@
       whistleFreq: peaksHi.length ? median(peaksHi) : null, engineFreq: lowPeakFreqs.length ? median(lowPeakFreqs) : null };
     return { features: f, spec: { frames, binHz } };
   }
+  const T = (en, ar) => (typeof window !== 'undefined' && window.t ? window.t(en, ar) : en);
   function decide(f) {
     const sig = (z) => 1 / (1 + Math.exp(-z));
     const pDolphin = f.canHearWhistle ? sig((f.whistleRate - 0.12) * 18) : 0;
     const pBoat = sig((f.engineRate - 0.35) * 10) * sig((f.lowShare - 0.45) * 12);
     let label, conf, why;
-    if (f.rms < 0.002) { label = 'ambient'; conf = 0.9; why = 'Very low sound level: nothing above background.'; }
-    else if (pBoat > 0.5 && pDolphin > 0.5) { label = 'boat+dolphin'; conf = Math.min(pBoat, pDolphin); why = `Engine tones near ${Math.round(f.engineFreq)} Hz AND whistles near ${(f.whistleFreq / 1000).toFixed(1)} kHz in the same clip: a vessel close to dolphins.`; }
-    else if (pDolphin > 0.5 && pDolphin >= pBoat) { label = 'dolphin'; conf = pDolphin; why = `Narrow tonal whistles around ${(f.whistleFreq / 1000).toFixed(1)} kHz in ${Math.round(f.whistleRate * 100)}% of the clip (dolphin band 5–20 kHz).`; }
-    else if (pBoat > 0.5) { label = 'boat'; conf = pBoat; why = `${Math.round(f.lowShare * 100)}% of the energy is below 1 kHz with steady tonal lines near ${Math.round(f.engineFreq)} Hz (engine / propeller band).`; }
-    else { label = 'ambient'; conf = 1 - Math.max(pBoat, pDolphin); why = 'Broadband noise with no steady engine tones and no whistles (waves, snapping shrimp, rain).'; }
-    if (!f.canHearWhistle) why += ' Note: this recording\'s sample rate is too low to hear dolphin whistles.';
+    if (f.rms < 0.002) { label = 'ambient'; conf = 0.9; why = T('Very low sound level: nothing above background.', 'مستوى صوت منخفض جداً: لا شيء فوق ضجيج الخلفية.'); }
+    else if (pBoat > 0.5 && pDolphin > 0.5) { label = 'boat+dolphin'; conf = Math.min(pBoat, pDolphin); why = T(`Engine tones near ${Math.round(f.engineFreq)} Hz AND whistles near ${(f.whistleFreq / 1000).toFixed(1)} kHz in the same clip: a vessel close to dolphins.`, `نغمات محرك قرب ${Math.round(f.engineFreq)} هرتز وصفير قرب ${(f.whistleFreq / 1000).toFixed(1)} كيلوهرتز في المقطع نفسه: سفينة قريبة من الدلافين.`); }
+    else if (pDolphin > 0.5 && pDolphin >= pBoat) { label = 'dolphin'; conf = pDolphin; why = T(`Narrow tonal whistles around ${(f.whistleFreq / 1000).toFixed(1)} kHz in ${Math.round(f.whistleRate * 100)}% of the clip (dolphin band 5–20 kHz).`, `صفير نغمي ضيق حول ${(f.whistleFreq / 1000).toFixed(1)} كيلوهرتز في ${Math.round(f.whistleRate * 100)}% من المقطع (نطاق الدلافين 5–20 كيلوهرتز).`); }
+    else if (pBoat > 0.5) { label = 'boat'; conf = pBoat; why = T(`${Math.round(f.lowShare * 100)}% of the energy is below 1 kHz with steady tonal lines near ${Math.round(f.engineFreq)} Hz (engine / propeller band).`, `${Math.round(f.lowShare * 100)}% من الطاقة تحت 1 كيلوهرتز مع خطوط نغمية ثابتة قرب ${Math.round(f.engineFreq)} هرتز (نطاق المحرك / المروحة).`); }
+    else { label = 'ambient'; conf = 1 - Math.max(pBoat, pDolphin); why = T('Broadband noise with no steady engine tones and no whistles (waves, snapping shrimp, rain).', 'ضجيج واسع النطاق بلا نغمات محرك ثابتة ولا صفير (أمواج، روبيان طقّاق، مطر).'); }
+    if (!f.canHearWhistle) why += T(" Note: this recording's sample rate is too low to hear dolphin whistles.", ' ملاحظة: معدل العيّنات في هذا التسجيل منخفض جداً لسماع صفير الدلافين.');
     return { label, confidence: Math.max(0.5, Math.min(0.99, conf)), why, pBoat, pDolphin };
   }
   function classify(x, sr) { const a = analyse(x, sr); return { ...decide(a.features), features: a.features, spec: a.spec }; }

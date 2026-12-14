@@ -4,20 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TurtleNet · Al Dhafra Marine Monitoring (prototype)</title>
+<meta name="claude:search" content="A marine reserve monitoring dashboard prototype with a sidebar, map, alerts, sound classifier and a Turtles and buoys page. Pick a buoy and tap a numbered turtle to see its readings, battery reserve and health checks, and test events like a cut tether, a water leak or an animal near the tether. Light sand page with white cards, a navy sidebar and deep ocean-blue map and radar panels. Switch between English and Arabic.">
 <link rel="icon" href="assets/icon.png">
 <meta name="theme-color" content="#072a4c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/style.css?v=20261209c">
+<link rel="stylesheet" href="css/style.css?v=20261214">
 </head>
 <body>
 <aside class="nav">
   <a class="brand" href="../"><img src="assets/icon.png" alt=""><div><b>TurtleNet</b><span>Guardian of Al Dhafra</span></div></a>
   <button class="nv active" data-view="overview"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></i>Overview</button>
+  <button class="nv" data-view="zones"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg></i>Water &amp; zones</button>
+  <button class="nv" data-view="analytics"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i>Reserve analytics</button>
+  <button class="nv" data-view="agent"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M8 7h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3zM9.5 12h.01M14.5 12h.01M9.5 15.5h5M2.5 12v3M21.5 12v3"/></svg></i>Agents room <em class="agbadge" hidden>0</em></button>
   <button class="nv" data-view="sound"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l2-6 3 12 3-9 2 6 2-3h5"/></svg></i>Sound Lab <em>live AI</em></button>
-  <button class="nv" data-view="pods"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/></svg></i>Turtle pods</button>
+  <button class="nv" data-view="pods"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/></svg></i>Turtles &amp; buoys</button>
   <button class="nv" data-view="energy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></i>Energy</button>
   <button class="nv" data-view="test"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></i>User test</button>
   <button class="nv" data-view="about"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.5"/></svg></i>About</button>
+  <button class="nv" data-view="settings"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4z"/></svg></i>Settings</button>
   <div class="navfoot">
     <div class="proto">Student hackathon prototype</div>
     <p>Sound Lab analyses real audio in your browser. Sensor readings, pods and alerts elsewhere are <b>simulated</b> for the demo.</p>
@@ -26,14 +33,18 @@
 </aside>
 
 <nav class="mnav" aria-label="Sections">
-  <button class="nv active" data-view="overview">Overview</button><button class="nv" data-view="sound">Sound Lab</button><button class="nv" data-view="pods">Turtle pods</button><button class="nv" data-view="energy">Energy</button><button class="nv" data-view="test">User test</button><button class="nv" data-view="about">About</button>
+  <button class="nv active" data-view="overview">Overview</button><button class="nv" data-view="zones">Water &amp; zones</button><button class="nv" data-view="analytics">Reserve analytics</button><button class="nv" data-view="agent">Agents room <em class="agbadge" hidden>0</em></button><button class="nv" data-view="sound">Sound Lab</button><button class="nv" data-view="pods">Turtles &amp; buoys</button><button class="nv" data-view="energy">Energy</button><button class="nv" data-view="test">User test</button><button class="nv" data-view="about">About</button><button class="nv" data-view="settings">Settings</button>
 </nav>
 <main>
   <header class="top">
     <div><h1 id="vtitle">Overview</h1><div class="sub" id="clock">—</div></div>
     <div class="topr">
+      <button class="mute" id="muteBtn" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound on</span></button>
+      <div class="lang" role="group" aria-label="Language / اللغة"><button data-lang="en" lang="en">EN</button><button data-lang="ar" lang="ar">عربي</button></div>
       <div class="scen"><span>Demo scenario</span>
         <button data-scen="boat">Night boat in reserve</button>
+        <button data-scen="patrol">Coast Guard patrol</button>
+        <button data-scen="newspecies">New animal detected</button>
         <button data-scen="oil">Oil sheen</button>
         <button data-scen="redtide">Red tide risk</button>
         <button data-scen="species">Unknown sound</button>
@@ -44,12 +55,62 @@
 
   <!-- OVERVIEW -->
   <section class="view active" id="v-overview">
-    <div class="kpis" id="kpis"></div>
+    <div class="ovtop" id="ovTop"></div>
     <div class="ovgrid">
-      <div class="card dark mapcard"><div class="ch"><b>Marawah &amp; Al Yasat reserves</b><span class="muted small">Reserve outlines are approximate</span></div><div id="map"></div></div>
+      <div class="card dark mapcard"><div class="ch"><b>Marawah &amp; Al Yasat reserves</b><span class="muted small" id="mapSub"></span></div><div id="map" dir="ltr"></div></div>
       <div class="card alerts"><div class="ch"><b>Alerts</b><span class="legend"><i class="l y"></i>Watch <i class="l o"></i>Likely <i class="l r"></i>Confirmed</span></div><div id="alertList" class="alist"></div></div>
     </div>
-    <div class="card"><div class="ch"><b>Live event log</b><span class="muted">updates every 5 s</span></div><div id="log" class="log"></div></div>
+    <div class="ovcards" id="ovCards"></div>
+    <div class="glance" id="glance">
+      <div class="gh"><b class="gtitle">Today at a glance</b><span class="muted small">Since 06:00 · earlier alerts are simulated history, new ones come from the live demo</span><span class="pill" id="photoCount"></span></div>
+      <div class="gkpis" id="gk"></div>
+      <div class="gcharts">
+        <div class="card gwide"><div class="ch"><b>Alerts per hour</b><span class="muted small">3-hour average · hover for exact counts</span><span class="legend"><i class="l" style="background:#e76624"></i>Today <i class="l" style="background:#338ced"></i>Yesterday</span></div><div class="gplot" id="gLine"></div></div>
+        <div class="card"><div class="ch"><b>Alerts by type</b></div><div class="gdonut" id="gDonut"></div></div>
+        <div class="card"><div class="ch"><b>Who handled it</b></div><div id="gBy"></div></div>
+        <div class="card"><div class="ch"><b>Alerts per turtle</b><span class="legend"><i class="l" style="background:#338ced"></i>Marawah (A) <i class="l" style="background:#00a888"></i>Al Yasat (B)</span></div><div class="gplot short" id="gPods"></div></div>
+      </div>
+    </div>
+    <div id="seaCard"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="agstrip" id="agentStrip" aria-live="polite"></div>
+    <div class="card"><div class="ch"><b>Live event log</b><span class="muted small">updates every 5 s</span></div><div id="log" class="log"></div></div>
+  </section>
+
+  <!-- WATER & ZONES -->
+  <section class="view" id="v-zones">
+    <div class="fleetbar"><div class="podsel" id="zBuoy"></div><div class="nums" id="zNums"></div></div>
+    <div id="zBody" class="zbody"></div>
+  </section>
+
+  <!-- RESERVE ANALYTICS -->
+  <section class="view" id="v-analytics">
+    <div class="podsel ansel" id="anSel"></div>
+    <div id="anBody" class="anbody"></div>
+    <div id="realBox"></div>
+  </section>
+
+  <!-- AI AGENT -->
+  <section class="view" id="v-agent">
+    <div id="teamBox"></div>
+    <div class="agintro card"><div><b>Agent mode</b><p class="muted">The agent watches every alert, checks AIS, sends turtles, plans energy and writes the messages. It acts alone on checks inside the reserve. It never contacts the Coast Guard or EAD without your approval.</p></div><span class="pill ok" id="aiMode">Rule-based reasoning</span></div>
+    <div class="aggrid">
+      <div class="card"><div class="ch"><b>Agent thinking log</b><span class="muted small">Observed, Thinking, Action taken, Needs your approval</span></div><div id="incList" class="inclist"></div></div>
+      <div class="agside">
+        <div class="card"><div class="ch"><b>Vessel identity check (AIS)</b></div><div class="tblwrap"><table class="tbl" id="vesselTbl"></table></div></div>
+        <div class="card"><div class="ch"><b>Fleet and energy plan</b><span class="muted small">re-planned every 10 s</span></div><ul class="plan" id="planList"></ul></div>
+        <div class="card"><div class="ch"><b>Predictive maintenance</b></div><ul class="maint" id="maintList"></ul></div>
+        <div class="card"><div class="ch"><b>Learning from rangers</b><span class="muted small">alert threshold per type</span></div><ul class="learn" id="learnList"></ul><p class="muted small">Each Dismiss raises the threshold, each Confirm lowers it.</p></div>
+      </div>
+    </div>
+    <div class="aggrid2">
+      <div class="card"><div class="ch"><b>Ask the reserve</b></div>
+        <div id="chatLog" class="chatlog" aria-live="polite"></div>
+        <div class="chips"><button class="btn" data-q="What happened in Al Yasat last night?">What happened in Al Yasat last night?</button><button class="btn" data-q="Which turtle has the lowest battery?">Which turtle has the lowest battery?</button><button class="btn" data-q="Which boats are near the reserves?">Which boats are near the reserves?</button></div>
+        <form id="chatForm" class="tform"><input id="chatIn" aria-label="Your question" placeholder="Ask a question…"><button class="btn p">Ask</button></form></div>
+      <div class="card"><div class="ch"><b>Morning report for EAD</b></div><p class="muted small">The agent writes today's summary from the live data. Copy it into an email.</p><button class="btn p" id="reportBtn">Write today's report</button>
+        <div id="reportBox" hidden><pre id="reportOut" class="report"></pre><button class="btn" id="copyReport">Copy</button></div></div>
+    </div>
   </section>
 
   <!-- SOUND LAB -->
@@ -59,14 +120,14 @@
         <div class="ch"><b>Choose a sound</b></div>
         <div class="srcbtns">
           <label class="btn p">Upload recording<input type="file" id="file" accept="audio/*" hidden></label>
-          <button class="btn" id="rec">● Record from microphone / DIY hydrophone</button>
+          <button class="btn" id="rec"><i class="dot"></i><span>Record from microphone / DIY hydrophone</span></button>
         </div>
         <div class="muted small">Or try a test clip:</div>
         <div id="samples" class="samples"></div>
         <audio id="player" controls></audio>
         <div class="muted small" id="srcinfo"></div>
       </div>
-      <div class="card dark result" id="result">
+      <div class="card result" id="result">
         <div class="ch"><b>What the AI hears</b></div>
         <div class="rlabel" id="rlabel">Waiting for a sound…</div>
         <div class="rconf"><div class="bar"><div id="rbar"></div></div><span id="rconf"></span></div>
@@ -75,24 +136,31 @@
         <button class="btn p" id="sendDet" disabled>Send to alerts as Pod A2</button>
       </div>
     </div>
-    <div class="card dark"><div class="ch"><b>Spectrogram</b><span class="muted small">Time runs left to right, pitch goes up. Engines sit in 50–1000 Hz, dolphin whistles in 5–20 kHz.</span></div><canvas id="spec" height="300"></canvas></div>
+    <div class="card"><div class="ch"><b>Spectrogram</b><span class="muted small">Time runs left to right, pitch goes up. Engines sit in 50–1000 Hz, dolphin whistles in 5–20 kHz.</span></div><canvas id="spec" height="300"></canvas></div>
     <div class="card how"><b>How it works</b><p>The clip is split into short windows and turned into a frequency spectrum (FFT). Boat engines and propellers put most of their energy below 1 kHz with steady tonal lines. Dolphin whistles are narrow, sweeping tones between 5 and 20 kHz. The classifier measures both patterns and gives a label with a confidence. It runs fully in the browser; nothing is uploaded.</p></div>
   </section>
 
   <!-- PODS -->
   <section class="view" id="v-pods">
-    <div class="podsel" id="buoySel"></div>
-    <div class="podgrid">
-      <div class="card dark tether"><div class="ch"><b>Pod positions</b><span class="muted small">40 m tether, each pod roams within ~35 m</span></div><svg id="radar" viewBox="-110 -110 220 220"></svg>
-        <div class="muted small">Hydrophone listening range: engines ~1–3 km, dolphins ~0.5–1 km (depends on sea noise).</div></div>
-      <div class="podcards" id="podCards"></div>
+    <div class="fleetbar">
+      <div class="podsel" id="buoySel"></div>
+      <div class="nums" id="nums" aria-label="Pick the buoy or a turtle"></div>
+    </div>
+    <div class="fgrid">
+      <div class="card dark tether"><div class="ch"><b id="radTitle">Buoy A team</b><span class="pill ok" id="teamPill">4 of 4 active</span></div>
+        <svg id="radar2" viewBox="-135 -135 270 270" aria-label="Positions of the buoy and its 4 turtles"></svg>
+        <div class="boatnote" id="boatNote" hidden></div>
+        <ul class="rules"><li>The buoy leads. Each turtle guards one direction.</li><li>One turtle hears something, the nearest one goes to check.</li><li>Orange only when 2 turtles agree. Red only when a person confirms.</li><li>A turtle is lost, the others spread out to cover its area.</li></ul>
+        <div class="demo2"><span>Test the turtles</span><button data-f="animal">Animal near tether</button><button data-f="cut">Tether cut</button><button data-f="leak">Water leak</button><button data-f="reset">Reset</button></div>
+      </div>
+      <div class="card" id="fdetail" aria-live="polite"></div>
     </div>
   </section>
 
   <!-- ENERGY -->
   <section class="view" id="v-energy">
     <div class="kpis" id="ekpis"></div>
-    <div class="card dark"><div class="ch"><b>Buoy energy today</b><span class="muted">300 W panel · ~1,200 Wh/day design value · LiFePO4 1,000 Wh</span></div><canvas id="echart" height="280"></canvas></div>
+    <div class="card"><div class="ch"><b>Buoy energy today</b><span class="muted">300 W panel · ~1,200 Wh/day design value · LiFePO4 1,000 Wh</span></div><canvas id="echart" height="280"></canvas></div>
     <div class="egrid">
       <div class="card"><b>Power modes</b>
         <ul class="modes"><li><span class="pill ok">Normal</span>Hydrophones listen in cycles; full sensor sweep every 10 min.</li>
@@ -109,28 +177,64 @@
       <div id="tTasks" class="ttasks"></div>
       <div class="tform"><select id="tRate" aria-label="How useful is TurtleNet, 1 to 5"><option value="">How useful is TurtleNet? (1–5)</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><input id="tNote" aria-label="Comment" placeholder="Comment / what should change?"><button class="btn" id="tSave">Save result</button></div>
     </div>
-    <div class="card"><div class="ch"><b>Results</b><span><button class="btn" id="tCsv">Export CSV</button> <button class="btn ghost" id="tClear">Clear</button></span></div><table class="tbl" id="tTable"></table></div>
+    <div class="card"><div class="ch"><b>Results</b><span><button class="btn" id="tCsv">Export CSV</button> <button class="btn ghost" id="tClear">Clear</button></span></div><div class="tblwrap"><table class="tbl" id="tTable"></table></div></div>
   </section>
 
   <!-- ABOUT -->
+  <!-- AGENT PAGES -->
+  <section class="view agpage" id="v-ag-watch"></section>
+  <section class="view agpage" id="v-ag-fleet"></section>
+  <section class="view agpage" id="v-ag-water"></section>
+  <section class="view agpage" id="v-ag-reporter"></section>
+  <section class="view agpage" id="v-ag-maint"></section>
+  <section class="view agpage" id="v-ag-life"></section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="v-settings"><p class="muted small">Saved in this browser only. Changes apply at once.</p><div id="setBody"></div></section>
+
   <section class="view" id="v-about">
     <div class="about">
       <div class="card"><img src="assets/turtle-pod.jpg" alt="TurtleNet turtle pod concept render" class="hero"></div>
+      <div class="card" id="srcBox"></div>
       <div class="card"><b>What is TurtleNet?</b>
         <p>A solar buoy anchored in Marawah or Al Yasat reserve with 4 tethered robotic turtle pods. The pods move around the buoy, listen for boat engines and dolphins, measure water quality, and rise to the surface to confirm oil. Everything reaches this dashboard, which sends 3-level alerts to the Environment Agency – Abu Dhabi and the Coast Guard after a human confirms.</p>
         <p><b>Each pod measures:</b> sound (2 hydrophones), seabed and objects (sonar), temperature, salinity, dissolved oxygen, chlorophyll (red-tide early warning), pH, turbidity, oil (UV fluorescence + refractive index), position (GPS at surface + IMU).</p>
+        <p><b>Why Marawah:</b> it is the UAE's first UNESCO biosphere reserve, with seagrass meadows, coral reefs and mangroves.</p>
+        <ul class="facts"><li><b>3,931</b>green turtle tracking records inside the reserve (GBIF, 2016–2019)</li><li><b>3</b>sea turtle species</li><li><b>2</b>dolphin species: bottlenose and humpback</li><li><b>1st</b>UNESCO biosphere reserve in the UAE</li></ul>
+        <p class="muted small">Marawah covers about 4,255 km² (WDPA).</p>
+        <p><b>Al Yasat (Buoy B):</b> a marine protected area in the far south-west of Abu Dhabi: 4 islands and the waters around them. Sea turtles, dolphins and dugongs live, breed and feed there. Licensed line-and-rod fishing is allowed (Abu Dhabi Maritime map).</p>
+        <ul class="facts"><li><b>2,256 km²</b>protected area (WDPA)</li><li><b>18+</b>hard coral species</li><li><b>~7%</b>of Abu Dhabi's biodiversity</li><li><b>Large</b>breeding colony of endangered Socotra cormorants, plus flamingos</li></ul>
+        <p class="muted small">Reserve facts: UAE Ministry of Climate Change and Environment (MOCCAE) and Protected Planet (WDPA 555542441).</p>
+        <p><b>Camera:</b> routine data is numbers only, to save energy and bandwidth. A small low-power camera on the turtle wakes only for alert-level events (intruder boat, oil, tether cut, animal near the tether, new species) and sends one compressed snapshot (~40 KB) with the alert, then switches off again.</p>
         <p class="muted">This is an early concept for the Tatweer Hackathon (Edition 2, Environment track). Figures are estimates, not field-tested.</p></div>
     </div>
   </section>
 </main>
+<div id="printArea"></div>
 
-<div class="modal" id="modal"><div class="mbox"><div class="mh"><b id="mTitle"></b><button id="mClose" aria-label="Close">✕</button></div><pre id="mBody"></pre><div class="mf"><span class="muted small">Demo only: no real message is sent.</span><button class="btn p" id="mOk">Mark as sent</button></div></div></div>
+<div class="emergency" id="emergency" role="alertdialog" aria-modal="true" aria-labelledby="eHead"><div class="ebox"><div class="ehead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg><b id="eHead">EMERGENCY ALERT</b></div><h2 id="eTitle"></h2><p id="eBody"></p><p class="muted small" id="eWhen"></p><div id="ePhoto"></div><div class="ebtns"><button class="btn p" id="eAck">Acknowledge</button><button class="btn" id="eOpen">Open in agent</button></div></div></div>
+<div class="toasts" id="toasts" aria-live="assertive"></div>
+<div class="modal" id="modal"><div class="mbox"><div class="mh"><b id="mTitle"></b><button id="mClose" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><pre id="mBody"></pre><div class="mf"><span class="muted small">Demo only: no real message is sent.</span><button class="btn p" id="mOk">Mark as sent</button></div></div></div>
 
+<script src="js/i18n.js?v=20261214"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="js/land.js"></script>
-<script src="js/classifier.js"></script>
-<script src="js/samples.js"></script>
-<script src="js/sim.js?v=20261209c"></script>
-<script src="js/app.js?v=20261209c"></script>
+<script src="js/land.js?v=20261214"></script>
+<script src="js/real.js?v=20261214"></script>
+<script src="js/classifier.js?v=20261214"></script>
+<script src="js/samples.js?v=20261214"></script>
+<script src="js/sim.js?v=20261214"></script>
+<script src="js/fleet.js?v=20261214"></script>
+<script src="js/settings.js?v=20261214"></script>
+<script src="js/photos.js?v=20261214"></script>
+<script src="js/agent.js?v=20261214"></script>
+<script src="js/app.js?v=20261214"></script>
+<script src="js/stats.js?v=20261214"></script>
+<script src="js/zones.js?v=20261214"></script>
+<script src="js/ovtop.js?v=20261214"></script>
+<script src="js/analytics.js?v=20261214"></script>
+<script src="js/team.js?v=20261214"></script>
+<script src="js/realui.js?v=20261214"></script>
+<script src="js/demo.js?v=20261214"></script>
+<script src="js/look.js?v=20261214"></script>
 </body>
 </html>
