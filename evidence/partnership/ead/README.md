@@ -4,6 +4,8 @@
 
 **Full feedback (PDF, with the original emails):** [05-2026-12-15-EAD-Expert-Feedback.pdf](05-2026-12-15-EAD-Expert-Feedback.pdf)
 
+**Every email in one PDF (our messages and EAD's replies, 8–15 Dec):** [06-EAD-Email-Exchange-8-15-Dec-2026.pdf](06-EAD-Email-Exchange-8-15-Dec-2026.pdf)
+
 ## What the experts said and what we are changing
 
 | Our question | EAD experts (summary) | Our change | Status |
@@ -25,3 +27,14 @@
 | [03](03-2026-12-08-our-reply-1-deck-letter-3d.png) | 8 Dec 2026 | Our reply: cover letter, deck, 3D models |
 | [04](04-2026-12-08-our-reply-2-technical-appendix.png) | 8 Dec 2026 | Our reply: technical appendix |
 | [05](05-2026-12-15-EAD-Expert-Feedback.pdf) | 15 Dec 2026 | **EAD experts' feedback** |
+| [06](06-EAD-Email-Exchange-8-15-Dec-2026.pdf) | 8–15 Dec 2026 | All emails in one PDF, including our thank-you reply with the changes we made |
+
+## What we sent EAD
+
+| File | What it is |
+|---|---|
+| [TurtleNet-EAD-Cover-Letter.pdf](TurtleNet-EAD-Cover-Letter.pdf) | Cover letter answering EAD's 7 points (8 Dec 2026) |
+| [TurtleNet-EAD-Presentation.pdf](TurtleNet-EAD-Presentation.pdf) | 10-slide presentation with our 7 questions for the experts |
+| [TurtleNet-Technical-Appendix-AR.pdf](TurtleNet-Technical-Appendix-AR.pdf) | Technical appendix |
+
+Phone numbers are removed from the copies above.
