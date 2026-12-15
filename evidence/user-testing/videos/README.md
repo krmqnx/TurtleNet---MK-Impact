@@ -10,3 +10,4 @@ GitHub blocks files over 100 MB: compress long videos, or upload them to YouTube
 |---|---|---|---|
 | 1 |  |  |  |
 | 2 |  |  |  |
+| Team demo (not a tester) | [YouTube](https://youtu.be/sUqr9YB4o08) · [MP4](../../demo-video/TurtleNet-Prototype-Demo.mp4) | 15 Dec 2026 | 1:27 |
