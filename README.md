@@ -52,6 +52,8 @@ EAD's experts answered our 7 questions on 15 December 2026 ([full feedback](evid
 | Live dashboard | https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/ |
 | Project page | https://krmqnx.github.io/TurtleNet---MK-Impact/ |
 | Build plan | [PLAN.md](PLAN.md) |
+| **Partnership proof (EAD)** | [partnership-proof/](partnership-proof/) |
+| **Evidence Pack (all evidence in one PDF)** | [TurtleNet-Evidence-Pack.pdf](evidence/TurtleNet-Evidence-Pack.pdf) |
 | Evidence (EAD outreach, meetings, physics review, design history, user tests) | [evidence/](evidence/) |
 | Everyone we contacted, with results | [Outreach log (PDF)](evidence/partnership/outreach/TurtleNet-Outreach-Log.pdf) |
 | Demo video (MP4 copy and raw screen recording) | [evidence/demo-video/](evidence/demo-video/) |
