@@ -5,6 +5,12 @@
 > **✅ Reviewed by experts at the Environment Agency – Abu Dhabi (EAD):** *"a very interesting and promising project."* (15 December 2026)
 > → [Read the expert feedback (PDF)](evidence/partnership/ead/05-2026-12-15-EAD-Expert-Feedback.pdf) · [What we are changing](evidence/partnership/ead/)
 
+## ▶ Watch the working prototype (1:27)
+
+[![TurtleNet working prototype demo](https://img.youtube.com/vi/sUqr9YB4o08/maxresdefault.jpg)](https://youtu.be/sUqr9YB4o08)
+
+**Video:** https://youtu.be/sUqr9YB4o08 · **Live dashboard:** https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/
+
 > An early-stage **student hackathon concept**. Not a commercial product and not deployed at sea.
 
 TurtleNet is an idea for watching the protected marine reserves of Al Dhafra (Marawah and Al Yasat). One solar buoy controls 4 small robotic "turtle" pods on tethers. The pods move to listen, measure and check, and a web dashboard turns their readings into alerts for rangers.
