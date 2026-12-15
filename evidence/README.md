@@ -10,7 +10,7 @@ Everything here is real material from our work. Phone numbers are blacked out fo
 | [`meetings/2026-12-09-team-meeting/`](meetings/2026-12-09-team-meeting/) | Agenda of our 9 December team meeting (both tracks) and the meeting notes | 9 Dec 2026 |
 | [`scientific-review/`](scientific-review/) | Our 2-page research paper with the physics calculations (energy, tether, pressure, storm mode, detection), reviewed and **signed by our school physics teacher**: [signed review](scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf) | 7–14 Dec 2026 |
 | [`design-history/`](design-history/) | How the turtle pod changed: the early camera concept, four design iterations, the dropped reef shelter, and why each change was made | 8–9 Dec 2026 |
-| [`user-testing/`](user-testing/) | Real user tests for Milestone 3: testers, signed sheets (names hidden), written feedback | 14–15 Dec 2026 |
+| [`user-testing/`](user-testing/) | Real user tests for Milestone 3: testers, signed sheets, written feedback | 14–15 Dec 2026 |
 
 The cover letter and presentation we sent to EAD are in [`../docs/`](../docs/), with our prior-art note and the list of AI tools we used.
 
