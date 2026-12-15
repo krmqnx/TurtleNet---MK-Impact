@@ -1,7 +1,11 @@
-# Tester feedback
+# Tester feedback (Milestone 3, 14–15 December 2026)
 
-One file per tester, made from [`../TESTER-FEEDBACK-TEMPLATE.md`](../TESTER-FEEDBACK-TEMPLATE.md), for example `tester-1-physics-teacher.md`.
-Also add here:
+| File | Tester |
+|---|---|
+| [Feedback-AI-Coordinator.pdf](Feedback-AI-Coordinator.pdf) | AI Coordinator, Al Falah Academy (written feedback + WhatsApp screenshots) |
+| [Tester-English-Teacher-signed.pdf](Tester-English-Teacher-signed.pdf) | Huda Tarek, English teacher |
+| [Tester-Mathematics-Teacher-signed.pdf](Tester-Mathematics-Teacher-signed.pdf) | Aya, Mathematics teacher |
+| [Physics review (signed)](../../scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf) | Marwa Ashour, Physics teacher |
+| [EAD expert feedback](../../partnership/ead/05-2026-12-15-EAD-Expert-Feedback.pdf) | Experts, Environment Agency – Abu Dhabi |
 
-- the CSV exported from the dashboard's **User test** view (`turtlenet-user-tests.csv`),
-- photos of any paper notes or signed feedback (phone numbers blacked out).
+Each tester agreed to their name and signed sheet being published.
