@@ -4,13 +4,13 @@ Everything here is real material from our work. Phone numbers are blacked out fo
 
 | Folder | What is inside | Date |
 |---|---|---|
-| [`partnership/ead/`](partnership/ead/) | Our request to the Environment Agency – Abu Dhabi (sent through TAMM), EAD's reply asking for 7 points of detail, our two replies (cover letter, deck, 3D models, then a technical appendix in Arabic) | 7–8 Dec 2026 |
+| [`partnership/ead/`](partnership/ead/) | Our request to the Environment Agency – Abu Dhabi (sent through TAMM), EAD's reply asking for 7 points of detail, our two replies, and **EAD experts' feedback on TurtleNet ("a very interesting and promising project")** | 7–15 Dec 2026 |
 | [`partnership/outreach/`](partnership/outreach/) | Other support requests (to be added by the team) | — |
 | [`meetings/2026-12-04-idea-review/`](meetings/2026-12-04-idea-review/) | Screenshots from our team call reviewing our earlier Environment idea (*Mazare'na*, a farm platform) before we dropped it and moved to TurtleNet | 4 Dec 2026, 5:02–5:03 AM |
 | [`meetings/2026-12-09-team-meeting/`](meetings/2026-12-09-team-meeting/) | Agenda of our 9 December team meeting (both tracks) and the meeting notes | 9 Dec 2026 |
-| [`scientific-review/`](scientific-review/) | Our 2-page research paper with the physics calculations (energy, tether, pressure, storm mode, detection), **submitted to our school physics teacher for review**. Not signed yet | 7 Dec 2026 |
+| [`scientific-review/`](scientific-review/) | Our 2-page research paper with the physics calculations (energy, tether, pressure, storm mode, detection), reviewed and **signed by our school physics teacher**: [signed review](scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf) | 7–14 Dec 2026 |
 | [`design-history/`](design-history/) | How the turtle pod changed: the early camera concept, four design iterations, the dropped reef shelter, and why each change was made | 8–9 Dec 2026 |
-| [`user-testing/`](user-testing/) | Real user tests for Milestone 3: testers, feedback template, CSV results, recordings | by 15 Dec |
+| [`user-testing/`](user-testing/) | Real user tests for Milestone 3: testers, signed sheets (names hidden), written feedback | 14–15 Dec 2026 |
 
 The cover letter and presentation we sent to EAD are in [`../docs/`](../docs/), with our prior-art note and the list of AI tools we used.
 

@@ -2,6 +2,9 @@
 
 **Team MK Impact** · Moaz Ibrahim & Kareem Bahgat · Tatweer Hackathon Edition 2 (2026) · Environment track
 
+> **✅ Reviewed by experts at the Environment Agency – Abu Dhabi (EAD):** *"a very interesting and promising project."* (15 December 2026)
+> → [Read the expert feedback (PDF)](evidence/partnership/ead/05-2026-12-15-EAD-Expert-Feedback.pdf) · [What we are changing](evidence/partnership/ead/)
+
 > An early-stage **student hackathon concept**. Not a commercial product and not deployed at sea.
 
 TurtleNet is an idea for watching the protected marine reserves of Al Dhafra (Marawah and Al Yasat). One solar buoy controls 4 small robotic "turtle" pods on tethers. The pods move to listen, measure and check, and a web dashboard turns their readings into alerts for rangers.
@@ -13,6 +16,26 @@ TurtleNet is an idea for watching the protected marine reserves of Al Dhafra (Ma
 - **Plan** (what we build, for whom, what is done by 15 December): [PLAN.md](PLAN.md)
 - **First piece of work:** the live dashboard below, with a working boat / dolphin sound classifier
 - **Evidence** (EAD outreach, team meetings, physics review, design history): [evidence/](evidence/)
+
+## What we changed after expert feedback
+
+EAD's experts answered our 7 questions on 15 December 2026 ([full feedback](evidence/partnership/ead/05-2026-12-15-EAD-Expert-Feedback.pdf)). Each change gets a ✅ and a link once it is done.
+
+- ⏳ Alerts say **"potentially unauthorised vessel activity"**, not "illegal fishing", and use AIS as an extra signal.
+- ⏳ Every alert includes event type, coordinates, date and time, **confidence level** and sensor readings.
+- ⏳ New alerts for **harmful algal blooms** and falling water quality.
+- ⏳ Sensors can be fitted to **EAD's existing monitoring buoys** instead of new buoys.
+- ⏳ Eco-friendly mooring with fewer loose cables, to avoid entangling marine life.
+
+## Milestone 3 testing (15 December 2026)
+
+| Tester (role) | How | What they tried | Evidence |
+|---|---|---|---|
+| Experts, Environment Agency – Abu Dhabi | Email review of our documents and questions | Concept, sensors, alerts | [Feedback PDF](evidence/partnership/ead/05-2026-12-15-EAD-Expert-Feedback.pdf) |
+| Physics teacher, Al Falah Academy | Opened the website and dashboard; checked our 8 physics calculations | Energy, battery, pressure, tether, sound, oil sensor | [Signed review](evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf) |
+| AI Coordinator, Al Falah Academy | Live link on her phone | Dashboard and Sound Lab | [Written feedback](evidence/user-testing/) |
+| English teacher | Live link on own device | Dashboard, map, an alert, robot page | [Signed sheet](evidence/user-testing/feedback/Tester-English-Teacher-signed-redacted.pdf) |
+| Mathematics teacher | Video call | Dashboard, map, Sound Lab | [Signed sheet](evidence/user-testing/feedback/Tester-Mathematics-Teacher-signed-redacted.pdf) |
 
 ## Quick links for judges
 
