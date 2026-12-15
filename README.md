@@ -21,9 +21,9 @@ TurtleNet is an idea for watching the protected marine reserves of Al Dhafra (Ma
 
 EAD's experts answered our 7 questions on 15 December 2026 ([full feedback](evidence/partnership/ead/05-2026-12-15-EAD-Expert-Feedback.pdf)). Each change gets a ✅ and a link once it is done.
 
-- ⏳ Alerts say **"potentially unauthorised vessel activity"**, not "illegal fishing", and use AIS as an extra signal.
-- ⏳ Every alert includes event type, coordinates, date and time, **confidence level** and sensor readings.
-- ⏳ New alerts for **harmful algal blooms** and falling water quality.
+- ✅ Boat alerts now say **"possibly unauthorised vessel activity"**, not "illegal fishing"; the AI agent checks AIS but says that no AIS alone does not prove illegal fishing.
+- ✅ Every alert shows coordinates and **confidence level**; the alert sent to EAD and the Coast Guard follows the expert format: event type, coordinates, date and time, confidence, supporting sensor readings.
+- ✅ The **harmful algal bloom** alert (chlorophyll up, dissolved oxygen down) is now named as the experts did.
 - ⏳ Sensors can be fitted to **EAD's existing monitoring buoys** instead of new buoys.
 - ⏳ Eco-friendly mooring with fewer loose cables, to avoid entangling marine life.
 

@@ -127,7 +127,7 @@
     let iv = vessels.find(x => !x.ais && x.buoy === b);
     if (!iv) { const p = offset(buoyOf(b), 245, 1.4); iv = { id: 'v' + (vessels.length + 1), ais: null, buoy: b, ...p, kn: 2 }; vessels.push(iv); }
     const h = new Date().getHours(), night = h < 6 || h >= 19;
-    step(i, 'think', t(`No AIS signal from this boat. Inside the core zone${night ? ', at night' : ''}, idling: that matches illegal net hauling.`, `لا توجد إشارة AIS من هذا القارب. داخل المنطقة الأساسية${night ? ' وفي الليل' : ''} ومحركه في وضع الخمول: هذا يطابق سحب الشباك غير القانوني.`), 1500);
+    step(i, 'think', t(`No AIS signal from this boat. Inside the core zone${night ? ', at night' : ''}, idling: possibly unauthorised activity (a pattern like net hauling). No AIS alone does not prove illegal fishing, so a ranger must check.`, `لا توجد إشارة AIS من هذا القارب. داخل المنطقة الأساسية${night ? ' وفي الليل' : ''} ومحركه في وضع الخمول: نشاط محتمل غير مصرّح به (نمط يشبه سحب الشباك). غياب AIS وحده لا يثبت الصيد غير القانوني، لذلك يجب أن يتحقق حارس المحمية.`), 1500);
     const p = pick(b, 245);
     if (a.level === 'y' && p) tool(i, 'fleet', `dispatch_turtle(${p.id}, 245°)`, t(`ETA 40 s · battery ${Math.round(p.battery)}%`, `الوصول خلال 40 ث · البطارية ${Math.round(p.battery)}%`), 1900);
     if (a.level === 'y' && p) step(i, 'act', t(`Sent Turtle ${p.n} to check: it is closest to bearing 245° and has ${Math.round(p.battery)}% battery.`, `أرسلت السلحفاة ${p.n} للتحقق: هي الأقرب إلى الاتجاه 245° وبطاريتها ${Math.round(p.battery)}%.`), 2100);

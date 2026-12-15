@@ -8,13 +8,13 @@
 
 | Our question | EAD experts (summary) | Our change | Status |
 |---|---|---|---|
-| Which threats matter most in Marawah and Al Yasat? | Oil and unauthorised fishing both matter; also consider harmful algal blooms and declining water quality | Add algal-bloom and water-quality alerts (chlorophyll, dissolved oxygen) | ⏳ |
+| Which threats matter most in Marawah and Al Yasat? | Oil and unauthorised fishing both matter; also consider harmful algal blooms and declining water quality | Algal-bloom alert (chlorophyll, dissolved oxygen) renamed to match | ✅ |
 | Would a fixed buoy be allowed? | Potentially, with approvals; consider fitting sensors to EAD's existing monitoring buoys | Offer a sensor kit for existing buoys as the first option | ⏳ |
 | Could the buoy, anchor or tether harm marine life? | Poor moorings can damage habitats and entangle animals; use eco-moorings and minimise loose cables | Redesign the mooring and tethers to reduce loose lines | ⏳ |
-| Is sound analysis enough to identify fishing boats? | Not reliably; AIS helps but small boats may lack it. Alert on "potentially unauthorised activity", not "illegal fishing" | Rename the alerts and use AIS as an extra signal | ⏳ |
+| Is sound analysis enough to identify fishing boats? | Not reliably; AIS helps but small boats may lack it. Alert on "potentially unauthorised activity", not "illegal fishing" | Alerts renamed to "possibly unauthorised vessel activity"; agent checks AIS | ✅ |
 | Can refractive-index sensors detect thin oil sheens? | Scientifically valid, but thin sheens in Gulf conditions are a challenge; worth investigating | Mark as a research item and test it | ⏳ |
-| What alert format is most useful? | Standardised, automated, georeferenced: event type, coordinates, date and time, confidence level, sensor readings | Adopt this alert format | ⏳ |
-| Does EAD have data we could use? | Water-quality history, real-time buoy data, satellite oil-spill detections, incident history, trajectory models, habitat maps | Asked EAD for a small sample to test with | ⏳ |
+| What alert format is most useful? | Standardised, automated, georeferenced: event type, coordinates, date and time, confidence level, sensor readings | Alert to EAD / Coast Guard uses this format; coordinates and confidence on every alert | ✅ |
+| Does EAD have data we could use? | Water-quality history, real-time buoy data, satellite oil-spill detections, incident history, trajectory models, habitat maps | Asked EAD for a small sample to test with (15 Dec) | ⏳ waiting |
 
 ## Timeline
 
