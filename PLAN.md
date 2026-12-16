@@ -6,7 +6,7 @@
 > 1. ✅ Sound Lab tested on 39 real NOAA recordings: 67% ([results](evidence/sound-lab-real-test/))
 > 2. ✅ Tested by 5 real people, incl. EAD's experts ([testers](README.md#-real-people-who-tested-it))
 > 3. ✅ Changes made from feedback ([list](README.md#-what-we-changed-after-ead-feedback))
-> 4. ✅ Key numbers in one table, matching the signed physics review ([table](README.md#-device-concept))
+> 4. ✅ Key numbers in one table, matching the signed physics review ([table](README.md#%EF%B8%8F-device-concept))
 > 5. ✅ EAD replied with expert feedback; outreach to 11 organisations logged ([log](evidence/partnership/outreach/))
 > 6. ✅ Physics review signed ([PDF](evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf))
 >
