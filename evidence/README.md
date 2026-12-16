@@ -1,13 +1,17 @@
 # Evidence — TurtleNet (Environment track)
 
+**All evidence in one PDF:** [TurtleNet-Evidence-Pack.pdf](TurtleNet-Evidence-Pack.pdf) · **Partnership proof:** [../partnership-proof/](../partnership-proof/)
+
 Everything here is real material from our work. Phone numbers are blacked out for privacy. Nothing has been edited except that.
 
 | Folder | What is inside | Date |
 |---|---|---|
 | [`partnership/ead/`](partnership/ead/) | Our request to the Environment Agency – Abu Dhabi (sent through TAMM), EAD's reply asking for 7 points of detail, our two replies, and **EAD experts' feedback on TurtleNet ("a very interesting and promising project")** | 7–15 Dec 2026 |
-| [`partnership/outreach/`](partnership/outreach/) | Other support requests (to be added by the team) | — |
+| [`partnership/outreach/`](partnership/outreach/) | Everyone we contacted (11 organisations) and the result, as a table and a PDF | 1–15 Dec 2026 |
+| [`sound-lab-real-test/`](sound-lab-real-test/) | Sound Lab accuracy on 39 real NOAA underwater recordings: 26 correct (67%), with the clips and the script to re-run it | 15–16 Dec 2026 |
+| [`demo-video/`](demo-video/) | The working prototype video (MP4 copy of the YouTube video) and the raw screen recording | 15 Dec 2026 |
 | [`meetings/2026-12-04-idea-review/`](meetings/2026-12-04-idea-review/) | Screenshots from our team call reviewing our earlier Environment idea (*Mazare'na*, a farm platform) before we dropped it and moved to TurtleNet | 4 Dec 2026, 5:02–5:03 AM |
-| [`meetings/2026-12-09-team-meeting/`](meetings/2026-12-09-team-meeting/) | Agenda of our 9 December team meeting (both tracks) and the meeting notes | 9 Dec 2026 |
+| [`meetings/2026-12-09-team-meeting/`](meetings/2026-12-09-team-meeting/) | Agenda of our 9 December team meeting (both tracks) | 9 Dec 2026 |
 | [`scientific-review/`](scientific-review/) | Our 2-page research paper with the physics calculations (energy, tether, pressure, storm mode, detection), reviewed and **signed by our school physics teacher**: [signed review](scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf) | 7–14 Dec 2026 |
 | [`design-history/`](design-history/) | How the turtle pod changed: the early camera concept, four design iterations, the dropped reef shelter, and why each change was made | 8–9 Dec 2026 |
 | [`user-testing/`](user-testing/) | Real user tests for Milestone 3: testers, signed sheets, written feedback | 14–15 Dec 2026 |

@@ -1,30 +1,53 @@
-# TurtleNet — Guardian of Al Dhafra's waters
+<div align="center">
 
-**Team MK Impact** · Moaz Ibrahim & Kareem Bahgat · Tatweer Hackathon Edition 2 (2026) · Environment track
+<img src="design/logo-wide.jpg" alt="TurtleNet" width="460">
 
-> **✅ Reviewed by experts at the Environment Agency – Abu Dhabi (EAD):** *"a very interesting and promising project."* (15 December 2026)
-> → [Read the expert feedback (PDF)](evidence/partnership/ead/05-2026-12-15-EAD-Expert-Feedback.pdf) · [What we are changing](evidence/partnership/ead/)
+# TurtleNet · Guardian of Al Dhafra's waters
 
-## ▶ Watch the working prototype (1:27)
+**Robotic turtle pods that listen to the Marawah and Al Yasat marine reserves, and a dashboard that turns what they hear into located, human-confirmed alerts for rangers.**
+
+Team **MK Impact** · Moaz Ibrahim & Kareem Bahgat · Al Falah Academy<br>
+Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
+
+[![Live dashboard](https://img.shields.io/badge/▶_Live_dashboard-open-0b6e8a)](https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/)
+[![Demo video](https://img.shields.io/badge/▶_Demo_video-1:27-c4302b)](https://youtu.be/sUqr9YB4o08)
+[![Reviewed by EAD experts](https://img.shields.io/badge/Reviewed_by-EAD_experts-2fb39b)](partnership-proof/)
+[![Sound Lab](https://img.shields.io/badge/Sound_Lab-67%25_on_39_real_clips-E9A23B)](evidence/sound-lab-real-test/)
+[![Testers](https://img.shields.io/badge/Real_testers-5-16825d)](#-real-people-who-tested-it)
+
+</div>
+
+> **✅ Reviewed by experts at the Environment Agency – Abu Dhabi (EAD):** *"a very interesting and promising project."* (15 December 2026)<br>
+> → [Partnership proof](partnership-proof/) · [Expert feedback (PDF)](evidence/partnership/ead/05-2026-12-15-EAD-Expert-Feedback.pdf) · [Every email with EAD (PDF)](evidence/partnership/ead/06-EAD-Email-Exchange-8-15-Dec-2026.pdf)
+
+> **Honest status:** a student hackathon project. The **dashboard and Sound Lab are real and working**; the turtle sensor data and alerts in the demo are **simulated**, and no device is at sea.
+
+## 🎯 Judges: start here (3 minutes)
+
+| | |
+|---|---|
+| ▶ **Watch it working** | [Demo video, 1:27](https://youtu.be/sUqr9YB4o08): real screen recording of the live dashboard |
+| 🌐 **Try it yourself** | [Live dashboard](https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/) → **Scenarios → Night boat**, then **Sound Lab** |
+| 🤝 **Partnership proof** | [partnership-proof/](partnership-proof/): EAD experts' feedback and every email |
+| 📄 **All evidence in one PDF** | [TurtleNet-Evidence-Pack.pdf](evidence/TurtleNet-Evidence-Pack.pdf) (26 pages) |
+| 🔊 **Real accuracy test** | [Sound Lab on 39 real NOAA recordings: 67%](evidence/sound-lab-real-test/) |
+| 🧪 **Real testers** | [5 testers, signed sheets and feedback](evidence/user-testing/feedback/) |
+| 🧭 **Project page** | [Scroll tour of the turtle pod](https://krmqnx.github.io/TurtleNet---MK-Impact/) |
 
 [![TurtleNet working prototype demo](https://img.youtube.com/vi/sUqr9YB4o08/maxresdefault.jpg)](https://youtu.be/sUqr9YB4o08)
 
-**Video:** https://youtu.be/sUqr9YB4o08 · **Live dashboard:** https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/
+## Contents
 
-> An early-stage **student hackathon concept**. Not a commercial product and not deployed at sea.
+[Problem](#-the-problem) · [Who it is for](#-who-it-is-for) · [Solution](#-the-solution) · [What works today](#-what-works-today) · [Testable claims](#-impact-and-testable-claims) · [Testers](#-real-people-who-tested-it) · [EAD feedback](#-what-we-changed-after-ead-feedback) · [Feasibility and cost](#-feasibility-cost-and-deployment) · [Scalability](#-scalability) · [How to verify](#-how-to-run-or-verify-it) · [Real vs simulated](#-what-is-real-and-what-is-simulated) · [Device concept](#-device-concept) · [Next steps](#-next-steps) · [Repository](#-repository) · [History](#-milestone-history)
 
-TurtleNet is an idea for watching the protected marine reserves of Al Dhafra (Marawah and Al Yasat). One solar buoy controls 4 small robotic "turtle" pods on tethers. The pods move to listen, measure and check, and a web dashboard turns their readings into alerts for rangers.
-
-![Turtle pod concept](design/renders/turtle-pod-4-views.jpg)
-
-## The challenge and the problem
+## 🌊 The problem
 
 - **Challenge:** Tatweer Hackathon Edition 2, **Environment track**, real problems in the Al Dhafra Region.
 - **Place:** the **Marawah Marine Biosphere Reserve** (and Al Yasat), off the coast of Al Dhafra, Abu Dhabi.
 - **Situation:** Marawah's waters hold one of the world's largest dugong populations and thousands of sea turtles, but rangers cannot see what happens underwater most of the time. They rely on occasional boat patrols, aerial surveys and chance sightings.
 - **Problem:** unlicensed boats can enter the reserve at night without being noticed, and changes in water quality go unmeasured until the damage is visible. Satellite radar data shows the gap: in 12 months **32% of ship detections in Marawah and 73% in Al Yasat sent no AIS signal** ([data](dashboard/DATA-SOURCES.md)). Rangers have no low-cost, real-time way to know which animals are present, when a threat appears and where to act first.
 
-## Who it is for
+## 👥 Who it is for
 
 | User | What they get |
 |---|---|
@@ -33,95 +56,30 @@ TurtleNet is an idea for watching the protected marine reserves of Al Dhafra (Ma
 | Researchers | A record of boat noise, dolphin activity and water quality over time |
 | Fishermen and the Al Dhafra community | Better-protected waters and fish stocks |
 
-## The solution
+## 💡 The solution
 
-A **solar buoy with 4 small robotic "turtle" pods** on tethers that listen underwater (hydrophones) and measure water quality, and a **web dashboard** that turns this into located, human-confirmed alerts. The dashboard is the working core today; the device is a student concept (renders, 3D models and a signed physics review). See [What the working prototype does today](#what-the-working-prototype-does-today).
+A **solar buoy with 4 small robotic "turtle" pods** on tethers that listen underwater (hydrophones) and measure water quality, and a **web dashboard** that turns this into located, human-confirmed alerts. Following EAD's advice, the first step is to fit the sensors to **EAD's existing monitoring buoys** instead of a new buoy.
 
-## Impact and testable claims
+```mermaid
+flowchart LR
+    A[🐢 Turtle pod hears a boat<br/>or measures the water] --> B[🐢 A second turtle<br/>confirms it]
+    B --> C[🟠 Dashboard alert<br/>with coordinates and confidence]
+    C --> D[🧑‍✈️ Ranger checks<br/>and confirms]
+    D --> E[📨 One-click message<br/>to EAD + Coast Guard]
+```
 
-Each claim can be checked with the file next to it.
+![Turtle pod concept](design/renders/turtle-pod-4-views.jpg)
 
-| Claim | How to check it |
-|---|---|
-| The Sound Lab correctly labels **26 of 39 (67%)** real underwater recordings it was never tuned on: dolphins 12/17, background sea 9/10, boats 5/12 | Run `node evidence/sound-lab-real-test/run.js evidence/sound-lab-real-test/sel.tsv evidence/sound-lab-real-test/clips/` · [results](evidence/sound-lab-real-test/) |
-| Boats are our weak point (5/12): small boats sound like broadband hiss | Same test; we say it openly and plan a broadband "small boat" rule |
-| A boat alert needs **two turtles** to agree, then **a person** confirms before it goes to EAD or the Coast Guard | Live dashboard → Scenarios → Night boat |
-| Every alert sent out has event type, coordinates, date and time, confidence and sensor readings (EAD's format) | Live dashboard, or the [demo video](https://youtu.be/sUqr9YB4o08) at 0:21 |
-| Real people could use it without help | [5 testers](#milestone-3-testing-15-december-2026), incl. EAD's experts and a signed physics review |
-| A 300 W solar buoy covers the ~720 Wh/day the system needs, with about 3 days of battery backup | [Signed physics review](evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf) |
+## ✅ What works today
 
-## Feasibility, cost and deployment
-
-- **Software:** the dashboard is a static website (GitHub Pages), free to host, works on any phone or laptop, in English and Arabic.
-- **Hardware (early prototype prices, AED):** one turtle pod ≈ 730 (250–400 at scale); a reserve-grade pod with an oxygen sensor ≈ 1,900–2,100.
-  - **Recommended path, on one of EAD's existing monitoring buoys:** 4 pods ≈ **2,920**, plus a mounting and power kit for EAD's buoy that we have not priced yet. No new buoy is needed.
-  - **Only if no EAD buoy is available, with our own solar buoy (≈ 1,160):** 4 pods + buoy ≈ **4,080**.
-  - Maintenance every 3 months. Source: our early cost sheet (5 Dec 2026); prices will change once the design is fitted to EAD's buoys.
-- **Deployment path (from EAD's advice):** fit the sensors to **EAD's existing monitoring buoys** first, use eco-friendly moorings with fewer loose cables, then add turtle pods where coverage is missing.
-- **Limits we know:** sensor data in the demo is simulated; no device is at sea; the oil sensor on thin sheens is a research item; we still need a recording from Gulf waters.
-
-## Scalability
-
-- One dashboard can show many buoys and reserves; adding a site means adding its map outline and buoys.
-- The Sound Lab runs in the browser on any recording, so new sites can test it before any hardware is bought.
-- The same kit can serve other UAE marine protected areas and other Gulf countries.
-
-## How to run or verify it
-
-1. Open the **live dashboard**: https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/ (no sign-in).
-2. Press **Scenarios → Night boat** and watch two turtles confirm, then confirm the alert yourself and press **Send to EAD + Coast Guard**.
-3. Open **Sound Lab** and upload any underwater recording (or a clip from `evidence/sound-lab-real-test/clips/`).
-4. Run it locally: `python3 -m http.server 8000` from the repo root, then open `http://localhost:8000/dashboard/`.
-5. Re-run the accuracy test: `node evidence/sound-lab-real-test/run.js evidence/sound-lab-real-test/sel.tsv evidence/sound-lab-real-test/clips/`.
-
-## Check-in 2 (10 December 2026)
-
-- **Plan** (what we build, for whom, what is done by 15 December): [PLAN.md](PLAN.md)
-- **First piece of work:** the live dashboard below, with a working boat / dolphin sound classifier
-- **Evidence** (EAD outreach, team meetings, physics review, design history): [evidence/](evidence/)
-
-## What we changed after expert feedback
-
-EAD's experts answered our 7 questions on 15 December 2026 ([full feedback](evidence/partnership/ead/05-2026-12-15-EAD-Expert-Feedback.pdf) · [every email in one PDF](evidence/partnership/ead/06-EAD-Email-Exchange-8-15-Dec-2026.pdf)). Each change gets a ✅ and a link once it is done.
-
-- ✅ Boat alerts now say **"possibly unauthorised vessel activity"**, not "illegal fishing"; the AI agent checks AIS but says that no AIS alone does not prove illegal fishing.
-- ✅ Every alert shows coordinates and **confidence level**; the alert sent to EAD and the Coast Guard follows the expert format: event type, coordinates, date and time, confidence, supporting sensor readings.
-- ✅ The **harmful algal bloom** alert (chlorophyll up, dissolved oxygen down) is now named as the experts did.
-- ⏳ Sensors can be fitted to **EAD's existing monitoring buoys** instead of new buoys.
-- ⏳ Eco-friendly mooring with fewer loose cables, to avoid entangling marine life.
-- ⏳ The oil sensor (refractive index) is marked as a research item: thin sheens in Gulf conditions are hard, so it must be tested.
-- ⏳ We asked EAD (15 Dec) for a small sample of real buoy data or past satellite oil-spill detections to test our prototype with.
-
-## Milestone 3 testing (15 December 2026)
-
-| Tester (role) | How | What they tried | Evidence |
-|---|---|---|---|
-| Experts, Environment Agency – Abu Dhabi | Email review of our documents and questions | Concept, sensors, alerts | [Feedback PDF](evidence/partnership/ead/05-2026-12-15-EAD-Expert-Feedback.pdf) |
-| Marwa Ashour, Physics teacher, Al Falah Academy | Opened the website and dashboard; checked our 8 physics calculations | Energy, battery, pressure, tether, sound, oil sensor | [Signed review](evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf) |
-| AI Coordinator, Al Falah Academy | Live link on her phone | Dashboard and Sound Lab | [Written feedback + WhatsApp screenshots](evidence/user-testing/feedback/Feedback-AI-Coordinator.pdf) |
-| Huda Tarek, English teacher | Live link on own device | Dashboard, map, an alert, robot page | [Signed sheet](evidence/user-testing/feedback/Tester-English-Teacher-signed.pdf) |
-| Aya, Mathematics teacher | Video call | Dashboard, map, Sound Lab | [Signed sheet](evidence/user-testing/feedback/Tester-Mathematics-Teacher-signed.pdf) |
-
-## Quick links for judges
-
-| | |
-|---|---|
-| Live dashboard | https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/ |
-| Project page | https://krmqnx.github.io/TurtleNet---MK-Impact/ |
-| Build plan | [PLAN.md](PLAN.md) |
-| **Partnership proof (EAD)** | [partnership-proof/](partnership-proof/) |
-| **Evidence Pack (all evidence in one PDF)** | [TurtleNet-Evidence-Pack.pdf](evidence/TurtleNet-Evidence-Pack.pdf) |
-| Evidence (EAD outreach, meetings, physics review, design history, user tests) | [evidence/](evidence/) |
-| Sound Lab accuracy test on 39 real recordings (67%) | [evidence/sound-lab-real-test/](evidence/sound-lab-real-test/) |
-| Everyone we contacted, with results | [Outreach log (PDF)](evidence/partnership/outreach/TurtleNet-Outreach-Log.pdf) |
-| Demo video (MP4 copy and raw screen recording) | [evidence/demo-video/](evidence/demo-video/) |
-| Data sources and what the real data shows | [dashboard/DATA-SOURCES.md](dashboard/DATA-SOURCES.md) |
-| User test script, tester videos and feedback | [evidence/user-testing/](evidence/user-testing/) |
-| What already exists and what is new | [docs/PRIOR-ART.md](docs/PRIOR-ART.md) |
-| AI tools we used | [docs/AI-TOOLS.md](docs/AI-TOOLS.md) |
-| Screenshots | [docs/screenshots/](docs/screenshots/) |
-
-## Screenshots
+- **Live map** of Marawah and Al Yasat with 4 turtles around each solar buoy, live water readings and colour-coded alerts.
+- **Two-turtle check:** a boat alert is raised only when a second turtle confirms the first; then a human ranger confirms.
+- **One-click message to EAD and the Coast Guard** in the expert format (event type, coordinates, date and time, confidence, sensor readings).
+- **Sound Lab:** an AI audio classifier that runs in the browser on any recording (boat engine, dolphins, boat near dolphins, ambient sea).
+- **AI agents room:** ask the reserve a question and the agents answer from the live data; one click writes the **morning report for EAD**.
+- **Turtles and buoys page:** battery, depth and tether for each pod, with a **tether-cut alarm**; maintenance requests can be approved and sent from the agent.
+- **Energy plan** for every turtle, **water quality per zone** (incl. harmful algal bloom risk), demo scenarios (night boat, Coast Guard patrol, new animal, oil sheen, red tide, unknown sound, storm) and faults on the turtles page (tether cut, leak) and a **full Arabic version**.
+- **Project page** with a scroll tour where the turtle pod comes apart to show each part: https://krmqnx.github.io/TurtleNet---MK-Impact/
 
 | Overview: real map, live alerts, sea state | Water & zones: 8 readings per turtle zone |
 |---|---|
@@ -131,9 +89,8 @@ EAD's experts answered our 7 questions on 15 December 2026 ([full feedback](evid
 | **Turtles & buoys: 4 pods around each buoy** | **Arabic interface** |
 | ![Turtles and buoys](docs/screenshots/07-turtles-and-buoys.png) | ![Arabic overview](docs/screenshots/11-overview-arabic.png) |
 
-More in [docs/screenshots/](docs/screenshots/).
-
-## Live site
+<details>
+<summary><b>Every page of the dashboard</b></summary>
 
 - Project page: **https://krmqnx.github.io/TurtleNet---MK-Impact/**
 - Dashboard: **https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/**
@@ -151,10 +108,73 @@ Everything works in **English and Arabic**. A **Demo mode** button walks through
 | Sound Lab | **Real, working AI**: upload, record (mic or DIY hydrophone) or pick a clip. It is classified in the browser as *boat / dolphin / boat + dolphin / ambient* using FFT band energy, engine tonal lines and 5–20 kHz whistle detection |
 | Turtles & buoys | A page per buoy and per numbered turtle: battery, depth, health checks, tether, coordination radar (each turtle guards one direction, 2 must agree before orange) |
 | Energy | Solar input vs load, operating modes, per-pod energy budget |
-| User test | Timed tasks for real testers, with ratings and CSV export (for Check-in 3) |
+| User test | Timed tasks for real testers, with ratings and CSV export  |
 | Settings | Language, sound, autonomy, alert routing (demo contacts), thresholds, photo policy |
 
-### What is real and what is simulated
+</details>
+
+## 📏 Impact and testable claims
+
+Each claim can be checked with the file next to it.
+
+| Claim | How to check it |
+|---|---|
+| The Sound Lab correctly labels **26 of 39 (67%)** real underwater recordings it was never tuned on: dolphins 12/17, background sea 9/10, boats 5/12 | Run `node evidence/sound-lab-real-test/run.js evidence/sound-lab-real-test/sel.tsv evidence/sound-lab-real-test/clips/` · [results](evidence/sound-lab-real-test/) |
+| Boats are our weak point (5/12): small boats sound like broadband hiss | Same test; we say it openly and plan a broadband "small boat" rule |
+| A boat alert needs **two turtles** to agree, then **a person** confirms before it goes to EAD or the Coast Guard | Live dashboard → Scenarios → Night boat in reserve |
+| Every alert sent out has event type, coordinates, date and time, confidence and sensor readings (EAD's format) | Live dashboard, or the [demo video](https://youtu.be/sUqr9YB4o08) at 0:21 |
+| Real people could use it without help | [5 testers](#-real-people-who-tested-it), incl. EAD's experts and a signed physics review |
+| A 300 W solar buoy covers the ~720 Wh/day the system needs, with about 3 days of battery backup | [Signed physics review](evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf) |
+
+## 🧪 Real people who tested it
+
+Milestone 3, 14–15 December 2026. Every tester agreed to their name and signed sheet being published.
+
+| Tester (role) | How | What they tried | Evidence |
+|---|---|---|---|
+| Experts, Environment Agency – Abu Dhabi | Email review of our documents and questions | Concept, sensors, alerts | [Feedback PDF](evidence/partnership/ead/05-2026-12-15-EAD-Expert-Feedback.pdf) |
+| Marwa Ashour, Physics teacher, Al Falah Academy | Opened the website and dashboard; checked our 8 physics calculations | Energy, battery, pressure, tether, sound, oil sensor | [Signed review](evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf) |
+| AI Coordinator, Al Falah Academy | Live link on her phone | Dashboard and Sound Lab | [Written feedback + WhatsApp screenshots](evidence/user-testing/feedback/Feedback-AI-Coordinator.pdf) |
+| Huda Tarek, English teacher | Live link on own device | Dashboard, map, an alert, robot page | [Signed sheet](evidence/user-testing/feedback/Tester-English-Teacher-signed.pdf) |
+| Aya, Mathematics teacher | Video call | Dashboard, map, Sound Lab | [Signed sheet](evidence/user-testing/feedback/Tester-Mathematics-Teacher-signed.pdf) |
+
+## 🔄 What we changed after EAD feedback
+
+EAD's experts answered our 7 questions on 15 December 2026 ([full feedback](evidence/partnership/ead/05-2026-12-15-EAD-Expert-Feedback.pdf) · [every email in one PDF](evidence/partnership/ead/06-EAD-Email-Exchange-8-15-Dec-2026.pdf)). Each change gets a ✅ and a link once it is done.
+
+- ✅ Boat alerts now say **"possibly unauthorised vessel activity"**, not "illegal fishing"; the AI agent checks AIS but says that no AIS alone does not prove illegal fishing.
+- ✅ Every alert shows coordinates and **confidence level**; the alert sent to EAD and the Coast Guard follows the expert format: event type, coordinates, date and time, confidence, supporting sensor readings.
+- ✅ The **harmful algal bloom** alert (chlorophyll up, dissolved oxygen down) is now named as the experts did.
+- ⏳ Sensors can be fitted to **EAD's existing monitoring buoys** instead of new buoys.
+- ⏳ Eco-friendly mooring with fewer loose cables, to avoid entangling marine life.
+- ⏳ The oil sensor (refractive index) is marked as a research item: thin sheens in Gulf conditions are hard, so it must be tested.
+- ⏳ We asked EAD (15 Dec) for a small sample of real buoy data or past satellite oil-spill detections to test our prototype with.
+
+## 💰 Feasibility, cost and deployment
+
+- **Software:** the dashboard is a static website (GitHub Pages), free to host, works on any phone or laptop, in English and Arabic.
+- **Hardware (early prototype prices, AED):** one turtle pod ≈ 730 (250–400 at scale); a reserve-grade pod with an oxygen sensor ≈ 1,900–2,100.
+  - **Recommended path, on one of EAD's existing monitoring buoys:** 4 pods ≈ **2,920**, plus a mounting and power kit for EAD's buoy that we have not priced yet. No new buoy is needed.
+  - **Only if no EAD buoy is available, with our own solar buoy (≈ 1,160):** 4 pods + buoy ≈ **4,080**.
+  - Maintenance every 3 months. Source: our early cost sheet (5 Dec 2026); prices will change once the design is fitted to EAD's buoys.
+- **Deployment path (from EAD's advice):** fit the sensors to **EAD's existing monitoring buoys** first, use eco-friendly moorings with fewer loose cables, then add turtle pods where coverage is missing.
+- **Limits we know:** sensor data in the demo is simulated; no device is at sea; the oil sensor on thin sheens is a research item; we still need a recording from Gulf waters.
+
+## 📈 Scalability
+
+- One dashboard can show many buoys and reserves; adding a site means adding its map outline and buoys.
+- The Sound Lab runs in the browser on any recording, so new sites can test it before any hardware is bought.
+- The same kit can serve other UAE marine protected areas and other Gulf countries.
+
+## ▶️ How to run or verify it
+
+1. Open the **live dashboard**: https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/ (no sign-in).
+2. Press **Scenarios → Night boat in reserve** and watch two turtles confirm, then confirm the alert yourself and press **Send to EAD + Coast Guard**.
+3. Open **Sound Lab** and upload any underwater recording (or a clip from `evidence/sound-lab-real-test/clips/`).
+4. Run it locally: `python3 -m http.server 8000` from the repo root, then open `http://localhost:8000/dashboard/`.
+5. Re-run the accuracy test: `node evidence/sound-lab-real-test/run.js evidence/sound-lab-real-test/sel.tsv evidence/sound-lab-real-test/clips/`.
+
+## 🔍 What is real and what is simulated
 
 Every card in the dashboard carries a tag: **Real data**, **Ocean model** or **Simulated**. Full list with numbers: [dashboard/DATA-SOURCES.md](dashboard/DATA-SOURCES.md).
 
@@ -164,23 +184,31 @@ Every card in the dashboard carries a tag: **Real data**, **Ocean model** or **S
 - **AI agents:** inside claude.ai the planner can call Claude; on this public site it runs on built-in rules, and each incident says which planner ran.
 - **Sample clips** in `dashboard/samples/` are *synthetic*, made by `dashboard/tools/make-test-clips.js`. The Sound Lab also works on real recordings: in the [demo video](https://youtu.be/sUqr9YB4o08) it labels a real NOAA vessel recording as "Boat engine" and a real dolphin recording as "Dolphin whistles". On 39 real NOAA recordings it scored **67%** ([test](evidence/sound-lab-real-test/)).
 
-### What the real data shows
+**What the real data shows**
 
 - **Marawah:** 1,344 radar ship detections in 12 months, **32% sending no AIS signal**. **Al Yasat:** 52 detections, **73% with no AIS**. Radar passes only every few days and misses small boats, so the real number is higher.
 - The public record has **0 dolphin observations** and only **2 dugong observations** inside both reserves (3,931 green turtle records come from one 2016–2019 tracking study). TurtleNet would add continuous, located sightings from the water.
 
-## What the working prototype does today
+## 🛠️ Device concept
 
-- **Live map** of Marawah and Al Yasat with 4 turtles around each solar buoy, live water readings and colour-coded alerts.
-- **Two-turtle check:** a boat alert is raised only when a second turtle confirms the first; then a human ranger confirms.
-- **One-click message to EAD and the Coast Guard** in the expert format (event type, coordinates, date and time, confidence, sensor readings).
-- **Sound Lab:** an AI audio classifier that runs in the browser on any recording (boat engine, dolphins, boat near dolphins, ambient sea).
-- **AI agents room:** ask the reserve a question and the agents answer from the live data; one click writes the **morning report for EAD**.
-- **Turtles and buoys page:** battery, depth and tether for each pod, with a **tether-cut alarm**; maintenance requests can be approved and sent from the agent.
-- **Energy plan** for every turtle, **water quality per zone** (incl. harmful algal bloom risk), demo scenarios (boat at night, oil, red tide, rare species, storm, tether cut) and a **full Arabic version**.
-- **Project page** with a scroll tour where the turtle pod comes apart to show each part: https://krmqnx.github.io/TurtleNet---MK-Impact/
+Concept only; numbers checked in the [signed physics review](evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf). May change when fitted to EAD's buoys.
 
-## Next steps (planned, not built yet)
+- **Buoy:** 300 W solar panel, LiFePO4 battery, LoRa / 4G / satellite link, GPS.
+- **4 turtle pods per buoy**, each on a 40 m power and data tether, roaming up to ~35 m from the buoy, working at 3–12 m depth (rated 20 m). Two rear ducted thrusters and two heave thrusters balanced around the centre of mass.
+- **Sensors per pod:** hydrophones (engines 50 Hz–3 kHz, dolphin whistles 5–20 kHz), oil check in the nose (UV fluorescence + refractive index: water ≈ 1.333, oil ≈ 1.45), temperature, salinity, dissolved oxygen, chlorophyll, pH, turbidity, IMU.
+- **Alerts:** yellow (watch), orange (likely), red (confirmed by a person, then sent to the authorities). Storm mode parks the pods on the seabed.
+
+| Key number | Value | Source |
+|---|---|---|
+| Pods per buoy | 4 | Physics review |
+| Energy use | 4 pods × 120 Wh + buoy 240 Wh ≈ 720 Wh/day | Physics review |
+| Solar production (winter) | 300 W panel ≈ 1,148 Wh/day | Physics review |
+| Pod battery | 360 Wh ≈ 3 days without the cable | Physics review |
+| Working depth | 3–12 m (rated 20 m) | Physics review |
+| Tether | 40 m, roaming radius ≈ 35 m | Physics review |
+| Sound bands | boat engines 50 Hz–3 kHz, dolphin whistles 5–20 kHz | Physics review, Sound Lab |
+
+## 🧭 Next steps
 
 - Add a broadband "small boat" rule to the Sound Lab and re-test on the same 39 clips (boats are 5/12 today), then test on a Gulf recording.
 - Offer the sensors as a kit for **EAD's existing monitoring buoys** (expert advice), before any new buoy.
@@ -190,25 +218,39 @@ Every card in the dashboard carries a tag: **Real data**, **Ocean model** or **S
 - A simple 3D-printed model of the turtle pod.
 - A real prototype pod only if the team goes further in the competition. Nothing is deployed at sea.
 
-## System concept (may change after expert feedback)
-
-- **Buoy:** 300 W solar panel, LiFePO4 battery, LoRa / 4G / satellite link, GPS.
-- **4 turtle pods per buoy**, each on a 40 m power and data tether, roaming up to ~35 m from the buoy, working at 3–12 m depth (rated 20 m). Two rear ducted thrusters and two heave thrusters balanced around the centre of mass.
-- **Sensors per pod:** hydrophones (engines 50 Hz–3 kHz, dolphin whistles 5–20 kHz), oil check in the nose (UV fluorescence + refractive index: water ≈ 1.333, oil ≈ 1.45), temperature, salinity, dissolved oxygen, chlorophyll, pH, turbidity, IMU.
-- **Alerts:** yellow (watch), orange (likely), red (confirmed by a person, then sent to the authorities). Storm mode parks the pods on the seabed.
-
-## Repository
+## 📁 Repository
 
 ```
-index.html   project landing page (assets in site/)
-dashboard/   static web app (HTML/CSS/JS, Leaflet), served by GitHub Pages
-design/      logo, turtle pod renders (final: design/renders/turtle-pod-final.jpg), early 3D models (GLB)
-docs/        EAD presentation and cover letter (PDF, phone numbers removed), prior-art note, AI tools used, screenshots
-evidence/    partnership emails, meetings, scientific review, design history, user tests
-PLAN.md      build plan and milestones
+README.md           you are here
+partnership-proof/  EAD expert feedback and every email (link for judges)
+dashboard/          the working core: static web app (HTML/CSS/JS, Leaflet), served by GitHub Pages
+index.html, site/   project page with the scroll tour of the turtle pod
+evidence/           Evidence Pack PDF, EAD, outreach log, Sound Lab test, testers, physics review, demo video, meetings, design history
+design/             logo, turtle pod renders, 3D models (GLB)
+docs/               cover letter and presentation sent to EAD, prior-art note, AI tools used, screenshots
+PLAN.md             Check-in 2 build plan, with the status of each task
 ```
 
-## Credits and tools
+| More | |
+|---|---|
+| Everyone we contacted, with results | [Outreach log (PDF)](evidence/partnership/outreach/TurtleNet-Outreach-Log.pdf) |
+| Demo video (MP4 copy and raw screen recording) | [evidence/demo-video/](evidence/demo-video/) |
+| Data sources | [dashboard/DATA-SOURCES.md](dashboard/DATA-SOURCES.md) |
+| What already exists and what is new | [docs/PRIOR-ART.md](docs/PRIOR-ART.md) |
+| AI tools we used | [docs/AI-TOOLS.md](docs/AI-TOOLS.md) |
+
+## 🗓️ Milestone history
+
+<details>
+<summary>Check-in 1, Check-in 2, Milestone 3</summary>
+
+- **Check-in 1 (5 Dec):** team, track and problem.
+- **Check-in 2 (10 Dec):** [build plan](PLAN.md), first version of the live dashboard with a working boat / dolphin sound classifier, outreach to EAD.
+- **Milestone 3 (15 Dec):** working core tested by 5 real people, EAD expert feedback, Sound Lab tested on 39 real recordings, demo video.
+
+</details>
+
+## 🙏 Credits and tools
 
 - Map: [Leaflet](https://leafletjs.com) (BSD-2). Coastline and reserve outlines © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL). Depth: [GEBCO](https://www.gebco.net) grid.
 - Sea state: [Open-Meteo](https://open-meteo.com) Marine and Forecast APIs (CC BY 4.0).
