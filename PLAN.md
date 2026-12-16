@@ -3,7 +3,7 @@
 **Team MK Impact** · Kareem Bahgat & Moaz Ibrahim · Environment track · Tatweer Hackathon Edition 2
 
 > **Status on 16 December 2026** (tasks in section 4):
-> 1. ✅ Sound Lab tested on 39 real NOAA recordings: 67% ([results](evidence/sound-lab-real-test/))
+> 1. ✅ Sound Lab tested on 39 real NOAA recordings: 67% blind, 77% with the small-boat rule ([results](evidence/sound-lab-real-test/))
 > 2. ✅ Tested by 5 real people, incl. EAD's experts ([testers](README.md#-real-people-who-tested-it))
 > 3. ✅ Changes made from feedback ([list](README.md#-what-we-changed-after-ead-feedback))
 > 4. ✅ Key numbers in one table, matching the signed physics review ([table](README.md#%EF%B8%8F-device-concept))
@@ -16,7 +16,7 @@
 
 TurtleNet is a monitoring system for Al Dhafra's marine reserves (Marawah and Al Yasat).
 
-- **The platform (core):** a web dashboard for rangers. It shows a map of the reserves, live readings from each pod, and colour-coded alerts (yellow = watch, orange = likely, red = confirmed by a person). Its **Sound Lab** classifies underwater sound as *boat engine / dolphin / boat near dolphins / ambient sea*, which is how TurtleNet flags possible illegal boats in protected areas.
+- **The platform (core):** a web dashboard for rangers. It shows a map of the reserves, live readings from each pod, and colour-coded alerts (yellow = watch, orange = likely, red = confirmed by a person). Its **Sound Lab** classifies underwater sound as *boat engine / dolphin / boat near dolphins / ambient sea*, which is how TurtleNet flags possibly unauthorised vessel activity in protected areas (sound alone never confirms it; EAD, 15 Dec 2026).
 - **The device (supporting feature):** one solar buoy with 4 small robotic "turtle" pods on 40 m tethers. The pods move to listen (hydrophones) and to measure water quality (temperature, salinity, dissolved oxygen, chlorophyll, pH, turbidity). The buoy checks the surface for oil.
 
 ## 2. Who it is for
@@ -33,7 +33,7 @@ TurtleNet is a monitoring system for Al Dhafra's marine reserves (Marawah and Al
 - **Live dashboard:** https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/
 - **Project page with the turtle pod explained part by part:** https://krmqnx.github.io/TurtleNet---MK-Impact/
 - **Real, working sound classifier** in the browser (`dashboard/js/classifier.js`): upload, record or pick a clip, and it is labelled as boat / dolphin / boat + dolphin / ambient using FFT band energy, engine tonal lines and 5–20 kHz whistle detection.
-- **Simulated** buoy and pod data (`dashboard/js/sim.js`) with 5 demo scenarios: illegal boat, oil, red tide, rare species, storm.
+- **Simulated** buoy and pod data (`dashboard/js/sim.js`) with 5 demo scenarios: possibly unauthorised boat, oil, red tide, rare species, storm.
 - **User-test mode** built in (3 timed tasks, 1–5 rating, CSV export), ready for Check-in 3.
 - **Outreach to EAD:** our request reached the ADERN Facilitation Team (ref 261208-8969453); they asked for details, and we sent a cover letter, a 10-slide deck, 3D models and a technical appendix. See [`evidence/partnership/ead/`](evidence/partnership/ead/).
 

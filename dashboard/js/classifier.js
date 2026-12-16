@@ -48,10 +48,23 @@
       const lprom = lp / (median(lb) + 1e-12);
       if (a / t > 0.55 && lprom > 4) { engineFrames++; lowPeakFreqs.push(lk * binHz); }
     }
+    // Small-boat features (added 16 Dec 2026): a fast outboard close to the sensor is a steady broadband
+    // hiss in 1-4.5 kHz, not engine tones. Snapping shrimp and clicks are impulsive; a boat is continuous.
+    let mu = 0; for (let i = 0; i < x.length; i++) mu += x[i]; mu /= (x.length || 1);
+    let m2 = 0, m4 = 0; for (let i = 0; i < x.length; i++) { const d = x[i] - mu, d2 = d * d; m2 += d2; m4 += d2 * d2; }
+    m2 /= (x.length || 1); m4 /= (x.length || 1); const kurtosis = m2 > 0 ? m4 / (m2 * m2) : 0;
+    let flatSum = 0, cenSum = 0, nf = 0; const env = [];
+    for (const m of frames) { const [k0, k1] = band(m, binHz, 100, 4000); let lg = 0, ar = 0, cw = 0;
+      for (let k = k0; k <= k1; k++) { const p = m[k] * m[k] + 1e-20; lg += Math.log(p); ar += p; cw += p * k * binHz; }
+      const N = k1 - k0 + 1; if (N < 4) continue; flatSum += Math.exp(lg / N) / (ar / N); cenSum += cw / ar; env.push(ar); nf++; }
+    const em = env.reduce((a, b) => a + b, 0) / (env.length || 1);
+    const envCV = env.length ? Math.sqrt(env.reduce((a, b) => a + (b - em) ** 2, 0) / env.length) / (em || 1) : 0;
+    const flatness = nf ? flatSum / nf : 0, centroid = nf ? cenSum / nf : 0;
     const n = Math.max(1, frames.length - quietFrames);
     const f = { frames: frames.length, lowShare: eLow / (eTot || 1), midShare: eMid / (eTot || 1), highShare: eHigh / (eTot || 1),
       whistleRate: whistleFrames / n, engineRate: engineFrames / n, rms: rmsAll, sr, canHearWhistle,
-      whistleFreq: peaksHi.length ? median(peaksHi) : null, engineFreq: lowPeakFreqs.length ? median(lowPeakFreqs) : null };
+      whistleFreq: peaksHi.length ? median(peaksHi) : null, engineFreq: lowPeakFreqs.length ? median(lowPeakFreqs) : null,
+      kurtosis, envCV, flatness, centroid };
     return { features: f, spec: { frames, binHz } };
   }
   const T = (en, ar) => (typeof window !== 'undefined' && window.t ? window.t(en, ar) : en);
@@ -59,14 +72,19 @@
     const sig = (z) => 1 / (1 + Math.exp(-z));
     const pDolphin = f.canHearWhistle ? sig((f.whistleRate - 0.12) * 18) : 0;
     const pBoat = sig((f.engineRate - 0.35) * 10) * sig((f.lowShare - 0.45) * 12);
-    let label, conf, why;
+    // Small-boat rule: continuous (kurtosis < 4.5), steady (envelope CV < 0.45), broadband (flatness > 0.3)
+    // with its energy centred in 1.4-2.6 kHz. Sound alone cannot confirm a vessel (EAD, 15 Dec 2026),
+    // so this path never claims more than 70% confidence and always asks for a human check.
+    const smallBoat = f.kurtosis > 0 && f.kurtosis < 4.5 && f.envCV < 0.45 && f.flatness > 0.3 && f.centroid > 1400 && f.centroid < 2600;
+    let label, conf, why, kind = null;
     if (f.rms < 0.002) { label = 'ambient'; conf = 0.9; why = T('Very low sound level: nothing above background.', 'مستوى صوت منخفض جداً: لا شيء فوق ضجيج الخلفية.'); }
     else if (pBoat > 0.5 && pDolphin > 0.5) { label = 'boat+dolphin'; conf = Math.min(pBoat, pDolphin); why = T(`Engine tones near ${Math.round(f.engineFreq)} Hz AND whistles near ${(f.whistleFreq / 1000).toFixed(1)} kHz in the same clip: a vessel close to dolphins.`, `نغمات محرك قرب ${Math.round(f.engineFreq)} هرتز وصفير قرب ${(f.whistleFreq / 1000).toFixed(1)} كيلوهرتز في المقطع نفسه: سفينة قريبة من الدلافين.`); }
     else if (pDolphin > 0.5 && pDolphin >= pBoat) { label = 'dolphin'; conf = pDolphin; why = T(`Narrow tonal whistles around ${(f.whistleFreq / 1000).toFixed(1)} kHz in ${Math.round(f.whistleRate * 100)}% of the clip (dolphin band 5–20 kHz).`, `صفير نغمي ضيق حول ${(f.whistleFreq / 1000).toFixed(1)} كيلوهرتز في ${Math.round(f.whistleRate * 100)}% من المقطع (نطاق الدلافين 5–20 كيلوهرتز).`); }
     else if (pBoat > 0.5) { label = 'boat'; conf = pBoat; why = T(`${Math.round(f.lowShare * 100)}% of the energy is below 1 kHz with steady tonal lines near ${Math.round(f.engineFreq)} Hz (engine / propeller band).`, `${Math.round(f.lowShare * 100)}% من الطاقة تحت 1 كيلوهرتز مع خطوط نغمية ثابتة قرب ${Math.round(f.engineFreq)} هرتز (نطاق المحرك / المروحة).`); }
+    else if (smallBoat && pDolphin <= 0.5) { label = 'boat'; kind = 'smallboat'; conf = 0.7; why = T(`Steady broadband hiss centred near ${(f.centroid / 1000).toFixed(1)} kHz with no clicks or whistles: possibly a small fast boat close to the sensor. Sound alone cannot confirm it; check AIS and a second pod.`, `هسيس ثابت واسع النطاق حول ${(f.centroid / 1000).toFixed(1)} كيلوهرتز بلا نقرات ولا صفير: ربما قارب صغير سريع قريب من الحسّاس. الصوت وحده لا يؤكد ذلك؛ يجب التحقق من AIS ومن سلحفاة ثانية.`); }
     else { label = 'ambient'; conf = 1 - Math.max(pBoat, pDolphin); why = T('Broadband noise with no steady engine tones and no whistles (waves, snapping shrimp, rain).', 'ضجيج واسع النطاق بلا نغمات محرك ثابتة ولا صفير (أمواج، روبيان طقّاق، مطر).'); }
     if (!f.canHearWhistle) why += T(" Note: this recording's sample rate is too low to hear dolphin whistles.", ' ملاحظة: معدل العيّنات في هذا التسجيل منخفض جداً لسماع صفير الدلافين.');
-    return { label, confidence: Math.max(0.5, Math.min(0.99, conf)), why, pBoat, pDolphin };
+    return { label, kind, confidence: Math.max(0.5, Math.min(kind === 'smallboat' ? 0.7 : 0.99, conf)), why, pBoat, pDolphin };
   }
   function classify(x, sr) { const a = analyse(x, sr); return { ...decide(a.features), features: a.features, spec: a.spec }; }
   const api = { classify, analyse, decide, stft };

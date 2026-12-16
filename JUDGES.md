@@ -26,7 +26,7 @@ A one-page guide to checking our work in a few minutes. Web version: **https://k
 | Claim | Proof |
 |---|---|
 | EAD's marine experts reviewed TurtleNet and answered our 7 questions | [partnership-proof/](partnership-proof/) |
-| The Sound Lab is right on 26 of 39 real NOAA recordings (67%); weak on boats (5/12) | [evidence/sound-lab-real-test/](evidence/sound-lab-real-test/), re-run with one command |
+| The Sound Lab is right on 26 of 39 real NOAA recordings blind (67%), and 30 of 39 (77%) after we added a small-boat rule (boats 5/12 → 9/12) | [evidence/sound-lab-real-test/](evidence/sound-lab-real-test/), re-run with one command |
 | 5 real people reviewed or tried it | [Testers](README.md#-real-people-who-tested-it) and [signed sheets](evidence/user-testing/feedback/) |
 | The physics (energy, battery, pressure, tether, sound) is correct | [Signed physics review](evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf) |
 | We changed the system after feedback | [LEARNED.md](LEARNED.md) |
@@ -35,7 +35,7 @@ A one-page guide to checking our work in a few minutes. Web version: **https://k
 
 ## Known limits (we would rather you hear them from us)
 
-- Small boats are hard for the Sound Lab (5 of 12 correct); a broadband "small boat" rule is next.
+- The small-boat rule was written after seeing the 39 test clips, so its 77% needs new recordings to confirm. Sound alone never confirms a vessel: it only says "possible".
 - No device has been built or tested at sea; costs are early prototype estimates.
 - Thin oil sheens in Gulf waters are hard to detect; the oil sensor is a research item.
 - EAD has not agreed to a pilot; their experts gave feedback and advice.

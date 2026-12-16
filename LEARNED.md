@@ -8,7 +8,7 @@ Source: [expert feedback (PDF)](evidence/partnership/ead/05-2026-12-15-EAD-Exper
 
 | What the experts told us | What we learned | What we did |
 |---|---|---|
-| Sound alone cannot reliably identify a fishing boat; small boats often have no AIS | "No AIS" is a reason to look, not proof of a crime | ✅ Alerts now say **"possibly unauthorised vessel activity"**, never "illegal fishing" |
+| Sound alone cannot reliably identify a fishing boat; small boats often have no AIS | "No AIS" is a reason to look, not proof of a crime | ✅ The new small-boat sound rule says **"Possible vessel activity (sound only, needs confirmation)"** with at most 70% confidence. Alerts now say **"possibly unauthorised vessel activity"**, never "illegal fishing" |
 | A useful alert is standardised and georeferenced: event type, coordinates, date and time, confidence, sensor readings | Rangers need something they can act on, not a nice screen | ✅ Every alert sent to EAD and the Coast Guard uses this exact format |
 | Also watch harmful algal blooms and falling water quality, not only oil and boats | The biggest everyday threat may be the water itself | ✅ Algal-bloom (red tide) alert from chlorophyll and dissolved oxygen |
 | Consider fitting sensors to EAD's **existing monitoring buoys** | We do not need to build a new buoy first | ⏳ Our first deployment option is now a sensor kit for EAD's buoys; cost estimate updated |
@@ -43,5 +43,5 @@ Source: [signed review (PDF)](evidence/scientific-review/TurtleNet-Physics-Revie
 
 ## 5. What our own test taught us
 
-- The Sound Lab is good at dolphins and calm sea, weak at boats (5 of 12): small boats sound like broadband hiss, not a clear engine tone. We say this openly and the next step is a broadband "small boat" rule, re-tested on the same 39 clips.
+- The Sound Lab was good at dolphins and calm sea, weak at boats (5 of 12): small boats sound like broadband hiss, not a clear engine tone. ✅ On 16 Dec we added a broadband "small boat" rule: boats 9 of 12, total 30 of 39 (77%), no new false alarms. It was written after seeing the clips, so it still needs new recordings. Following EAD, it only ever says "possible vessel", at 70% confidence at most.
 - 32% of ship detections in Marawah and 73% in Al Yasat had no AIS in 12 months of satellite radar data: this is the gap TurtleNet is meant to fill ([data](dashboard/DATA-SOURCES.md)).

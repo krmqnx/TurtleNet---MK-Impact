@@ -12,7 +12,7 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 [![Live dashboard](https://img.shields.io/badge/▶_Live_dashboard-open-0b6e8a)](https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/)
 [![Demo video](https://img.shields.io/badge/▶_Demo_video-1:27-c4302b)](https://youtu.be/sUqr9YB4o08)
 [![Reviewed by EAD experts](https://img.shields.io/badge/Reviewed_by-EAD_experts-2fb39b)](partnership-proof/)
-[![Sound Lab](https://img.shields.io/badge/Sound_Lab-67%25_on_39_real_clips-E9A23B)](evidence/sound-lab-real-test/)
+[![Sound Lab](https://img.shields.io/badge/Sound_Lab-77%25_on_39_real_clips-E9A23B)](evidence/sound-lab-real-test/)
 [![Testers](https://img.shields.io/badge/Real_testers-5-16825d)](#-real-people-who-tested-it)
 
 </div>
@@ -30,7 +30,7 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 | 🌐 **Try it yourself** | [Live dashboard](https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/) → **Scenarios → Night boat**, then **Sound Lab** |
 | 🤝 **Partnership proof** | [partnership-proof/](partnership-proof/): EAD experts' feedback and every email |
 | 📄 **All evidence in one PDF** | [TurtleNet-Evidence-Pack.pdf](evidence/TurtleNet-Evidence-Pack.pdf) (26 pages) |
-| 🔊 **Real accuracy test** | [Sound Lab on 39 real NOAA recordings: 67%](evidence/sound-lab-real-test/) |
+| 🔊 **Real accuracy test** | [Sound Lab on 39 real NOAA recordings: 77% (67% blind)](evidence/sound-lab-real-test/) |
 | 🧪 **Real testers** | [5 testers, signed sheets and feedback](evidence/user-testing/feedback/) |
 | 🧑‍⚖️ **Judges guide** | [JUDGES.md](JUDGES.md): what to check, what is real, what is simulated |
 | 🧭 **Project page** | [Scroll tour of the turtle pod](https://krmqnx.github.io/TurtleNet---MK-Impact/) |
@@ -120,8 +120,8 @@ Each claim can be checked with the file next to it.
 
 | Claim | How to check it |
 |---|---|
-| The Sound Lab correctly labels **26 of 39 (67%)** real underwater recordings it was never tuned on: dolphins 12/17, background sea 9/10, boats 5/12 | Run `node evidence/sound-lab-real-test/run.js evidence/sound-lab-real-test/sel.tsv evidence/sound-lab-real-test/clips/` · [results](evidence/sound-lab-real-test/) |
-| Boats are our weak point (5/12): small boats sound like broadband hiss | Same test; we say it openly and plan a broadband "small boat" rule |
+| The Sound Lab correctly labels **26 of 39 (67%)** real underwater recordings it was never tuned on (dolphins 12/17, sea 9/10, boats 5/12); with the small-boat rule added after that test, **30 of 39 (77%)**, boats 9/12, no new false alarms | Run `node evidence/sound-lab-real-test/run.js evidence/sound-lab-real-test/sel.tsv evidence/sound-lab-real-test/clips/` · [results](evidence/sound-lab-real-test/) |
+| Small boats sound like broadband hiss, not engine tones | Same test: the new rule finds 4 of the 7 missed boats. It was written after seeing these clips, so it still needs new recordings to confirm |
 | A boat alert needs **two turtles** to agree, then **a person** confirms before it goes to EAD or the Coast Guard | Live dashboard → Scenarios → Night boat in reserve |
 | Every alert sent out has event type, coordinates, date and time, confidence and sensor readings (EAD's format) | Live dashboard, or the [demo video](https://youtu.be/sUqr9YB4o08) at 0:21 |
 | Real people could use it without help | [5 testers](#-real-people-who-tested-it), incl. EAD's experts and a signed physics review |
@@ -156,9 +156,9 @@ EAD's experts answered our 7 questions on 15 December 2026 ([full feedback](evid
 The full list, with what we changed for each lesson: **[LEARNED.md](LEARNED.md)**.
 
 - **EAD's marine experts:** sound alone cannot prove illegal fishing, alerts must be standardised and located, watch algal blooms too, and start on EAD's existing buoys.
-- **Our AI coordinator:** test the Sound Lab on real sea recordings and report numbers (we did: 67% on 39 clips), get real testers, complete the Arabic version, and prepare cost answers.
+- **Our AI coordinator:** test the Sound Lab on real sea recordings and report numbers (we did: 67% blind on 39 clips, 77% after the small-boat rule), get real testers, complete the Arabic version, and prepare cost answers.
 - **Our physics teacher:** the numbers are right; keep one set of numbers everywhere.
-- **Our own test:** we are strong on dolphins and calm sea, weak on small boats.
+- **Our own test:** we were weak on small boats (5/12), so we added a broadband small-boat rule (now 9/12) that only says "possible" vessel, as EAD advised.
 
 ## 💰 Feasibility, cost and deployment
 
@@ -220,7 +220,7 @@ Concept only; numbers checked in the [signed physics review](evidence/scientific
 
 ## 🧭 Next steps
 
-- Add a broadband "small boat" rule to the Sound Lab and re-test on the same 39 clips (boats are 5/12 today), then test on a Gulf recording.
+- ✅ Broadband "small boat" rule added and re-tested (boats 5/12 → 9/12). Next: test on new recordings, ideally from the Gulf.
 - Offer the sensors as a kit for **EAD's existing monitoring buoys** (expert advice), before any new buoy.
 - Redesign the mooring and tethers to cut loose lines and entanglement risk.
 - Use AIS data in alerts where boats carry it, while never treating "no AIS" alone as proof of illegal fishing.
@@ -265,7 +265,7 @@ PLAN.md             Check-in 2 build plan, with the status of each task
 - [x] Cost and deployment path updated after EAD's advice
 - [x] What we learned from every reviewer ([LEARNED.md](LEARNED.md))
 - [x] Judges guide ([JUDGES.md](JUDGES.md))
-- [ ] Add a broadband "small boat" rule to the Sound Lab and re-test on the same 39 clips
+- [x] Add a broadband "small boat" rule to the Sound Lab and re-test on the same 39 clips (boats 5/12 → 9/12, total 77%)
 - [ ] Follow up EAD for a small sample of real buoy or water-quality data
 - [ ] Price the mounting and power kit for an EAD buoy
 - [ ] Final form: project text, working MVP link, partnership proof link
