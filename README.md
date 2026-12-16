@@ -34,7 +34,7 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 | 🧪 **Real testers** | [5 testers, signed sheets and feedback](evidence/user-testing/feedback/) |
 | 🧭 **Project page** | [Scroll tour of the turtle pod](https://krmqnx.github.io/TurtleNet---MK-Impact/) |
 
-[![TurtleNet working prototype demo](https://img.youtube.com/vi/sUqr9YB4o08/maxresdefault.jpg)](https://youtu.be/sUqr9YB4o08)
+[![TurtleNet working prototype demo](evidence/demo-video/thumbnail.jpg)](https://youtu.be/sUqr9YB4o08)
 
 ## Contents
 
