@@ -38,7 +38,7 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 
 ## Contents
 
-[Problem](#-the-problem) · [Who it is for](#-who-it-is-for) · [Solution](#-the-solution) · [What works today](#-what-works-today) · [Testable claims](#-impact-and-testable-claims) · [Testers](#-real-people-who-tested-it) · [EAD feedback](#-what-we-changed-after-ead-feedback) · [Feasibility and cost](#-feasibility-cost-and-deployment) · [Scalability](#-scalability) · [How to verify](#-how-to-run-or-verify-it) · [Real vs simulated](#-what-is-real-and-what-is-simulated) · [Device concept](#-device-concept) · [Next steps](#-next-steps) · [Repository](#-repository) · [History](#-milestone-history)
+[Problem](#-the-problem) · [Who it is for](#-who-it-is-for) · [Solution](#-the-solution) · [What works today](#-what-works-today) · [Testable claims](#-impact-and-testable-claims) · [Testers](#-real-people-who-tested-it) · [EAD feedback](#-what-we-changed-after-ead-feedback) · [Feasibility and cost](#-feasibility-cost-and-deployment) · [Scalability](#-scalability) · [How to verify](#%EF%B8%8F-how-to-run-or-verify-it) · [Real vs simulated](#-what-is-real-and-what-is-simulated) · [Device concept](#%EF%B8%8F-device-concept) · [Next steps](#-next-steps) · [Repository](#-repository) · [History](#%EF%B8%8F-milestone-history)
 
 ## 🌊 The problem
 
