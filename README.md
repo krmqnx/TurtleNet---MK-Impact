@@ -14,6 +14,7 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 [![Reviewed by EAD experts](https://img.shields.io/badge/Reviewed_by-EAD_experts-2fb39b)](partnership-proof/)
 [![Sound Lab](https://img.shields.io/badge/Sound_Lab-77%25_on_39_real_clips-E9A23B)](evidence/sound-lab-real-test/)
 [![Testers](https://img.shields.io/badge/Real_testers-5-16825d)](#-real-people-who-tested-it)
+[![Judges page](https://img.shields.io/badge/▶_Judges_page-3_minutes-1d4e89)](https://krmqnx.github.io/TurtleNet---MK-Impact/judges.html)
 
 </div>
 
@@ -21,6 +22,15 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 > → [Partnership proof](partnership-proof/) · [Expert feedback (PDF)](evidence/partnership/ead/05-2026-12-15-EAD-Expert-Feedback.pdf) · [Every email with EAD (PDF)](evidence/partnership/ead/06-EAD-Email-Exchange-8-15-Dec-2026.pdf)
 
 > **Honest status:** a student hackathon project. The **dashboard and Sound Lab are real and working**; the turtle sensor data and alerts in the demo are **simulated**, and no device is at sea.
+
+### The problem in numbers
+
+**Main problem: rangers cannot see what happens under the water of Al Dhafra's marine reserves.** In 12 months of satellite radar, **32% of 1,344 ship detections in Marawah and 73% of 52 in Al Yasat sent no AIS signal**, so nobody knew who they were ([Global Fishing Watch data](dashboard/DATA-SOURCES.md)).
+
+- **Satellites come too late:** radar passes only every few days and misses small boats.
+- **Wildlife is almost unrecorded:** the public record holds **0 dolphin** and only **2 dugong** observations inside both reserves.
+- **Water quality is checked too rarely:** EAD's experts told us algal blooms and falling water quality are a daily threat, not only oil and boats.
+- **The area is huge:** full listening cover of Marawah would need about **374 buoys**, so the start must be hot spots and EAD's existing buoys.
 
 ## 🎯 Judges: start here (3 minutes)
 
@@ -32,14 +42,15 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 | 📄 **All evidence in one PDF** | [TurtleNet-Evidence-Pack.pdf](evidence/TurtleNet-Evidence-Pack.pdf) (26 pages) |
 | 🔊 **Real accuracy test** | [Sound Lab on 39 real NOAA recordings: 77% (67% blind)](evidence/sound-lab-real-test/) |
 | 🧪 **Real testers** | [5 testers, signed sheets and feedback](evidence/user-testing/feedback/) |
-| 🧑‍⚖️ **Judges guide** | [JUDGES.md](JUDGES.md): what to check, what is real, what is simulated |
+| 🧑‍⚖️ **Judges page and guide** | [Judges page](https://krmqnx.github.io/TurtleNet---MK-Impact/judges.html) and [JUDGES.md](JUDGES.md): what to check, what is real, what is simulated |
+| 🔍 **What already exists** | [4 existing solutions and what is new in TurtleNet](#-what-already-exists-and-what-is-new) |
 | 🧭 **Project page** | [Scroll tour of the turtle pod](https://krmqnx.github.io/TurtleNet---MK-Impact/) |
 
 [![TurtleNet working prototype demo](evidence/demo-video/thumbnail.jpg)](https://youtu.be/sUqr9YB4o08)
 
 ## Contents
 
-[Problem](#-the-problem) · [What we learned](#-what-we-learned) · [Who it is for](#-who-it-is-for) · [Solution](#-the-solution) · [What works today](#-what-works-today) · [Testable claims](#-impact-and-testable-claims) · [Testers](#-real-people-who-tested-it) · [EAD feedback](#-what-we-changed-after-ead-feedback) · [Feasibility and cost](#-feasibility-cost-and-deployment) · [Scalability](#-scalability) · [How to verify](#%EF%B8%8F-how-to-run-or-verify-it) · [Real vs simulated](#-what-is-real-and-what-is-simulated) · [Device concept](#%EF%B8%8F-device-concept) · [Next steps](#-next-steps) · [Repository](#-repository) · [History](#%EF%B8%8F-milestone-history)
+[Problem](#-the-problem) · [What already exists](#-what-already-exists-and-what-is-new) · [What we learned](#-what-we-learned) · [Who it is for](#-who-it-is-for) · [Solution](#-the-solution) · [What works today](#-what-works-today) · [Testable claims](#-impact-and-testable-claims) · [Testers](#-real-people-who-tested-it) · [EAD feedback](#-what-we-changed-after-ead-feedback) · [Feasibility and cost](#-feasibility-cost-and-deployment) · [Scalability](#-scalability) · [How to verify](#%EF%B8%8F-how-to-run-or-verify-it) · [Real vs simulated](#-what-is-real-and-what-is-simulated) · [Device concept](#%EF%B8%8F-device-concept) · [Next steps](#-next-steps) · [Repository](#-repository) · [History](#%EF%B8%8F-milestone-history)
 
 ## 🌊 The problem
 
@@ -217,6 +228,19 @@ Concept only; numbers checked in the [signed physics review](evidence/scientific
 | Working depth | 3–12 m (rated 20 m) | Physics review |
 | Tether | 40 m, roaming radius ≈ 35 m | Physics review |
 | Sound bands | boat engines 50 Hz–3 kHz, dolphin whistles 5–20 kHz | Physics review, Sound Lab |
+
+## 🔍 What already exists and what is new
+
+| Existing solution | What it does | What it leaves open for Al Dhafra |
+|---|---|---|
+| **EAD's marine monitoring buoys** | Measure water quality at fixed points in Abu Dhabi's waters | No underwater listening and no boat alerts. EAD's experts suggested we fit our kit to these buoys |
+| **Whale Safe** (Benioff Ocean Science Lab, California) | An acoustic buoy that detects whales in near real time and warns ships | Fixed in one place, built for whales and shipping lanes, not for rangers watching a reserve |
+| **Global Fishing Watch** | Satellite radar and AIS show ships at sea, including ships with no AIS | Passes every few days and misses small boats. We use its data to show the gap |
+| **Smart buoys and oil sensors** (e.g. Sofar Spotter, Slick Sleuth) | Measure waves and surface temperature, or detect an oil sheen under a fixed mount | One function at one point, with no sound and no ranger alert |
+
+**What is new in TurtleNet:** four small tethered pods that **move** to a sound or an oil sheen around one buoy; sound, oil and water quality joined into **one located alert that a person confirms**; and a design for **Marawah and Al Yasat**, starting on EAD's own buoys.
+
+**In this hackathon:** at least one other team is also building a simulated marine sensor pod with acoustic AI. Our differences: moving tethered pods instead of fixed ones, a Sound Lab tested on 39 real recordings, and a design reviewed by EAD's marine experts. Full list: [docs/PRIOR-ART.md](docs/PRIOR-ART.md).
 
 ## 🧭 Next steps
 

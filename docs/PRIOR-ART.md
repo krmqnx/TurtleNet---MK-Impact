@@ -24,4 +24,13 @@ We looked for existing products and projects before and during the build. This i
 - Underwater sound monitoring is not new. Our new part is the moving tethered pods + the ranger alert platform for these reserves.
 - Nothing is deployed at sea. The pod and buoy readings in the dashboard are simulated; the sound classifier is real and runs on any audio you give it.
 
-See also the competitor scan of other projects in this hackathon: no other team in the Environment track works on underwater sound or moving pods (our own check of public repositories, 11-12 Dec 2026).
+## Named examples
+
+- **EAD's marine monitoring buoys:** water quality at fixed points; EAD's experts suggested we fit our kit to them.
+- **Whale Safe** (Benioff Ocean Science Lab): a real-time acoustic buoy that detects whales and warns ships.
+- **Global Fishing Watch:** satellite radar and AIS vessel detections, including ships with no AIS (we use its data).
+- **Sofar Spotter** smart buoys and **Slick Sleuth**-type oil sensors.
+
+## Other teams in this hackathon
+
+In our scan of about 400 public repositories (16 Dec 2026), at least one other Environment team is also building a simulated marine sensor pod with acoustic AI. Our differences: pods that move on tethers around one buoy, a Sound Lab tested on 39 real underwater recordings, and a design reviewed by EAD's marine experts.
