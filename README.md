@@ -23,14 +23,13 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 
 > **Honest status:** a student hackathon project. The **dashboard and Sound Lab are real and working**; the turtle sensor data and alerts in the demo are **simulated**, and no device is at sea.
 
-### The problem in numbers
+### The problem
 
-**Main problem: rangers cannot see what happens under the water of Al Dhafra's marine reserves.** In 12 months of satellite radar, **32% of 1,344 ship detections in Marawah and 73% of 52 in Al Yasat sent no AIS signal**, so nobody knew who they were ([Global Fishing Watch data](dashboard/DATA-SOURCES.md)).
+**Nobody hears what happens under the water of Al Dhafra's marine reserves.** Boats, oil and algal blooms are found late, often after the damage is done.
 
-- **Satellites come too late:** radar passes only every few days and misses small boats.
+- **Boats nobody can identify:** in 12 months of satellite radar, **32% of 1,344 ship detections in Marawah and 73% of 52 in Al Yasat sent no AIS signal** ([Global Fishing Watch data](dashboard/DATA-SOURCES.md)).
+- **Satellites come too late:** radar passes every few days and misses small boats.
 - **Wildlife is almost unrecorded:** the public record holds **0 dolphin** and only **2 dugong** observations inside both reserves.
-- **Water quality is checked too rarely:** EAD's experts told us algal blooms and falling water quality are a daily threat, not only oil and boats.
-- **The area is huge:** full listening cover of Marawah would need about **374 buoys**, so the start must be hot spots and EAD's existing buoys.
 
 ## 🎯 Judges: start here (3 minutes)
 
@@ -54,10 +53,20 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 
 ## 🌊 The problem
 
-- **Challenge:** Tatweer Hackathon Edition 2, **Environment track**, real problems in the Al Dhafra Region.
-- **Place:** the **Marawah Marine Biosphere Reserve** (and Al Yasat), off the coast of Al Dhafra, Abu Dhabi.
-- **Situation:** Marawah's waters hold one of the world's largest dugong populations and thousands of sea turtles, but rangers cannot see what happens underwater most of the time. They rely on occasional boat patrols, aerial surveys and chance sightings.
-- **Problem:** unlicensed boats can enter the reserve at night without being noticed, and changes in water quality go unmeasured until the damage is visible. Satellite radar data shows the gap: in 12 months **32% of ship detections in Marawah and 73% in Al Yasat sent no AIS signal** ([data](dashboard/DATA-SOURCES.md)). Rangers have no low-cost, real-time way to know which animals are present, when a threat appears and where to act first.
+**Main problem:** the Marawah and Al Yasat marine reserves in Al Dhafra protect dugongs, sea turtles, dolphins and seagrass, but **nobody can hear or see what happens under the water** most of the time. A boat in the core zone at night, an oil sheen or an algal bloom is found late, often after the damage is done.
+
+**Why it happens:**
+
+| | What we found | Source |
+|---|---|---|
+| 1. **Boats nobody can identify** | In 12 months, **32% of 1,344** radar ship detections in Marawah and **73% of 52** in Al Yasat sent **no AIS signal** | [Global Fishing Watch](dashboard/DATA-SOURCES.md) (Sentinel-1 radar + AIS) |
+| 2. **Satellites and patrols come too late** | Radar passes only every few days and misses small boats; patrols and aerial surveys cannot watch every night | Global Fishing Watch; EAD's experts (15 Dec 2026) |
+| 3. **Wildlife is almost unrecorded** | The public record holds **0 dolphin** and only **2 dugong** observations inside both reserves | [GBIF records](dashboard/DATA-SOURCES.md) |
+| 4. **Water quality is measured at fixed points** | EAD monitors marine water quality at fixed sites and buoys; its experts told us algal blooms and falling water quality are a daily threat | EAD Marine Water Quality programme; EAD's experts |
+
+**Where:** the Marawah Marine Biosphere Reserve and the Al Yasat Marine Protected Area, off the coast of Al Dhafra, Abu Dhabi.
+
+> **Our idea in one line:** small robotic "turtle" pods **listen under the water** around one buoy (or EAD's own buoys) and turn what they hear and measure into **one located alert that a ranger confirms**.
 
 ## 👥 Who it is for
 
@@ -233,14 +242,13 @@ Concept only; numbers checked in the [signed physics review](evidence/scientific
 
 | Existing solution | What it does | What it leaves open for Al Dhafra |
 |---|---|---|
-| **EAD's marine monitoring buoys** | Measure water quality at fixed points in Abu Dhabi's waters | No underwater listening and no boat alerts. EAD's experts suggested we fit our kit to these buoys |
+| **EAD's marine water quality buoys** (Marine Water Quality programme, with new buoys from NMDC in 2025) | Measure water quality at fixed points in Abu Dhabi's waters | No underwater listening and no boat alerts. EAD's experts suggested we fit our kit to these buoys |
 | **Whale Safe** (Benioff Ocean Science Lab, California) | An acoustic buoy that detects whales in near real time and warns ships | Fixed in one place, built for whales and shipping lanes, not for rangers watching a reserve |
 | **Global Fishing Watch** | Satellite radar and AIS show ships at sea, including ships with no AIS | Passes every few days and misses small boats. We use its data to show the gap |
-| **Smart buoys and oil sensors** (e.g. Sofar Spotter, Slick Sleuth) | Measure waves and surface temperature, or detect an oil sheen under a fixed mount | One function at one point, with no sound and no ranger alert |
+| **Smart ocean buoys** (e.g. Sofar Spotter) | Measure waves, wind and surface temperature, with add-on sensors | Surface data at one point, no underwater listening and no ranger alert |
 
 **What is new in TurtleNet:** four small tethered pods that **move** to a sound or an oil sheen around one buoy; sound, oil and water quality joined into **one located alert that a person confirms**; and a design for **Marawah and Al Yasat**, starting on EAD's own buoys.
 
-**In this hackathon:** at least one other team is also building a simulated marine sensor pod with acoustic AI. Our differences: moving tethered pods instead of fixed ones, a Sound Lab tested on 39 real recordings, and a design reviewed by EAD's marine experts. Full list: [docs/PRIOR-ART.md](docs/PRIOR-ART.md).
 
 ## 🧭 Next steps
 
