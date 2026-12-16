@@ -61,7 +61,7 @@ Each claim can be checked with the file next to it.
 
 - One dashboard can show many buoys and reserves; adding a site means adding its map outline and buoys.
 - The Sound Lab runs in the browser on any recording, so new sites can test it before any hardware is bought.
-- The same kit can serve other UAE marine protected areas (e.g. Bu Tinah, Sir Bani Yas waters) and other Gulf countries.
+- The same kit can serve other UAE marine protected areas and other Gulf countries.
 
 ## How to run or verify it
 
