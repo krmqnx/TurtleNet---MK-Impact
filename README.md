@@ -32,13 +32,14 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 | 📄 **All evidence in one PDF** | [TurtleNet-Evidence-Pack.pdf](evidence/TurtleNet-Evidence-Pack.pdf) (26 pages) |
 | 🔊 **Real accuracy test** | [Sound Lab on 39 real NOAA recordings: 67%](evidence/sound-lab-real-test/) |
 | 🧪 **Real testers** | [5 testers, signed sheets and feedback](evidence/user-testing/feedback/) |
+| 🧑‍⚖️ **Judges guide** | [JUDGES.md](JUDGES.md): what to check, what is real, what is simulated |
 | 🧭 **Project page** | [Scroll tour of the turtle pod](https://krmqnx.github.io/TurtleNet---MK-Impact/) |
 
 [![TurtleNet working prototype demo](evidence/demo-video/thumbnail.jpg)](https://youtu.be/sUqr9YB4o08)
 
 ## Contents
 
-[Problem](#-the-problem) · [Who it is for](#-who-it-is-for) · [Solution](#-the-solution) · [What works today](#-what-works-today) · [Testable claims](#-impact-and-testable-claims) · [Testers](#-real-people-who-tested-it) · [EAD feedback](#-what-we-changed-after-ead-feedback) · [Feasibility and cost](#-feasibility-cost-and-deployment) · [Scalability](#-scalability) · [How to verify](#%EF%B8%8F-how-to-run-or-verify-it) · [Real vs simulated](#-what-is-real-and-what-is-simulated) · [Device concept](#%EF%B8%8F-device-concept) · [Next steps](#-next-steps) · [Repository](#-repository) · [History](#%EF%B8%8F-milestone-history)
+[Problem](#-the-problem) · [What we learned](#-what-we-learned) · [Who it is for](#-who-it-is-for) · [Solution](#-the-solution) · [What works today](#-what-works-today) · [Testable claims](#-impact-and-testable-claims) · [Testers](#-real-people-who-tested-it) · [EAD feedback](#-what-we-changed-after-ead-feedback) · [Feasibility and cost](#-feasibility-cost-and-deployment) · [Scalability](#-scalability) · [How to verify](#%EF%B8%8F-how-to-run-or-verify-it) · [Real vs simulated](#-what-is-real-and-what-is-simulated) · [Device concept](#%EF%B8%8F-device-concept) · [Next steps](#-next-steps) · [Repository](#-repository) · [History](#%EF%B8%8F-milestone-history)
 
 ## 🌊 The problem
 
@@ -150,6 +151,15 @@ EAD's experts answered our 7 questions on 15 December 2026 ([full feedback](evid
 - ⏳ The oil sensor (refractive index) is marked as a research item: thin sheens in Gulf conditions are hard, so it must be tested.
 - ⏳ We asked EAD (15 Dec) for a small sample of real buoy data or past satellite oil-spill detections to test our prototype with.
 
+## 📚 What we learned
+
+The full list, with what we changed for each lesson: **[LEARNED.md](LEARNED.md)**.
+
+- **EAD's marine experts:** sound alone cannot prove illegal fishing, alerts must be standardised and located, watch algal blooms too, and start on EAD's existing buoys.
+- **Our AI coordinator:** test the Sound Lab on real sea recordings and report numbers (we did: 67% on 39 clips), get real testers, complete the Arabic version, and prepare cost answers.
+- **Our physics teacher:** the numbers are right; keep one set of numbers everywhere.
+- **Our own test:** we are strong on dolphins and calm sea, weak on small boats.
+
 ## 💰 Feasibility, cost and deployment
 
 - **Software:** the dashboard is a static website (GitHub Pages), free to host, works on any phone or laptop, in English and Arabic.
@@ -241,14 +251,24 @@ PLAN.md             Check-in 2 build plan, with the status of each task
 
 ## 🗓️ Milestone history
 
-<details>
-<summary>Check-in 1, Check-in 2, Milestone 3</summary>
+| Checkpoint | Date | Status |
+|---|---|---|
+| Check-in 1: team, track and problem | 5 Dec 2026 | ✅ Submitted |
+| Check-in 2: plan and first piece of work | 10 Dec 2026 | ✅ Submitted ([plan](PLAN.md), first live dashboard, outreach to EAD) |
+| Milestone 3: working core, 2+ real testers | 15 Dec 2026 | ✅ Submitted (5 testers, EAD feedback, Sound Lab test, demo video) |
+| **Final submission** | **19 Dec 2026** | ⏳ In progress |
 
-- **Check-in 1 (5 Dec):** team, track and problem.
-- **Check-in 2 (10 Dec):** [build plan](PLAN.md), first version of the live dashboard with a working boat / dolphin sound classifier, outreach to EAD.
-- **Milestone 3 (15 Dec):** working core tested by 5 real people, EAD expert feedback, Sound Lab tested on 39 real recordings, demo video.
+### To-do before the final submission (19 December)
 
-</details>
+- [x] Partnership proof folder and Evidence Pack PDF
+- [x] Sound Lab tested on 39 real recordings, published with the script
+- [x] Cost and deployment path updated after EAD's advice
+- [x] What we learned from every reviewer ([LEARNED.md](LEARNED.md))
+- [x] Judges guide ([JUDGES.md](JUDGES.md))
+- [ ] Add a broadband "small boat" rule to the Sound Lab and re-test on the same 39 clips
+- [ ] Follow up EAD for a small sample of real buoy or water-quality data
+- [ ] Price the mounting and power kit for an EAD buoy
+- [ ] Final form: project text, working MVP link, partnership proof link
 
 ## 🙏 Credits and tools
 

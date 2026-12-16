@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TurtleNet · For judges</title>
+<style>
+:root{--deep:#03111d;--ink:#0b2a40;--teal:#2fd3b5;--gold:#E9A23B;--paper:#f4f8f8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:#13232e;line-height:1.55}
+header{background:linear-gradient(135deg,var(--deep),#0b3a52);color:#fff;padding:42px 20px 56px;text-align:center}
+header img{width:84px;border-radius:20px}h1{font-size:clamp(28px,5vw,44px);margin:12px 0 6px}header p{color:#cfe3e6;max-width:720px;margin:6px auto}
+.pill{display:inline-block;background:rgba(47,211,181,.15);border:1px solid var(--teal);color:var(--teal);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;margin:4px}
+main{max-width:980px;margin:-30px auto 40px;padding:0 16px}
+.card{background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(3,17,29,.08);padding:22px 24px;margin:16px 0}
+h2{color:var(--ink);margin:0 0 12px;font-size:22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 16px;background:var(--ink);color:#fff}.btn.gold{background:var(--gold);color:var(--deep)}.btn.teal{background:var(--teal);color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.col h3{margin:0 0 8px;font-size:16px}.col ul{margin:0;padding-left:18px}.ok h3{color:#16825d}.sim h3{color:#b5730f}.no h3{color:#8a2b2b}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px;border-bottom:1px solid #e2eaed;text-align:left;vertical-align:top}th{color:#4b6470;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.step{display:flex;gap:14px;align-items:flex-start;margin:10px 0}.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--deep);font-weight:800;display:flex;align-items:center;justify-content:center}
+blockquote{margin:0;border-left:4px solid var(--teal);padding:8px 14px;background:#eef7f5;border-radius:0 10px 10px 0}
+a{color:#0b6e8a}footer{text-align:center;color:#6b7f88;font-size:13px;padding:20px}
+</style></head><body>
+<header><img src="design/logo-icon.png" alt="TurtleNet"><h1>TurtleNet · For judges</h1>
+<p>Robotic turtle pods that listen to the Marawah and Al Yasat marine reserves, and a dashboard that turns what they hear into located, human-confirmed alerts for rangers.</p>
+<div><span class="pill">Tatweer Hackathon Ed. 2 · Environment</span><span class="pill">Team MK Impact</span><span class="pill">Reviewed by EAD experts</span></div></header>
+<main>
+<div class="card"><h2>Start here</h2><div class="btns">
+<a class="btn gold" href="https://youtu.be/sUqr9YB4o08">▶ Demo video (1:27)</a>
+<a class="btn teal" href="dashboard/">Open the live dashboard</a>
+<a class="btn" href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/partnership-proof">Partnership proof (EAD)</a>
+<a class="btn" href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/evidence/TurtleNet-Evidence-Pack.pdf">Evidence Pack (PDF)</a>
+<a class="btn" href="https://github.com/krmqnx/TurtleNet---MK-Impact">GitHub repository</a></div></div>
+
+<div class="card"><h2>The honest status</h2><div class="grid">
+<div class="col ok"><h3>✅ Real and working</h3><ul><li>The live dashboard, in English and Arabic</li><li>The Sound Lab AI on any recording</li><li>Real data: reserve outlines, depth, species records, 12 months of ship detections, live sea state</li><li>EAD expert feedback, 5 testers, signed physics review</li></ul></div>
+<div class="col sim"><h3>🟡 Simulated</h3><ul><li>Turtle and buoy sensor readings</li><li>Boats and alerts in the demo scenarios</li></ul></div>
+<div class="col no"><h3>❌ Not built yet</h3><ul><li>The physical pods and buoy</li><li>Anything at sea</li><li>The oil sensor (research item)</li></ul></div></div></div>
+
+<div class="card"><h2>Check it yourself in 3 minutes</h2>
+<div class="step"><div class="n">1</div><div>Watch the <a href="https://youtu.be/sUqr9YB4o08">demo video</a>: boat heard → second turtle confirms → ranger confirms → message to EAD.</div></div>
+<div class="step"><div class="n">2</div><div>Open the <a href="dashboard/">dashboard</a> → <b>Scenarios → Night boat in reserve</b>. Watch two turtles confirm, then press <b>Send to EAD + Coast Guard</b>.</div></div>
+<div class="step"><div class="n">3</div><div>Open <b>Sound Lab</b> and upload one of our <a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/sound-lab-real-test/clips">39 real NOAA clips</a>. The AI labels it in your browser.</div></div></div>
+
+<div class="card"><h2>Where each claim is proven</h2><table><tr><th>Claim</th><th>Proof</th></tr>
+<tr><td>EAD's marine experts reviewed TurtleNet and answered our 7 questions</td><td><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/partnership-proof">Partnership proof</a></td></tr>
+<tr><td>Sound Lab: 26 of 39 real recordings right (67%); weak on boats (5/12)</td><td><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/sound-lab-real-test">Test, clips and script</a></td></tr>
+<tr><td>5 real people reviewed or tried it</td><td><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/user-testing/feedback">Signed sheets and feedback</a></td></tr>
+<tr><td>The physics is correct</td><td><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf">Signed physics review</a></td></tr>
+<tr><td>We changed the system after feedback</td><td><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/LEARNED.md">What we learned</a></td></tr>
+<tr><td>We contacted 11 organisations</td><td><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/partnership/outreach">Outreach log</a></td></tr></table></div>
+
+<div class="card"><h2>What EAD's experts told us, and what we changed</h2>
+<blockquote>"a very interesting and promising project" · EAD marine experts, 15 December 2026</blockquote>
+<table><tr><th>Experts said</th><th>We did</th></tr>
+<tr><td>No AIS does not prove illegal fishing</td><td>✅ Alerts say "possibly unauthorised vessel activity"</td></tr>
+<tr><td>Alerts need event type, coordinates, time, confidence, sensor readings</td><td>✅ Every alert to EAD and the Coast Guard uses this format</td></tr>
+<tr><td>Watch harmful algal blooms too</td><td>✅ Algal-bloom alert</td></tr>
+<tr><td>Use EAD's existing monitoring buoys</td><td>⏳ First deployment option, cost updated</td></tr>
+<tr><td>Eco-friendly moorings, fewer loose cables</td><td>⏳ Planned redesign</td></tr></table></div>
+
+<div class="card"><h2>Known limits</h2><ul>
+<li>Small boats are hard for the Sound Lab (5 of 12); a broadband "small boat" rule is next.</li>
+<li>No device built or tested at sea; costs are early estimates (4 pods on an EAD buoy ≈ AED 2,920 plus a mounting kit).</li>
+<li>Thin oil sheens are hard to detect; the oil sensor is a research item.</li>
+<li>EAD gave expert feedback; no pilot has been agreed.</li></ul></div>
+</main><footer>Team MK Impact · Moaz Ibrahim &amp; Kareem Bahgat · Al Falah Academy · Tatweer Hackathon Edition 2, December 2026</footer>
+</body></html>
