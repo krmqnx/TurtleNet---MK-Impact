@@ -53,8 +53,11 @@ Each claim can be checked with the file next to it.
 ## Feasibility, cost and deployment
 
 - **Software:** the dashboard is a static website (GitHub Pages), free to host, works on any phone or laptop, in English and Arabic.
-- **Hardware (early estimates, AED):** one sensor pod ≈ 730 prototype (250–400 at scale); reserve-grade pod with oxygen sensor ≈ 1,900–2,100; buoy ≈ 1,160; **pilot of 1 buoy + 5 pods ≈ 4,800**. Maintenance every 3 months.
-- **Deployment path (from EAD's advice):** first fit the sensors to **EAD's existing monitoring buoys**, use eco-friendly moorings with fewer loose cables, then add turtle pods where coverage is missing.
+- **Hardware (early prototype prices, AED):** one turtle pod ≈ 730 (250–400 at scale); a reserve-grade pod with an oxygen sensor ≈ 1,900–2,100.
+  - **Recommended path, on one of EAD's existing monitoring buoys:** 4 pods ≈ **2,920**, plus a mounting and power kit for EAD's buoy that we have not priced yet. No new buoy is needed.
+  - **Only if no EAD buoy is available, with our own solar buoy (≈ 1,160):** 4 pods + buoy ≈ **4,080**.
+  - Maintenance every 3 months. Source: our early cost sheet (5 Dec 2026); prices will change once the design is fitted to EAD's buoys.
+- **Deployment path (from EAD's advice):** fit the sensors to **EAD's existing monitoring buoys** first, use eco-friendly moorings with fewer loose cables, then add turtle pods where coverage is missing.
 - **Limits we know:** sensor data in the demo is simulated; no device is at sea; the oil sensor on thin sheens is a research item; we still need a recording from Gulf waters.
 
 ## Scalability
