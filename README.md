@@ -302,7 +302,7 @@ PLAN.md             Check-in 2 build plan, with the status of each task
 - Ship detections and AIS: [Global Fishing Watch](https://globalfishingwatch.org) API, non-commercial use.
 - Speed rules: Abu Dhabi Maritime Safety Map (2025).
 - Fonts: Bricolage Grotesque and Instrument Sans (SIL Open Font License).
-- Agent avatars made by the team with ChatGPT image generation.
+- Agent avatars and the 13 alert snapshot illustrations made by the team with ChatGPT image generation (labelled "AI-generated illustration, not a real photo" in the dashboard).
 - AI tools used: see [docs/AI-TOOLS.md](docs/AI-TOOLS.md).
 
 ## License

@@ -651,3 +651,5 @@ html[dir=rtl] .top::after{inset:auto auto -14px -10px;transform:scaleX(-1)}
 .scen .scentog::before{display:none}
 #v-settings > p.muted{display:none}
 .card > h3{display:flex;align-items:center;gap:9px}
+
+.snap .ph{position:relative}.snap img,.spfig img{width:100%;height:auto;display:block;border-radius:10px;aspect-ratio:16/9;object-fit:cover;background:#06263f}.snap .ts{position:absolute;left:8px;bottom:6px;font:11px/1 monospace;color:#fff;text-shadow:0 1px 3px #000;direction:ltr}.al .spfig img{max-height:170px}.al .snap{max-width:300px}
