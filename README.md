@@ -10,6 +10,7 @@ Team **MK Impact** · Moaz Ibrahim & Kareem Bahgat · Al Falah Academy<br>
 Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 
 [![Live dashboard](https://img.shields.io/badge/▶_Live_dashboard-open-0b6e8a)](https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/)
+[![Final video](https://img.shields.io/badge/🎬_Final_video-watch-c4302b)](https://youtu.be/5wm_UKLNVGQ)
 [![Demo video](https://img.shields.io/badge/▶_Demo_video-1:27-c4302b)](https://youtu.be/sUqr9YB4o08)
 [![Reviewed by EAD experts](https://img.shields.io/badge/Reviewed_by-EAD_experts-2fb39b)](partnership-proof/)
 [![Sound Lab](https://img.shields.io/badge/Sound_Lab-77%25_on_39_real_clips-E9A23B)](evidence/sound-lab-real-test/)
@@ -35,6 +36,7 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 
 | | |
 |---|---|
+| 🎬 **Final video** | [A day in the life of a TurtleNet turtle](https://youtu.be/5wm_UKLNVGQ): the story, all 13 jobs, and the live dashboard side by side |
 | ▶ **Watch it working** | [Demo video, 1:27](https://youtu.be/sUqr9YB4o08): real screen recording of the live dashboard |
 | 🌐 **Try it yourself** | [Live dashboard](https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/) → **Scenarios → Night boat**, then **Sound Lab** |
 | 🤝 **Partnership proof** | [partnership-proof/](partnership-proof/): EAD experts' feedback and every email |
