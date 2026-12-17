@@ -146,7 +146,7 @@ Each claim can be checked with the file next to it.
 | Small boats sound like broadband hiss, not engine tones | Same test: the new rule finds 4 of the 7 missed boats. It was written after seeing these clips, so it still needs new recordings to confirm |
 | A boat alert needs **two turtles** to agree, then **a person** confirms before it goes to EAD or the Coast Guard | Live dashboard → Scenarios → Night boat in reserve |
 | Every alert sent out has event type, coordinates, date and time, confidence and sensor readings (EAD's format) | Live dashboard, or the [demo video](https://youtu.be/sUqr9YB4o08) at 0:21 |
-| Real people could use it without help | [5 testers](#-real-people-who-tested-it), incl. EAD's experts and a signed physics review |
+| Real people could use it without help | [4 testers](#-real-people-who-tested-it) used the live site themselves (with signed sheets and a signed physics review); EAD's experts also reviewed it by email |
 | A 300 W solar buoy covers the ~720 Wh/day the system needs, with about 3 days of battery backup | [Signed physics review](evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf) |
 
 ## 🧪 Real people who tested it
@@ -255,6 +255,8 @@ Concept only; numbers checked in the [signed physics review](evidence/scientific
 ## 🧭 Next steps
 
 - ✅ Broadband "small boat" rule added and re-tested (boats 5/12 → 9/12). Next: test on new recordings, ideally from the Gulf.
+- Ask EAD for a small sample of real buoy or water-quality data to test the dashboard on.
+- Price the mounting and power kit for an EAD buoy.
 - Offer the sensors as a kit for **EAD's existing monitoring buoys** (expert advice), before any new buoy.
 - Redesign the mooring and tethers to cut loose lines and entanglement risk.
 - Use AIS data in alerts where boats carry it, while never treating "no AIS" alone as proof of illegal fishing.
@@ -290,19 +292,7 @@ PLAN.md             Check-in 2 build plan, with the status of each task
 | Check-in 1: team, track and problem | 5 Dec 2026 | ✅ Submitted |
 | Check-in 2: plan and first piece of work | 10 Dec 2026 | ✅ Submitted ([plan](PLAN.md), first live dashboard, outreach to EAD) |
 | Milestone 3: working core, 2+ real testers | 15 Dec 2026 | ✅ Submitted (5 testers, EAD feedback, Sound Lab test, demo video) |
-| **Final submission** | **19 Dec 2026** | ⏳ In progress |
-
-### To-do before the final submission (19 December)
-
-- [x] Partnership proof folder and Evidence Pack PDF
-- [x] Sound Lab tested on 39 real recordings, published with the script
-- [x] Cost and deployment path updated after EAD's advice
-- [x] What we learned from every reviewer ([LEARNED.md](LEARNED.md))
-- [x] Judges guide ([JUDGES.md](JUDGES.md))
-- [x] Add a broadband "small boat" rule to the Sound Lab and re-test on the same 39 clips (boats 5/12 → 9/12, total 77%)
-- [ ] Follow up EAD for a small sample of real buoy or water-quality data
-- [ ] Price the mounting and power kit for an EAD buoy
-- [ ] Final form: project text, working MVP link, partnership proof link
+| **Final submission** | **19 Dec 2026** | ✅ This version |
 
 ## 🙏 Credits and tools
 
