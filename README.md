@@ -60,7 +60,7 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 | **Evidence from real users** (20) | [Testers and signed sheets](#-real-people-who-tested-it) · [what we changed after EAD feedback](#-what-we-changed-after-ead-feedback) · [LEARNED.md](LEARNED.md): every note and what we did |
 | **Novelty** (15) | [What already exists and what is new](#-what-already-exists-and-what-is-new) · [prior art](docs/PRIOR-ART.md) |
 | **Feasibility and impact** (15) | [Cost and deployment](#-feasibility-cost-and-deployment) · [testable claims](#-impact-and-testable-claims) · [scalability](#-scalability) |
-| **Partnership** (+10) | [partnership-proof/](partnership-proof/): EAD experts' review and every email (expert feedback, not a formal partnership) |
+| **Partnership** (+10) | [partnership-proof/](partnership-proof/): Environment Agency – Abu Dhabi, project-specific expert feedback by email (15 Dec 2026), with [every email](partnership-proof/06-EAD-Email-Exchange-8-15-Dec-2026.pdf) |
 
 ## 🆕 Changes since Milestone 3
 
