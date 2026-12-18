@@ -4,6 +4,8 @@
 
 A one-page guide to checking our work in a few minutes. Web version: **https://krmqnx.github.io/TurtleNet---MK-Impact/judges.html**
 
+**Presentation (8 slides):** [web](https://krmqnx.github.io/TurtleNet---MK-Impact/deck/) · [PDF](deck/TurtleNet-Presentation.pdf) · [Arabic](https://krmqnx.github.io/TurtleNet---MK-Impact/deck/ar.html) · [Arabic PDF](deck/TurtleNet-Presentation-AR.pdf)
+
 ## The honest status
 
 | ✅ Real and working | 🟡 Simulated | ❌ Not built yet |
