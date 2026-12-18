@@ -36,7 +36,7 @@ A one-page guide to checking our work in a few minutes. Web version: **https://k
 
 ## Known limits (we would rather you hear them from us)
 
-- The small-boat rule was written after seeing the 39 test clips, so its 77% needs new recordings to confirm. Sound alone never confirms a vessel: it only says "possible".
+- The small-boat rule was written after seeing the 39 test clips, so its 77% needed new recordings to confirm. We ran that test (18 Dec): **61% on 61 new recordings** ([third-test](evidence/sound-lab-real-test/third-test/)). That is the number we trust for unseen sound. Sound alone never confirms a vessel: it only says "possible".
 - No device has been built or tested at sea; costs are early prototype estimates.
 - Thin oil sheens in Gulf waters are hard to detect; the oil sensor is a research item.
 - EAD has not agreed to a pilot; their experts gave feedback and advice.

@@ -9,6 +9,7 @@ Everything here is real material from our work. Phone numbers are blacked out fo
 | [`partnership/ead/`](partnership/ead/) | Our request to the Environment Agency – Abu Dhabi (sent through TAMM), EAD's reply asking for 7 points of detail, our two replies, and **EAD experts' feedback on TurtleNet ("a very interesting and promising project")** | 7–15 Dec 2026 |
 | [`partnership/outreach/`](partnership/outreach/) | Everyone we contacted (11 organisations) and the result, as a table and a PDF | 1–15 Dec 2026 |
 | [`sound-lab-real-test/`](sound-lab-real-test/) | Sound Lab accuracy on 39 real NOAA underwater recordings: 26 correct blind (67%), 30 (77%) with the small-boat rule, with the clips and the script to re-run it | 15–16 Dec 2026 |
+| [`sound-lab-real-test/third-test/`](sound-lab-real-test/third-test/) | Third test (18 Dec): 61 new real recordings never used for tuning: 37 correct (61%); hidden sites 8 of 14. Adds a dolphin click detector. |
 | [`demo-video/`](demo-video/) | The working prototype video (MP4 copy of the YouTube video) and the raw screen recording | 15 Dec 2026 |
 | [`meetings/2026-12-04-idea-review/`](meetings/2026-12-04-idea-review/) | Screenshots from our team call reviewing our earlier Environment idea (*Mazare'na*, a farm platform) before we dropped it and moved to TurtleNet | 4 Dec 2026, 5:02–5:03 AM |
 | [`meetings/2026-12-09-team-meeting/`](meetings/2026-12-09-team-meeting/) | Agenda of our 9 December team meeting (both tracks) | 9 Dec 2026 |

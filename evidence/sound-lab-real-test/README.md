@@ -2,6 +2,8 @@
 
 **Result today: 30 of 39 real clips correctly identified (77%).** First blind run (15 Dec): 26 of 39 (67%).
 
+> **Third test (18 Dec):** on **61 new recordings** the Sound Lab had never heard, it scored **37 of 61 (61%)**, and 8 of 14 on sites kept fully hidden. We added a dolphin click detector (dolphins 2/12 → 5/12). Details: [third-test/](third-test/).
+
 | Class (expert label) | First blind run, 15 Dec | With the small-boat rule, 16 Dec |
 |---|---|---|
 | Dolphin whistles | 12 / 17 | 12 / 17 |
