@@ -67,7 +67,7 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 | | |
 |---|---|
 | **Cost per turtle pod** | ≈ 730 AED (early prototype price; 250–400 AED at scale) |
-| **First deployment** | 4 pods on one of **EAD's existing monitoring buoys** ≈ **2,920 AED**, plus a mounting and power kit that is **not priced yet**. No new buoy needed |
+| **First deployment** | 4 pods on one of **EAD's existing monitoring buoys** ≈ **2,920 AED**. EAD's experts suggested this (with approvals) and eco-friendly moorings with fewer loose cables ([their email, 15 Dec 2026](partnership-proof/05-2026-12-15-EAD-Expert-Feedback.pdf)). An existing buoy already has its anchor and mooring, so we do not price a new buoy, weights or mooring; only the kit that mounts and powers our pods on it is **not priced yet** |
 | **Fallback** | Our own solar buoy ≈ 1,160 AED → 4 pods + buoy ≈ 4,080 AED |
 | **Power** | A 300 W solar buoy covers the ~720 Wh/day the system needs, with about 3 days of battery backup ([signed physics review](evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf)) |
 | **Software cost** | Free: the dashboard is a static website, works on any phone or laptop, in English and Arabic |
