@@ -17,8 +17,8 @@ A one-page guide to checking our work in a few minutes. Web version: **https://k
 
 | Minute | Do this | You should see |
 |---|---|---|
-| 0 | Watch the [final video](https://youtu.be/5wm_UKLNVGQ) | The story of one turtle's day: 13 jobs, each shown next to the real dashboard |
-| 1 | Watch the [demo video (1:27)](https://youtu.be/sUqr9YB4o08) | The whole loop: boat heard → second turtle confirms → ranger confirms → message to EAD |
+| 0 | Watch the [final video (2:40)](https://youtu.be/5wm_UKLNVGQ) | The story of one turtle's day: 13 jobs, each shown next to the real dashboard |
+| 1 | Watch the [demo video (1:24)](https://youtu.be/sUqr9YB4o08) | The whole loop: boat heard → second turtle confirms → ranger confirms → message to EAD |
 | 2 | Open the [live dashboard](https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/) → **Scenarios → Night boat in reserve** | Two turtles confirm, an emergency alert with coordinates and confidence, then **Send to EAD + Coast Guard** |
 | 3 | Open **Sound Lab** and upload a clip from [`evidence/sound-lab-real-test/clips/`](evidence/sound-lab-real-test/clips/) | The AI labels it in the browser (boat / dolphin / ambient) |
 

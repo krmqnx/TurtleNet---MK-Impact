@@ -1,7 +1,8 @@
 # TurtleNet working prototype video (15 December 2026)
 
-- **YouTube:** https://youtu.be/sUqr9YB4o08 (1:27)
+- **YouTube:** https://youtu.be/sUqr9YB4o08 (1:24)
 - `TurtleNet-Prototype-Demo.mp4`: the same video.
+- Final video (a separate, longer story video, 2:40): https://youtu.be/5wm_UKLNVGQ
 - `raw-dashboard-screen-recording.mp4`: the full, unedited screen recording of the live dashboard it was cut from.
 - `thumbnail.jpg`: YouTube thumbnail.
 

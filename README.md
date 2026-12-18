@@ -12,7 +12,7 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 [![Presentation](https://img.shields.io/badge/🎞️_Presentation-8_slides-f07a2b)](https://krmqnx.github.io/TurtleNet---MK-Impact/deck/)
 [![Live dashboard](https://img.shields.io/badge/▶_Live_dashboard-open-0b6e8a)](https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/)
 [![Final video](https://img.shields.io/badge/🎬_Final_video-watch-c4302b)](https://youtu.be/5wm_UKLNVGQ)
-[![Demo video](https://img.shields.io/badge/▶_Demo_video-1:27-c4302b)](https://youtu.be/sUqr9YB4o08)
+[![Demo video](https://img.shields.io/badge/▶_Demo_video-1:24-c4302b)](https://youtu.be/sUqr9YB4o08)
 [![Reviewed by EAD experts](https://img.shields.io/badge/Reviewed_by-EAD_experts-2fb39b)](partnership-proof/)
 [![Sound Lab](https://img.shields.io/badge/Sound_Lab-77%25_on_39_real_clips-E9A23B)](evidence/sound-lab-real-test/)
 [![Testers](https://img.shields.io/badge/Real_testers-5-16825d)](#-real-people-who-tested-it)
@@ -38,8 +38,8 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 | | |
 |---|---|
 | 🎞️ **Presentation (8 slides)** | [Interactive deck](https://krmqnx.github.io/TurtleNet---MK-Impact/deck/) (use → keys, click the cards; العربية button inside) · [PDF](deck/TurtleNet-Presentation.pdf) · [Arabic PDF](deck/TurtleNet-Presentation-AR.pdf) |
-| 🎬 **Final video** | [A day in the life of a TurtleNet turtle](https://youtu.be/5wm_UKLNVGQ): the story, all 13 jobs, and the live dashboard side by side |
-| ▶ **Watch it working** | [Demo video, 1:27](https://youtu.be/sUqr9YB4o08): real screen recording of the live dashboard |
+| 🎬 **Final video** | [A day in the life of a TurtleNet turtle](https://youtu.be/5wm_UKLNVGQ) (2:40): the story, all 13 jobs, and the live dashboard side by side |
+| ▶ **Watch it working** | [Demo video, 1:24](https://youtu.be/sUqr9YB4o08): real screen recording of the live dashboard |
 | 🌐 **Try it yourself** | [Live dashboard](https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/) → **Scenarios → Night boat**, then **Sound Lab** |
 | 🤝 **Partnership proof** | [partnership-proof/](partnership-proof/): EAD experts' feedback and every email |
 | 📄 **All evidence in one PDF** | [TurtleNet-Evidence-Pack.pdf](evidence/TurtleNet-Evidence-Pack.pdf) (26 pages) |
@@ -69,7 +69,7 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 | **Cost per turtle pod** | ≈ 730 AED (early prototype price; 250–400 AED at scale) |
 | **First deployment** | 4 pods on one of **EAD's existing monitoring buoys** ≈ **2,920 AED**. EAD's experts suggested this (with approvals) and eco-friendly moorings with fewer loose cables ([their email, 15 Dec 2026](partnership-proof/05-2026-12-15-EAD-Expert-Feedback.pdf)). An existing buoy already has its anchor and mooring, so we do not price a new buoy, weights or mooring; only the kit that mounts and powers our pods on it is **not priced yet** |
 | **Fallback** | Our own solar buoy ≈ 1,160 AED → 4 pods + buoy ≈ 4,080 AED |
-| **Power** | A 300 W solar buoy covers the ~720 Wh/day the system needs, with about 3 days of battery backup ([signed physics review](evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf)) |
+| **Power** | A 300 W solar buoy covers the ~720 Wh/day the system needs ([signed physics review](evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf)). Each pod charges through its tether; if the cable is cut, its own 360 Wh battery lasts about 3 days, and it keeps a 25% reserve to return to shore and send a notification |
 | **Software cost** | Free: the dashboard is a static website, works on any phone or laptop, in English and Arabic |
 | **Who runs it** | Reserve rangers and marine teams (e.g. EAD) confirm each alert; one click sends it to EAD and the Coast Guard |
 | **Maintenance** | Every 3 months; a tether-cut and leak alarm shows on the turtles page. Device lifetime is not known yet: it needs a sea trial |
@@ -102,9 +102,9 @@ What we changed after the Milestone 3 check-in (15 December 2026):
 | | What we found | Source |
 |---|---|---|
 | 1. **Boats nobody can identify** | In 12 months, **32% of 1,344** radar ship detections in Marawah and **73% of 52** in Al Yasat sent **no AIS signal** | [Global Fishing Watch](dashboard/DATA-SOURCES.md) (Sentinel-1 radar + AIS) |
-| 2. **Satellites and patrols come too late** | Radar passes only every few days and misses small boats; patrols and aerial surveys cannot watch every night | Global Fishing Watch; EAD's experts (15 Dec 2026) |
+| 2. **Satellites come too late** | Radar passes only every few days and misses small boats | Global Fishing Watch |
 | 3. **Wildlife is almost unrecorded** | The public record holds **0 dolphin** and only **2 dugong** observations inside both reserves | [GBIF records](dashboard/DATA-SOURCES.md) |
-| 4. **Water quality is measured at fixed points** | EAD monitors marine water quality at fixed sites and buoys; its experts told us algal blooms and falling water quality are a daily threat | EAD Marine Water Quality programme; EAD's experts |
+| 4. **Water quality is measured at fixed points** | EAD monitors marine water quality at fixed sites and buoys; its experts told us to also consider harmful algal blooms and declining water quality | EAD Marine Water Quality programme; [EAD's experts (15 Dec 2026)](partnership-proof/05-2026-12-15-EAD-Expert-Feedback.pdf) |
 
 **Where:** the Marawah Marine Biosphere Reserve and the Al Yasat Marine Protected Area, off the coast of Al Dhafra, Abu Dhabi.
 
@@ -187,7 +187,7 @@ Each claim can be checked with the file next to it.
 | A boat alert needs **two turtles** to agree, then **a person** confirms before it goes to EAD or the Coast Guard | Live dashboard → Scenarios → Night boat in reserve |
 | Every alert sent out has event type, coordinates, date and time, confidence and sensor readings (EAD's format) | Live dashboard, or the [demo video](https://youtu.be/sUqr9YB4o08) at 0:21 |
 | Real people could use it without help | [4 testers](#-real-people-who-tested-it) used the live site themselves (with signed sheets and a signed physics review); EAD's experts also reviewed it by email |
-| A 300 W solar buoy covers the ~720 Wh/day the system needs, with about 3 days of battery backup | [Signed physics review](evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf) |
+| A 300 W solar buoy covers the ~720 Wh/day the system needs; each pod's 360 Wh battery lasts about 3 days if its cable is cut | [Signed physics review](evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf) |
 
 ## 🧪 Real people who tested it
 
@@ -254,7 +254,7 @@ Every card in the dashboard carries a tag: **Real data**, **Ocean model** or **S
 - **Ocean model:** sea temperature, waves, current and wind, live from Open-Meteo Marine (a saved snapshot is shown when offline).
 - **Simulated:** the turtle and buoy sensor readings, boats and alerts, because the device is still a prototype. They start from today's real sea temperature and real buoy depth.
 - **AI agents:** inside claude.ai the planner can call Claude; on this public site it runs on built-in rules, and each incident says which planner ran.
-- **Sample clips** in `dashboard/samples/` are *synthetic*, made by `dashboard/tools/make-test-clips.js`. The Sound Lab also works on real recordings: in the [demo video](https://youtu.be/sUqr9YB4o08) it labels a real NOAA vessel recording as "Boat engine" and a real dolphin recording as "Dolphin whistles". On 39 real NOAA recordings it scored **67%** ([test](evidence/sound-lab-real-test/)).
+- **Sample clips** in `dashboard/samples/` are *synthetic*, made by `dashboard/tools/make-test-clips.js`. The Sound Lab also works on real recordings: in the [demo video](https://youtu.be/sUqr9YB4o08) it labels a real NOAA vessel recording as "Boat engine" and a real dolphin recording as "Dolphin whistles". On 39 real NOAA recordings it scored **67%** blind and **77%** after we added the small-boat rule ([test](evidence/sound-lab-real-test/)).
 
 **What the real data shows**
 
@@ -267,7 +267,7 @@ Concept only; numbers checked in the [signed physics review](evidence/scientific
 
 - **Buoy:** 300 W solar panel, LiFePO4 battery, LoRa / 4G / satellite link, GPS.
 - **4 turtle pods per buoy**, each on a 40 m power and data tether, roaming up to ~35 m from the buoy, working at 3–12 m depth (rated 20 m). Two rear ducted thrusters and two heave thrusters balanced around the centre of mass.
-- **Sensors per pod:** hydrophones (engines 50 Hz–3 kHz, dolphin whistles 5–20 kHz), oil check in the nose (UV fluorescence + refractive index: water ≈ 1.333, oil ≈ 1.45), temperature, salinity, dissolved oxygen, chlorophyll, pH, turbidity, IMU.
+- **Sensors per pod:** hydrophones (engines 50 Hz–3 kHz, most engine energy in 50–1000 Hz, which the Sound Lab measures; dolphin whistles 5–20 kHz), a downward sonar for the seabed and nets, oil check in the nose (UV fluorescence + refractive index: water ≈ 1.333, oil ≈ 1.45), temperature, salinity, dissolved oxygen, chlorophyll, pH, turbidity, IMU.
 - **Alerts:** yellow (watch), orange (likely), red (confirmed by a person, then sent to the authorities). Storm mode parks the pods on the seabed.
 
 | Key number | Value | Source |
@@ -275,10 +275,10 @@ Concept only; numbers checked in the [signed physics review](evidence/scientific
 | Pods per buoy | 4 | Physics review |
 | Energy use | 4 pods × 120 Wh + buoy 240 Wh ≈ 720 Wh/day | Physics review |
 | Solar production (winter) | 300 W panel ≈ 1,148 Wh/day | Physics review |
-| Pod battery | 360 Wh ≈ 3 days without the cable | Physics review |
+| Pod battery | Charges through the tether; 360 Wh ≈ 3 days if the cable is cut, keeping a 25% reserve to return to shore and send a notification | Physics review (3 days); team design (25% reserve) |
 | Working depth | 3–12 m (rated 20 m) | Physics review |
 | Tether | 40 m, roaming radius ≈ 35 m | Physics review |
-| Sound bands | boat engines 50 Hz–3 kHz, dolphin whistles 5–20 kHz | Physics review, Sound Lab |
+| Sound bands | boat engines 50 Hz–3 kHz (Sound Lab engine band 50–1000 Hz), dolphin whistles 5–20 kHz | Physics review, Sound Lab |
 
 ## 🔍 What already exists and what is new
 
