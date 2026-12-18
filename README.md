@@ -14,8 +14,8 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 [![Final video](https://img.shields.io/badge/🎬_Final_video-watch-c4302b)](https://youtu.be/5wm_UKLNVGQ)
 [![Demo video](https://img.shields.io/badge/▶_Demo_video-1:24-c4302b)](https://youtu.be/sUqr9YB4o08)
 [![Reviewed by EAD experts](https://img.shields.io/badge/Reviewed_by-EAD_experts-2fb39b)](partnership-proof/)
-[![Sound Lab](https://img.shields.io/badge/Sound_Lab-77%25_on_39_real_clips-E9A23B)](evidence/sound-lab-real-test/)
-[![Testers](https://img.shields.io/badge/Real_testers-5-16825d)](#-real-people-who-tested-it)
+[![Sound Lab](https://img.shields.io/badge/Sound_Lab-61%25_on_61_unseen_real_clips-E9A23B)](evidence/sound-lab-real-test/)
+[![Testers](https://img.shields.io/badge/Real_testers-4_+_EAD_review-16825d)](#-real-people-who-tested-it)
 [![Judges page](https://img.shields.io/badge/▶_Judges_page-3_minutes-1d4e89)](https://krmqnx.github.io/TurtleNet---MK-Impact/judges.html)
 
 </div>
@@ -43,8 +43,8 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 | 🌐 **Try it yourself** | [Live dashboard](https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/) → **Scenarios → Night boat**, then **Sound Lab** |
 | 🤝 **Partnership proof** | [partnership-proof/](partnership-proof/): EAD experts' feedback and every email |
 | 📄 **All evidence in one PDF** | [TurtleNet-Evidence-Pack.pdf](evidence/TurtleNet-Evidence-Pack.pdf) (26 pages) |
-| 🔊 **Real accuracy test** | [Sound Lab on 39 real NOAA recordings: 77% (67% blind)](evidence/sound-lab-real-test/) |
-| 🧪 **Real testers** | [5 testers, signed sheets and feedback](evidence/user-testing/feedback/) |
+| 🔊 **Real accuracy test** | [Sound Lab on real NOAA recordings](evidence/sound-lab-real-test/): **61% on 61 recordings it had never heard** ([third test](evidence/sound-lab-real-test/third-test/)); 67% blind on the first 39 · a pretrained model (YAMNet) reached 77% on fully unseen sites ([offline test](evidence/sound-lab-real-test/pretrained-yamnet/)) |
+| 🧪 **Real testers** | [4 people used the live site (signed sheets and feedback)](evidence/user-testing/feedback/), plus EAD's expert review by email |
 | 🧑‍⚖️ **Judges page and guide** | [Judges page](https://krmqnx.github.io/TurtleNet---MK-Impact/judges.html) and [JUDGES.md](JUDGES.md): what to check, what is real, what is simulated |
 | 🔍 **What already exists** | [4 existing solutions and what is new in TurtleNet](#-what-already-exists-and-what-is-new) |
 | 🧭 **Project page** | [Scroll tour of the turtle pod](https://krmqnx.github.io/TurtleNet---MK-Impact/) |
@@ -82,6 +82,7 @@ Source and details: [Feasibility, cost and deployment](#-feasibility-cost-and-de
 What we changed after the Milestone 3 check-in (15 December 2026):
 
 - **Sound Lab:** added a broadband "small boat" rule after testing on 39 real NOAA recordings: boats 5/12 → 9/12, total 67% → 77%, no new false alarms ([test](evidence/sound-lab-real-test/)). Boat alerts now say "possible vessel" and never show more than 70% confidence.
+- **Sound Lab, third test (18 Dec):** on **61 new recordings** it had never heard, **37 of 61 (61%)**, and 8 of 14 on sites kept fully hidden; a new dolphin click detector took dolphins from 2/12 to 5/12 ([third test](evidence/sound-lab-real-test/third-test/)). A pretrained sound model (Google YAMNet) tested offline on all 100 clips, each from a sanctuary it had never heard, scored **77 of 100** ([test](evidence/sound-lab-real-test/pretrained-yamnet/)); it is not in the live dashboard yet.
 - **Cost and deployment:** following EAD's advice, the first path is now fitting 4 pods to EAD's existing buoys (about 2,920 AED plus a mounting kit); our own buoy is only a fallback.
 - **What we learned:** new [LEARNED.md](LEARNED.md) with every note from EAD, the testers and the physics review, and what we did about each one.
 - **For judges:** [JUDGES.md](JUDGES.md), a [judges page](https://krmqnx.github.io/TurtleNet---MK-Impact/judges.html), and a README rewritten around the main problem with numbers and the real existing solutions.
@@ -182,7 +183,9 @@ Each claim can be checked with the file next to it.
 
 | Claim | How to check it |
 |---|---|
-| The Sound Lab correctly labels **26 of 39 (67%)** real underwater recordings it was never tuned on (dolphins 12/17, sea 9/10, boats 5/12); with the small-boat rule added after that test, **30 of 39 (77%)**, boats 9/12, no new false alarms | Run `node evidence/sound-lab-real-test/run.js evidence/sound-lab-real-test/sel.tsv evidence/sound-lab-real-test/clips/` · [results](evidence/sound-lab-real-test/) |
+| The Sound Lab correctly labels **26 of 39 (67%)** real underwater recordings it was never tuned on (dolphins 12/17, sea 9/10, boats 5/12); with the small-boat rule added after that test, **30 of 39 (77%)**, boats 9/12, no new false alarms. The current classifier (with the 18 Dec click detector) gives **32 of 39** on these already-seen clips | Run `node evidence/sound-lab-real-test/run.js evidence/sound-lab-real-test/sel.tsv evidence/sound-lab-real-test/clips/` · [results](evidence/sound-lab-real-test/) |
+| On **61 new recordings** it was never tuned on, the Sound Lab is right **37 of 61 (61%)**; on 4 recording sites kept hidden until the final run, **8 of 14**. This is the number we trust for unseen sound | [third test](evidence/sound-lab-real-test/third-test/) (download the clips with `fetch.sh`, then re-run) |
+| A pretrained model (Google YAMNet + a small classifier) is right on **77 of 100** clips, each tested from a sanctuary it never heard (offline, not in the live site yet) | [pretrained-yamnet/](evidence/sound-lab-real-test/pretrained-yamnet/) |
 | Small boats sound like broadband hiss, not engine tones | Same test: the new rule finds 4 of the 7 missed boats. It was written after seeing these clips, so it still needs new recordings to confirm |
 | A boat alert needs **two turtles** to agree, then **a person** confirms before it goes to EAD or the Coast Guard | Live dashboard → Scenarios → Night boat in reserve |
 | Every alert sent out has event type, coordinates, date and time, confidence and sensor readings (EAD's format) | Live dashboard, or the [demo video](https://youtu.be/sUqr9YB4o08) at 0:21 |
@@ -218,7 +221,7 @@ EAD's experts answered our 7 questions on 15 December 2026 ([full feedback](evid
 The full list, with what we changed for each lesson: **[LEARNED.md](LEARNED.md)**.
 
 - **EAD's marine experts:** sound alone cannot prove illegal fishing, alerts must be standardised and located, watch algal blooms too, and start on EAD's existing buoys.
-- **Our AI coordinator:** test the Sound Lab on real sea recordings and report numbers (we did: 67% blind on 39 clips, 77% after the small-boat rule), get real testers, complete the Arabic version, and prepare cost answers.
+- **Our AI coordinator:** test the Sound Lab on real sea recordings and report numbers (we did: 67% blind on 39 clips, 77% after the small-boat rule, and **61% on 61 new clips** it had never heard), get real testers, complete the Arabic version, and prepare cost answers.
 - **Our physics teacher:** the numbers are right; keep one set of numbers everywhere.
 - **Our own test:** we were weak on small boats (5/12), so we added a broadband small-boat rule (now 9/12) that only says "possible" vessel, as EAD advised.
 
@@ -254,7 +257,7 @@ Every card in the dashboard carries a tag: **Real data**, **Ocean model** or **S
 - **Ocean model:** sea temperature, waves, current and wind, live from Open-Meteo Marine (a saved snapshot is shown when offline).
 - **Simulated:** the turtle and buoy sensor readings, boats and alerts, because the device is still a prototype. They start from today's real sea temperature and real buoy depth.
 - **AI agents:** inside claude.ai the planner can call Claude; on this public site it runs on built-in rules, and each incident says which planner ran.
-- **Sample clips** in `dashboard/samples/` are *synthetic*, made by `dashboard/tools/make-test-clips.js`. The Sound Lab also works on real recordings: in the [demo video](https://youtu.be/sUqr9YB4o08) it labels a real NOAA vessel recording as "Boat engine" and a real dolphin recording as "Dolphin whistles". On 39 real NOAA recordings it scored **67%** blind and **77%** after we added the small-boat rule ([test](evidence/sound-lab-real-test/)).
+- **Sample clips** in `dashboard/samples/` are *synthetic*, made by `dashboard/tools/make-test-clips.js`. The Sound Lab also works on real recordings: in the [demo video](https://youtu.be/sUqr9YB4o08) it labels a real NOAA vessel recording as "Boat engine" and a real dolphin recording as "Dolphin whistles". On 39 real NOAA recordings it scored **67%** blind and **77%** after we added the small-boat rule ([test](evidence/sound-lab-real-test/)); on 61 new recordings it had never heard, **61%** ([third test](evidence/sound-lab-real-test/third-test/)).
 
 **What the real data shows**
 
@@ -313,7 +316,7 @@ dashboard/          the working core: static web app (HTML/CSS/JS, Leaflet), ser
 index.html, site/   project page with the scroll tour of the turtle pod
 evidence/           Evidence Pack PDF, EAD, outreach log, Sound Lab test, testers, physics review, demo video, meetings, design history
 design/             logo, turtle pod renders, 3D models (GLB)
-docs/               cover letter and presentation sent to EAD, prior-art note, AI tools used, screenshots
+docs/               cover letter and presentation sent to EAD (PDF and PowerPoint), prior-art note, AI tools used, screenshots
 PLAN.md             Check-in 2 build plan, with the status of each task
 ```
 

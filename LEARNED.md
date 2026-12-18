@@ -23,7 +23,7 @@ Source: [written feedback and WhatsApp screenshots (PDF)](evidence/user-testing/
 | What she told us | What we did |
 |---|---|
 | "The sound lab caught me most, because it really works on real audio." Judges will ask what was actually tested: test it on real sea recordings and report numbers | ✅ Tested on 39 real NOAA recordings: **67%** (dolphins 12/17, sea 9/10, boats 5/12), published with the clips and script ([test](evidence/sound-lab-real-test/)) |
-| Have several real people try it and show their results | ✅ 5 testers, with signed sheets and a signed physics review |
+| Have several real people try it and show their results | ✅ 4 people used the live site (signed sheets and written feedback), plus a signed physics review and EAD's expert review |
 | Make the Arabic version complete | ✅ The dashboard has a full Arabic version (shown in the [demo video](https://youtu.be/sUqr9YB4o08)) |
 | The dashboard has a lot; focus on one clear problem in the first minute | ✅ The demo video starts with one story: a boat at night in the reserve |
 | Prepare answers on cost and maintenance | ✅ Cost and maintenance in the README ([feasibility](README.md#-feasibility-cost-and-deployment)) |
@@ -45,3 +45,4 @@ Source: [signed review (PDF)](evidence/scientific-review/TurtleNet-Physics-Revie
 
 - The Sound Lab was good at dolphins and calm sea, weak at boats (5 of 12): small boats sound like broadband hiss, not a clear engine tone. ✅ On 16 Dec we added a broadband "small boat" rule: boats 9 of 12, total 30 of 39 (77%), no new false alarms. It was written after seeing the clips, so it still needs new recordings. Following EAD, it only ever says "possible vessel", at 70% confidence at most.
 - 32% of ship detections in Marawah and 73% in Al Yasat had no AIS in 12 months of satellite radar data: this is the gap TurtleNet is meant to fill ([data](dashboard/DATA-SOURCES.md)).
+- That rule was written after seeing those 39 clips, so on 18 Dec we tested on **61 new recordings**: **37 of 61 (61%)**, 8 of 14 on fully hidden sites ([third test](evidence/sound-lab-real-test/third-test/)). Lesson: our honest number for unseen sound is about 60%, so sound alone never confirms anything. A pretrained model (YAMNet) reached 77% on fully unseen sites offline ([test](evidence/sound-lab-real-test/pretrained-yamnet/)), so that is our next step for the live Sound Lab.

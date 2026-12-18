@@ -13,7 +13,7 @@ A one-page guide to checking our work in a few minutes. Web version: **https://k
 | The live dashboard (map, alerts, agents, reports, Arabic version) | Turtle and buoy sensor readings | The physical turtle pods and buoy |
 | The Sound Lab AI, on any recording you give it | Boats and alerts in the demo scenarios | Anything at sea |
 | Real data: reserve outlines, depth, species records, 12 months of ship detections (satellite radar + AIS), live sea state | | The oil sensor (research item) |
-| EAD expert feedback, 5 testers, signed physics review | | |
+| EAD expert feedback, 4 testers who used the live site, signed physics review | | |
 
 ## Check it in 3 minutes
 
@@ -29,7 +29,7 @@ A one-page guide to checking our work in a few minutes. Web version: **https://k
 | Claim | Proof |
 |---|---|
 | EAD's marine experts reviewed TurtleNet and answered our 7 questions | [partnership-proof/](partnership-proof/) |
-| The Sound Lab is right on 26 of 39 real NOAA recordings blind (67%), and 30 of 39 (77%) after we added a small-boat rule (boats 5/12 → 9/12) | [evidence/sound-lab-real-test/](evidence/sound-lab-real-test/), re-run with one command |
+| The Sound Lab is right on 26 of 39 real NOAA recordings blind (67%), and 30 of 39 (77%) after we added a small-boat rule (boats 5/12 → 9/12). On **61 new recordings** it had never heard: **37 of 61 (61%)** | [evidence/sound-lab-real-test/](evidence/sound-lab-real-test/), re-run with one command |
 | 5 real people reviewed or tried it | [Testers](README.md#-real-people-who-tested-it) and [signed sheets](evidence/user-testing/feedback/) |
 | The physics (energy, battery, pressure, tether, sound) is correct | [Signed physics review](evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf) |
 | We changed the system after feedback | [LEARNED.md](LEARNED.md) |

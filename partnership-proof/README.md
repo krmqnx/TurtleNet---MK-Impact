@@ -4,6 +4,8 @@
 
 On **15 December 2026**, EAD's marine experts reviewed TurtleNet, described it as *"a very interesting and promising project"*, and answered all 7 of our questions. Their answers changed our alerts (see the table below).
 
+> **To be clear:** this is project-specific expert feedback from EAD by email. EAD has not signed a partnership agreement and has not agreed to a pilot.
+
 | File | What it is |
 |---|---|
 | [**TurtleNet-Evidence-Pack.pdf**](TurtleNet-Evidence-Pack.pdf) | Everything in one PDF: EAD feedback, all emails, outreach log, signed physics review, tester feedback, demo video |
