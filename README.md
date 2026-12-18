@@ -59,8 +59,23 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 | **Problem and fit** (20) | [The problem, with numbers](#-the-problem) · [who it is for](#-who-it-is-for) |
 | **Evidence from real users** (20) | [Testers and signed sheets](#-real-people-who-tested-it) · [what we changed after EAD feedback](#-what-we-changed-after-ead-feedback) · [LEARNED.md](LEARNED.md): every note and what we did |
 | **Novelty** (15) | [What already exists and what is new](#-what-already-exists-and-what-is-new) · [prior art](docs/PRIOR-ART.md) |
-| **Feasibility and impact** (15) | [Cost and deployment](#-feasibility-cost-and-deployment) · [testable claims](#-impact-and-testable-claims) · [scalability](#-scalability) |
+| **Feasibility and impact** (15) | [Feasibility at a glance](#-feasibility-at-a-glance) · [Cost and deployment](#-feasibility-cost-and-deployment) · [testable claims](#-impact-and-testable-claims) · [scalability](#-scalability) |
 | **Partnership** (+10) | [partnership-proof/](partnership-proof/): Environment Agency – Abu Dhabi, project-specific expert feedback by email (15 Dec 2026), with [every email](partnership-proof/06-EAD-Email-Exchange-8-15-Dec-2026.pdf) |
+
+## 💵 Feasibility at a glance
+
+| | |
+|---|---|
+| **Cost per turtle pod** | ≈ 730 AED (early prototype price; 250–400 AED at scale) |
+| **First deployment** | 4 pods on one of **EAD's existing monitoring buoys** ≈ **2,920 AED**, plus a mounting and power kit that is **not priced yet**. No new buoy needed |
+| **Fallback** | Our own solar buoy ≈ 1,160 AED → 4 pods + buoy ≈ 4,080 AED |
+| **Power** | A 300 W solar buoy covers the ~720 Wh/day the system needs, with about 3 days of battery backup ([signed physics review](evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf)) |
+| **Software cost** | Free: the dashboard is a static website, works on any phone or laptop, in English and Arabic |
+| **Who runs it** | Reserve rangers and marine teams (e.g. EAD) confirm each alert; one click sends it to EAD and the Coast Guard |
+| **Maintenance** | Every 3 months; a tether-cut and leak alarm shows on the turtles page. Device lifetime is not known yet: it needs a sea trial |
+| **Who benefits** | Rangers, the Coast Guard, researchers, and the fishermen and community of Al Dhafra |
+
+Source and details: [Feasibility, cost and deployment](#-feasibility-cost-and-deployment). Prices are from our early cost sheet (5 Dec 2026) and will change once the design is fitted to EAD's buoys.
 
 ## 🆕 Changes since Milestone 3
 
@@ -76,7 +91,7 @@ What we changed after the Milestone 3 check-in (15 December 2026):
 
 ## Contents
 
-[Changes since Milestone 3](#-changes-since-milestone-3) · [Scoring guide](#-where-to-find-each-scoring-criterion) · [Problem](#-the-problem) · [What already exists](#-what-already-exists-and-what-is-new) · [What we learned](#-what-we-learned) · [Who it is for](#-who-it-is-for) · [Solution](#-the-solution) · [What works today](#-what-works-today) · [Testable claims](#-impact-and-testable-claims) · [Testers](#-real-people-who-tested-it) · [EAD feedback](#-what-we-changed-after-ead-feedback) · [Feasibility and cost](#-feasibility-cost-and-deployment) · [Scalability](#-scalability) · [How to verify](#%EF%B8%8F-how-to-run-or-verify-it) · [Real vs simulated](#-what-is-real-and-what-is-simulated) · [Device concept](#%EF%B8%8F-device-concept) · [Next steps](#-next-steps) · [Repository](#-repository) · [History](#%EF%B8%8F-milestone-history)
+[Changes since Milestone 3](#-changes-since-milestone-3) · [Scoring guide](#-where-to-find-each-scoring-criterion) · [Feasibility at a glance](#-feasibility-at-a-glance) · [Problem](#-the-problem) · [What already exists](#-what-already-exists-and-what-is-new) · [What we learned](#-what-we-learned) · [Who it is for](#-who-it-is-for) · [Solution](#-the-solution) · [What works today](#-what-works-today) · [Testable claims](#-impact-and-testable-claims) · [Testers](#-real-people-who-tested-it) · [EAD feedback](#-what-we-changed-after-ead-feedback) · [Feasibility and cost](#-feasibility-cost-and-deployment) · [Scalability](#-scalability) · [How to verify](#%EF%B8%8F-how-to-run-or-verify-it) · [Real vs simulated](#-what-is-real-and-what-is-simulated) · [Device concept](#%EF%B8%8F-device-concept) · [Next steps](#-next-steps) · [Repository](#-repository) · [History](#%EF%B8%8F-milestone-history)
 
 ## 🌊 The problem
 
