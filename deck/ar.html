@@ -187,4 +187,4 @@ document.getElementById('t5').onEnter=()=>{sl.querySelectorAll('.fill').forEach(
 const CD=[['2,920','4 سلاحف × نحو 730 درهمًا (250 إلى 400 عند الإنتاج الواسع). طقم التركيب على عوّامة الهيئة لم يُسعَّر بعد. لا حاجة لعوّامة جديدة.'],['4,080','4 سلاحف (نحو 2,920) + عوّامتنا الشمسية 300 واط (نحو 1,160). فقط إن لم تتوفر عوّامة للهيئة.']];
 document.querySelectorAll('#t6 .seg button').forEach(b=>b.onclick=()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));const c=CD[+b.dataset.c];document.getElementById('cost').textContent=c[0];document.getElementById('cdesc').textContent=c[1]});
 
-go(Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1)));</script></body></html>
+go(Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1)));</script><script>if(window.top!==window.self){var h=document.getElementById("hint");if(h)h.style.display="none"}</script></body></html>
