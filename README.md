@@ -51,9 +51,32 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 
 [![TurtleNet working prototype demo](evidence/demo-video/thumbnail.jpg)](https://youtu.be/sUqr9YB4o08)
 
+## 🏅 Where to find each scoring criterion
+
+| Criterion | Where to look |
+|---|---|
+| **Working MVP** (30) | [Live dashboard](https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/) · [demo video](https://youtu.be/sUqr9YB4o08) · [Sound Lab test on 39 real recordings](evidence/sound-lab-real-test/) · [what works today](#-what-works-today) |
+| **Problem and fit** (20) | [The problem, with numbers](#-the-problem) · [who it is for](#-who-it-is-for) |
+| **Evidence from real users** (20) | [Testers and signed sheets](#-real-people-who-tested-it) · [what we changed after EAD feedback](#-what-we-changed-after-ead-feedback) · [LEARNED.md](LEARNED.md): every note and what we did |
+| **Novelty** (15) | [What already exists and what is new](#-what-already-exists-and-what-is-new) · [prior art](docs/PRIOR-ART.md) |
+| **Feasibility and impact** (15) | [Cost and deployment](#-feasibility-cost-and-deployment) · [testable claims](#-impact-and-testable-claims) · [scalability](#-scalability) |
+| **Partnership** (+10) | [partnership-proof/](partnership-proof/): EAD experts' review and every email (expert feedback, not a formal partnership) |
+
+## 🆕 Changes since Milestone 3
+
+What we changed after the Milestone 3 check-in (15 December 2026):
+
+- **Sound Lab:** added a broadband "small boat" rule after testing on 39 real NOAA recordings: boats 5/12 → 9/12, total 67% → 77%, no new false alarms ([test](evidence/sound-lab-real-test/)). Boat alerts now say "possible vessel" and never show more than 70% confidence.
+- **Cost and deployment:** following EAD's advice, the first path is now fitting 4 pods to EAD's existing buoys (about 2,920 AED plus a mounting kit); our own buoy is only a fallback.
+- **What we learned:** new [LEARNED.md](LEARNED.md) with every note from EAD, the testers and the physics review, and what we did about each one.
+- **For judges:** [JUDGES.md](JUDGES.md), a [judges page](https://krmqnx.github.io/TurtleNet---MK-Impact/judges.html), and a README rewritten around the main problem with numbers and the real existing solutions.
+- **Dashboard:** 13 AI-generated alert snapshot illustrations (clearly labelled), including red tide and dolphin alerts.
+- **Final material:** an 8-slide presentation in English and Arabic ([interactive](https://krmqnx.github.io/TurtleNet---MK-Impact/deck/) · [PDF](deck/TurtleNet-Presentation.pdf)) and the [final video](https://youtu.be/5wm_UKLNVGQ).
+- **Honest wording:** tester claims now separate the 4 people who used the live site from EAD's email review.
+
 ## Contents
 
-[Problem](#-the-problem) · [What already exists](#-what-already-exists-and-what-is-new) · [What we learned](#-what-we-learned) · [Who it is for](#-who-it-is-for) · [Solution](#-the-solution) · [What works today](#-what-works-today) · [Testable claims](#-impact-and-testable-claims) · [Testers](#-real-people-who-tested-it) · [EAD feedback](#-what-we-changed-after-ead-feedback) · [Feasibility and cost](#-feasibility-cost-and-deployment) · [Scalability](#-scalability) · [How to verify](#%EF%B8%8F-how-to-run-or-verify-it) · [Real vs simulated](#-what-is-real-and-what-is-simulated) · [Device concept](#%EF%B8%8F-device-concept) · [Next steps](#-next-steps) · [Repository](#-repository) · [History](#%EF%B8%8F-milestone-history)
+[Changes since Milestone 3](#-changes-since-milestone-3) · [Scoring guide](#-where-to-find-each-scoring-criterion) · [Problem](#-the-problem) · [What already exists](#-what-already-exists-and-what-is-new) · [What we learned](#-what-we-learned) · [Who it is for](#-who-it-is-for) · [Solution](#-the-solution) · [What works today](#-what-works-today) · [Testable claims](#-impact-and-testable-claims) · [Testers](#-real-people-who-tested-it) · [EAD feedback](#-what-we-changed-after-ead-feedback) · [Feasibility and cost](#-feasibility-cost-and-deployment) · [Scalability](#-scalability) · [How to verify](#%EF%B8%8F-how-to-run-or-verify-it) · [Real vs simulated](#-what-is-real-and-what-is-simulated) · [Device concept](#%EF%B8%8F-device-concept) · [Next steps](#-next-steps) · [Repository](#-repository) · [History](#%EF%B8%8F-milestone-history)
 
 ## 🌊 The problem
 
