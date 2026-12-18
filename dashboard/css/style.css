@@ -1,5 +1,5 @@
-@font-face{font-family:"Bricolage";src:url(../fonts/Bricolage.ttf) format("truetype");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
-@font-face{font-family:"Instrument";src:url(../fonts/InstrumentSans.ttf) format("truetype");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Bricolage";src:url(../fonts/Bricolage.woff2) format("woff2"),url(../fonts/Bricolage.ttf) format("truetype");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Instrument";src:url(../fonts/InstrumentSans.woff2) format("woff2"),url(../fonts/InstrumentSans.ttf) format("truetype");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
 /* Light "field chart" desk (original palette): sand ground, paper cards, navy ink, yellow active nav,
    coral primary, teal accents. Map, radar, spectrogram and energy chart sit on deep ocean-blue panels. */
 :root{
@@ -59,7 +59,7 @@ h1{margin:0;font:700 28px/1.1 var(--disp);font-stretch:92%;letter-spacing:-.025e
 .btn:hover{border-color:rgba(140,200,220,.45);background:#163348}.btn:active{transform:translateY(1px)}
 .btn.p{background:var(--teal);border-color:var(--teal);color:var(--teal-ink)}.btn.p:hover{filter:brightness(1.08);background:var(--teal)}
 .btn.ghost{background:none}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;filter:none}
-.btn .dot{width:9px;height:9px;border-radius:50%;background:var(--r)}.btn.rec .dot{animation:blink 1s infinite}
+.btn .dot{width:9px;height:9px;border-radius:50%;background:var(--r)}.btn.rec .dot{will-change:opacity;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.25}}
 .btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
@@ -116,8 +116,8 @@ h1{margin:0;font:700 28px/1.1 var(--disp);font-stretch:92%;letter-spacing:-.025e
 .pill.ok{background:var(--teal-t);color:var(--teal)}.pill.warn{background:var(--o-t);color:var(--o)}.pill.bad{background:var(--r-t);color:var(--r)}
 @keyframes pop{from{transform:translateY(-4px);opacity:0}to{transform:none;opacity:1}}
 .pulse{width:16px;height:16px;border-radius:50%;background:var(--sand);border:3px solid var(--deep);box-shadow:0 0 0 3px rgba(232,207,156,.25)}
-.pulse.y,.pulse.o,.pulse.r{animation:pl 2.4s infinite}.pulse.y{background:var(--y)}.pulse.o{background:var(--o)}.pulse.r{background:var(--r)}
-@keyframes pl{0%{box-shadow:0 0 0 0 rgba(232,207,156,.45)}70%{box-shadow:0 0 0 18px rgba(232,207,156,0)}100%{box-shadow:0 0 0 0 rgba(232,207,156,0)}}
+.pulse{position:relative}.pulse.y::after,.pulse.o::after,.pulse.r::after,.vmark.x::after{content:"";position:absolute;inset:-3px;border-radius:inherit;box-shadow:0 0 0 18px rgba(232,207,156,.45);opacity:0;transform:scale(.4);animation:pl 2.4s infinite;pointer-events:none;will-change:transform,opacity}.vmark.x{position:relative}.vmark.x::after{animation-duration:1.6s}.pulse.y{background:var(--y)}.pulse.o{background:var(--o)}.pulse.r{background:var(--r)}
+@keyframes pl{0%{opacity:1;transform:scale(.4)}70%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(.4)}}
 
 /* ---------- Sound Lab ---------- */
 .slgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:14px}
@@ -175,7 +175,7 @@ audio{width:100%;margin-top:4px}
 .numb.wide:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sand);box-shadow:0 0 0 2px rgba(232,207,156,.25)}
 .numb i{width:7px;height:7px;border-radius:50%;background:var(--teal)}
 .numb.on i{background:var(--teal-ink)}
-.numb i.y{background:var(--y)}.numb i.o{background:var(--o)}.numb i.r{background:var(--r);animation:blink 1.2s infinite}
+.numb i.y{background:var(--y)}.numb i.o{background:var(--o)}.numb i.r{background:var(--r);will-change:opacity;animation:blink 1.2s infinite}
 .fgrid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:14px;align-items:start}
 .tether{background:var(--deep)}
 #radar2{width:100%;aspect-ratio:1/1;display:block;margin:4px 0 6px}#radar2 [data-n]{cursor:pointer}
@@ -303,7 +303,7 @@ canvas{direction:ltr}
 .mute[aria-pressed=true]{color:var(--ink)}.mute[aria-pressed=false]{text-decoration:line-through}
 .agstrip{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;background:var(--nav);color:#e6f1fb;border-radius:var(--rad);padding:10px 14px 10px 16px;box-shadow:var(--shadow);font-size:13.5px}
 .agstrip b{color:#fff4dc}.agstrip .muted{color:#a9c3dc;flex:1;min-width:200px}
-.agstrip .dot{width:9px;height:9px;border-radius:50%;background:var(--turq);box-shadow:0 0 0 4px rgba(22,194,176,.25);animation:blink 1.6s infinite}
+.agstrip .dot{width:9px;height:9px;border-radius:50%;background:var(--turq);box-shadow:0 0 0 4px rgba(22,194,176,.25);will-change:opacity;animation:blink 1.6s infinite}
 .agstrip .btn:not(.p){background:rgba(255,255,255,.08);color:#fff;border-color:rgba(160,210,255,.3)}
 .agintro{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}.agintro p{margin:6px 0 0;max-width:80ch}
 .aggrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
@@ -331,7 +331,7 @@ canvas{direction:ltr}
 .vdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:7px;vertical-align:1px}.vdot.cg{background:#1f6fd6}.vdot.ead{background:#16c2b0}.vdot.lic{background:#6b8098}.vdot.x{background:#ff4d6d}
 .vmark{width:26px;height:20px;display:grid;place-items:center;border-radius:6px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .vmark svg{width:16px;height:12px;fill:#fff;stroke:#fff;stroke-width:1}
-.vmark.cg{background:#1f6fd6}.vmark.ead{background:#16c2b0}.vmark.lic{background:#6b8098}.vmark.x{background:#ff4d6d;animation:pl 1.6s infinite}
+.vmark.cg{background:#1f6fd6}.vmark.ead{background:#16c2b0}.vmark.lic{background:#6b8098}.vmark.x{background:#ff4d6d}
 .chatlog{display:flex;flex-direction:column;gap:8px;max-height:300px;min-height:120px;overflow:auto;padding:4px 2px}
 .msg{max-width:85%;padding:8px 12px;border-radius:12px;font-size:13.5px;line-height:1.5}
 .msg.me{align-self:flex-end;background:var(--nav);color:#fff}.msg.ai{align-self:flex-start;background:var(--well);color:var(--ink)}
