@@ -96,7 +96,7 @@
     const ch0 = audio.getChannelData(0); const maxLen = Math.min(ch0.length, audio.sampleRate * 30); const x = ch0.slice(0, maxLen);
     if (audio.numberOfChannels > 1) { const c1 = audio.getChannelData(1); for (let i = 0; i < maxLen; i++) x[i] = (x[i] + c1[i]) / 2; }
     const r = TNClassifier.classify(x, audio.sampleRate); last = r; ctx.close();
-    const names = { boat: r.kind === 'smallboat' ? t('Possible small boat', 'قارب صغير محتمل') : t('Boat engine', 'محرك قارب'), dolphin: t('Dolphin whistles', 'صفير دلافين'), ambient: t('Ambient sea noise', 'ضجيج البحر المحيط'), 'boat+dolphin': t('Boat near dolphins', 'قارب قرب الدلافين') };
+    const names = { boat: r.kind === 'smallboat' ? t('Possible small boat', 'قارب صغير محتمل') : t('Boat engine', 'محرك قارب'), dolphin: r.kind === 'clicks' ? t('Likely dolphin clicks', 'نقرات دلافين محتملة') : t('Dolphin whistles', 'صفير دلافين'), ambient: t('Ambient sea noise', 'ضجيج البحر المحيط'), 'boat+dolphin': t('Boat near dolphins', 'قارب قرب الدلافين') };
     $('#rlabel').textContent = names[r.label]; $('#rlabel').className = 'rlabel ' + (r.label === 'boat+dolphin' ? 'both' : r.label);
     $('#rbar').style.width = Math.round(r.confidence * 100) + '%'; $('#rconf').textContent = Math.round(r.confidence * 100) + t('% confidence', '% ثقة'); $('#rwhy').textContent = r.why;
     const f = r.features; $('#bands').innerHTML = `<div><b>${Math.round(f.lowShare * 100)}%</b><span>${t('energy 50–1000 Hz (engines)', 'طاقة 50–1000 هرتز (محركات)')}</span></div><div><b>${Math.round(f.midShare * 100)}%</b><span>${t('energy 1–4.5 kHz', 'طاقة 1–4.5 كيلوهرتز')}</span></div><div><b>${Math.round(f.highShare * 100)}%</b><span>${t('energy 5–20 kHz (whistles)', 'طاقة 5–20 كيلوهرتز (صفير)')}</span></div>`;

@@ -60,11 +60,22 @@
     const em = env.reduce((a, b) => a + b, 0) / (env.length || 1);
     const envCV = env.length ? Math.sqrt(env.reduce((a, b) => a + (b - em) ** 2, 0) / env.length) / (em || 1) : 0;
     const flatness = nf ? flatSum / nf : 0, centroid = nf ? cenSum / nf : 0;
+    // Click trains (added 18 Dec 2026, third real test): dolphins often echolocate with fast, regular clicks
+    // instead of whistling. High-pass the signal, find 0.5 ms bursts far above the median, and measure how
+    // regular the gaps are. Snapping shrimp and rain are also impulsive but their gaps are random.
+    let clickPeak = 0, clickReg = 0, clickRate = 0;
+    if (sr >= 20000) { const w = Math.round(sr * 0.0005), e = [];
+      for (let i = 2; i + w <= x.length; i += w) { let s = 0; for (let j = i; j < i + w; j++) { const d = x[j] - 2 * x[j - 1] + x[j - 2]; s += d * d; } e.push(s); }
+      if (e.length > 20) { const srt = Float64Array.from(e).sort(), med = srt[srt.length >> 1] + 1e-20; clickPeak = srt[Math.floor(srt.length * 0.99)] / med;
+        const ev = []; let last = -1e9; for (let i = 0; i < e.length; i++) if (e[i] > 20 * med && i - last > 2) { ev.push(i); last = i; }
+        clickRate = ev.length / (x.length / sr); let reg = 0;
+        for (let i = 2; i < ev.length; i++) { const a = ev[i] - ev[i - 1], b = ev[i - 1] - ev[i - 2]; if (Math.abs(a - b) < 0.2 * b) reg++; }
+        clickReg = ev.length > 3 ? reg / (ev.length - 2) : 0; } }
     const n = Math.max(1, frames.length - quietFrames);
     const f = { frames: frames.length, lowShare: eLow / (eTot || 1), midShare: eMid / (eTot || 1), highShare: eHigh / (eTot || 1),
       whistleRate: whistleFrames / n, engineRate: engineFrames / n, rms: rmsAll, sr, canHearWhistle,
       whistleFreq: peaksHi.length ? median(peaksHi) : null, engineFreq: lowPeakFreqs.length ? median(lowPeakFreqs) : null,
-      kurtosis, envCV, flatness, centroid };
+      kurtosis, envCV, flatness, centroid, clickPeak, clickReg, clickRate };
     return { features: f, spec: { frames, binHz } };
   }
   const T = (en, ar) => (typeof window !== 'undefined' && window.t ? window.t(en, ar) : en);
@@ -72,6 +83,8 @@
     const sig = (z) => 1 / (1 + Math.exp(-z));
     const pDolphin = f.canHearWhistle ? sig((f.whistleRate - 0.12) * 18) : 0;
     const pBoat = sig((f.engineRate - 0.35) * 10) * sig((f.lowShare - 0.45) * 12);
+    // Regular click train: strong bursts (99th percentile > 40x median) with > 30% evenly spaced gaps.
+    const clickTrain = (f.clickPeak || 0) > 40 && (f.clickReg || 0) > 0.3;
     // Small-boat rule: continuous (kurtosis < 4.5), steady (envelope CV < 0.45), broadband (flatness > 0.3)
     // with its energy centred in 1.4-2.6 kHz. Sound alone cannot confirm a vessel (EAD, 15 Dec 2026),
     // so this path never claims more than 70% confidence and always asks for a human check.
@@ -79,12 +92,13 @@
     let label, conf, why, kind = null;
     if (f.rms < 0.002) { label = 'ambient'; conf = 0.9; why = T('Very low sound level: nothing above background.', 'مستوى صوت منخفض جداً: لا شيء فوق ضجيج الخلفية.'); }
     else if (pBoat > 0.5 && pDolphin > 0.5) { label = 'boat+dolphin'; conf = Math.min(pBoat, pDolphin); why = T(`Engine tones near ${Math.round(f.engineFreq)} Hz AND whistles near ${(f.whistleFreq / 1000).toFixed(1)} kHz in the same clip: a vessel close to dolphins.`, `نغمات محرك قرب ${Math.round(f.engineFreq)} هرتز وصفير قرب ${(f.whistleFreq / 1000).toFixed(1)} كيلوهرتز في المقطع نفسه: سفينة قريبة من الدلافين.`); }
+    else if (clickTrain && pDolphin <= 0.5 && pBoat <= 0.5) { label = 'dolphin'; kind = 'clicks'; conf = 0.7; why = T(`Regular train of sharp clicks (${Math.round(f.clickRate)} per second, ${Math.round(f.clickReg * 100)}% evenly spaced): likely dolphin echolocation. Clicks alone are less certain than whistles; a ranger should listen.`, `سلسلة منتظمة من النقرات الحادة (${Math.round(f.clickRate)} في الثانية، ${Math.round(f.clickReg * 100)}% منها بفواصل متساوية): غالباً تحديد موقع بالصدى عند الدلافين. النقرات وحدها أقل يقيناً من الصفير؛ يجب أن يستمع حارس.`); }
     else if (pDolphin > 0.5 && pDolphin >= pBoat) { label = 'dolphin'; conf = pDolphin; why = T(`Narrow tonal whistles around ${(f.whistleFreq / 1000).toFixed(1)} kHz in ${Math.round(f.whistleRate * 100)}% of the clip (dolphin band 5–20 kHz).`, `صفير نغمي ضيق حول ${(f.whistleFreq / 1000).toFixed(1)} كيلوهرتز في ${Math.round(f.whistleRate * 100)}% من المقطع (نطاق الدلافين 5–20 كيلوهرتز).`); }
     else if (pBoat > 0.5) { label = 'boat'; conf = pBoat; why = T(`${Math.round(f.lowShare * 100)}% of the energy is below 1 kHz with steady tonal lines near ${Math.round(f.engineFreq)} Hz (engine / propeller band).`, `${Math.round(f.lowShare * 100)}% من الطاقة تحت 1 كيلوهرتز مع خطوط نغمية ثابتة قرب ${Math.round(f.engineFreq)} هرتز (نطاق المحرك / المروحة).`); }
     else if (smallBoat && pDolphin <= 0.5) { label = 'boat'; kind = 'smallboat'; conf = 0.7; why = T(`Steady broadband hiss centred near ${(f.centroid / 1000).toFixed(1)} kHz with no clicks or whistles: possibly a small fast boat close to the sensor. Sound alone cannot confirm it; check AIS and a second pod.`, `هسيس ثابت واسع النطاق حول ${(f.centroid / 1000).toFixed(1)} كيلوهرتز بلا نقرات ولا صفير: ربما قارب صغير سريع قريب من الحسّاس. الصوت وحده لا يؤكد ذلك؛ يجب التحقق من AIS ومن سلحفاة ثانية.`); }
     else { label = 'ambient'; conf = 1 - Math.max(pBoat, pDolphin); why = T('Broadband noise with no steady engine tones and no whistles (waves, snapping shrimp, rain).', 'ضجيج واسع النطاق بلا نغمات محرك ثابتة ولا صفير (أمواج، روبيان طقّاق، مطر).'); }
     if (!f.canHearWhistle) why += T(" Note: this recording's sample rate is too low to hear dolphin whistles.", ' ملاحظة: معدل العيّنات في هذا التسجيل منخفض جداً لسماع صفير الدلافين.');
-    return { label, kind, confidence: Math.max(0.5, Math.min(kind === 'smallboat' ? 0.7 : 0.99, conf)), why, pBoat, pDolphin };
+    return { label, kind, confidence: Math.max(0.5, Math.min(kind ? 0.7 : 0.99, conf)), why, pBoat, pDolphin };
   }
   function classify(x, sr) { const a = analyse(x, sr); return { ...decide(a.features), features: a.features, spec: a.spec }; }
   const api = { classify, analyse, decide, stft };

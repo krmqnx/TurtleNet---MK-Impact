@@ -1,0 +1,15 @@
+file,truth,pred,ok,sr,sec,conf,whistleRate,engineRate,lowShare,rms
+SanctSound_HI03_02_rain_20191206T115841Z.wav,ambient,ambient,True,44100,36.3,0.9,0,0,0,0.023
+SanctSound_HI03_02_rain_20200210T201517Z.wav,ambient,boat,False,44100,5.2,0.7,0,0,0.11,0.0508
+SanctSound_HI04_01_dolphins_20181207T035759Z.wav,dolphin,ambient,False,44100,36.3,0.89,0,0.05,0.31,0.0273
+SanctSound_OC02_01_dolphin_20190322T074217Z.wav,dolphin,ambient,False,48000,21,0.9,0.02,0.88,0.76,0.001
+SanctSound_OC02_01_ship_20190419T233040Z.wav,boat,boat,True,48000,33.3,0.84,0,0.55,0.71,0.0183
+SanctSound_OC02_02_odontoceteclicks_20190722T163615Z.wav,dolphin,dolphin,True,48000,10,0.7,0,0,0.05,0.0074
+SanctSound_OC02_02_odontocetes_20190803T172033Z.wav,dolphin,ambient,False,48000,5,0.75,0.06,0.12,0.38,0.0464
+SanctSound_OC02_03_wind_20191205T223352Z.wav,ambient,ambient,True,4000,7.5,0.99,0,0,0.08,0.0484
+SanctSound_OC03_02_ship_20200228T080107Z.wav,boat,ambient,False,48000,33.3,0.9,0,0,0.1,0.0878
+SanctSound_PM05_01_damselfish_20191001T040002Z.wav,ambient,ambient,True,44100,4.5,0.9,0,0.1,0.33,0.01
+SanctSound_PM05_01_rain_20191011T033002Z.wav,ambient,ambient,True,48000,5.2,0.9,0,0,0,0.046
+SanctSound_SB03_09_rain_20200409T194223Z.wav,ambient,boat,False,48000,5,0.7,0,0,0.02,0.0967
+SanctSound_SB03_13_windwaves_20210105T213524Z.wav,ambient,ambient,True,48000,5,0.9,0,0.06,0.49,0.0397
+SanctSound_SB01_01_atlanticcod_20181113T024154Z.wav,ambient,ambient,True,48000,5,0.9,0,0.05,0.7,0.021
