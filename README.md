@@ -9,6 +9,7 @@
 Team **MK Impact** · Moaz Ibrahim & Kareem Bahgat · Al Falah Academy<br>
 Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 
+[![Presentation](https://img.shields.io/badge/🎞️_Presentation-8_slides-f07a2b)](https://krmqnx.github.io/TurtleNet---MK-Impact/deck/)
 [![Live dashboard](https://img.shields.io/badge/▶_Live_dashboard-open-0b6e8a)](https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/)
 [![Final video](https://img.shields.io/badge/🎬_Final_video-watch-c4302b)](https://youtu.be/5wm_UKLNVGQ)
 [![Demo video](https://img.shields.io/badge/▶_Demo_video-1:27-c4302b)](https://youtu.be/sUqr9YB4o08)
@@ -36,6 +37,7 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 
 | | |
 |---|---|
+| 🎞️ **Presentation (8 slides)** | [Interactive deck](https://krmqnx.github.io/TurtleNet---MK-Impact/deck/) (use → keys, click the cards) · [PDF](deck/TurtleNet-Presentation.pdf) |
 | 🎬 **Final video** | [A day in the life of a TurtleNet turtle](https://youtu.be/5wm_UKLNVGQ): the story, all 13 jobs, and the live dashboard side by side |
 | ▶ **Watch it working** | [Demo video, 1:27](https://youtu.be/sUqr9YB4o08): real screen recording of the live dashboard |
 | 🌐 **Try it yourself** | [Live dashboard](https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/) → **Scenarios → Night boat**, then **Sound Lab** |
