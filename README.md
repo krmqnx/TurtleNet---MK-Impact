@@ -37,7 +37,7 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 
 | | |
 |---|---|
-| 🎞️ **Presentation (8 slides)** | [Interactive deck](https://krmqnx.github.io/TurtleNet---MK-Impact/deck/) (use → keys, click the cards) · [PDF](deck/TurtleNet-Presentation.pdf) |
+| 🎞️ **Presentation (8 slides)** | [Interactive deck](https://krmqnx.github.io/TurtleNet---MK-Impact/deck/) (use → keys, click the cards; العربية button inside) · [PDF](deck/TurtleNet-Presentation.pdf) · [Arabic PDF](deck/TurtleNet-Presentation-AR.pdf) |
 | 🎬 **Final video** | [A day in the life of a TurtleNet turtle](https://youtu.be/5wm_UKLNVGQ): the story, all 13 jobs, and the live dashboard side by side |
 | ▶ **Watch it working** | [Demo video, 1:27](https://youtu.be/sUqr9YB4o08): real screen recording of the live dashboard |
 | 🌐 **Try it yourself** | [Live dashboard](https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/) → **Scenarios → Night boat**, then **Sound Lab** |
