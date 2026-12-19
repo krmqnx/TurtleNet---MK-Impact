@@ -798,7 +798,7 @@ h3{font:700 19px/1.25 var(--disp);letter-spacing:-.01em;margin:0 0 10px;color:#f
   // fish schools and rays in the shallows; glowing plankton and jellyfish in the deep; seagrass on the seabed.
   (function(){
     var cv=document.getElementById('sea');if(!cv||!cv.getContext)return;
-    var g=cv.getContext('2d'),W,H,dpr=Math.min(window.devicePixelRatio||1,1.5),T=0,last=0;
+    var g=cv.getContext('2d'),W,H,dpr=innerWidth<720?1:Math.min(window.devicePixelRatio||1,1.5),T=0,last=0;
     var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var small=innerWidth<720;
     function R(a,b){return a+Math.random()*(b-a)}
@@ -806,7 +806,7 @@ h3{font:700 19px/1.25 var(--disp);letter-spacing:-.01em;margin:0 0 10px;color:#f
     function setup(){
       W=cv.width=Math.round(innerWidth*dpr);H=cv.height=Math.round(innerHeight*dpr);
       cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';
-      snow=[];var n=small?45:110;
+      snow=[];var n=small?30:110;
       for(var i=0;i<n;i++)snow.push({x:R(0,W),y:R(0,H),r:R(.6,2.2)*dpr,v:R(.05,.25)*dpr,p:R(.15,.6),ph:R(0,6.3),glow:Math.random()<.28});
       grass=[];for(var x=0;x<W;x+=R(6,14)*dpr)grass.push({x:x,h:R(60,190)*dpr,ph:R(0,6.3),w:R(2,4)*dpr});
     }
@@ -823,7 +823,7 @@ h3{font:700 19px/1.25 var(--disp);letter-spacing:-.01em;margin:0 0 10px;color:#f
     var SP={};['turtle','fish','ray','dugong','jelly','grass','bubbles','reef'].forEach(function(k){var i=new Image();i.decoding='async';i.src='design/sea/'+k+'.webp';SP[k]=i});
     function ok(k){var i=SP[k];return i&&i.complete&&i.naturalWidth>0}
     function spr(k,c,hCss,fps,alpha){var i=SP[k],fw=i.naturalWidth/4,fh=i.naturalHeight,fr=Math.floor(c.t*fps)%4,h=hCss*dpr*(small?.75:1),w=h*fw/fh;
-      g.save();g.globalAlpha=alpha;g.translate(c.x,c.y);if(c.dir<0)g.scale(-1,1);g.drawImage(i,fr*fw,0,fw,fh,-w/2,-h/2,w,h);g.restore()}
+      g.save();g.globalAlpha=alpha*(small&&k!=='reef'&&k!=='grass'?.5:1);g.translate(c.x,c.y);if(c.dir<0)g.scale(-1,1);g.drawImage(i,fr*fw,0,fw,fh,-w/2,-h/2,w,h);g.restore()}
     function la(c,d){return (c.far?.32:1)*(d<.4?.92:.62)}
     var FAR=1;function sil(d){return d<.4?'rgba(1,10,22,'+((0.5-0.3*d)*FAR)+')':'rgba(120,215,230,'+((0.07+0.1*(d-.4))*FAR)+')'}
     function turtle(c,d){
@@ -878,7 +878,7 @@ h3{font:700 19px/1.25 var(--disp);letter-spacing:-.01em;margin:0 0 10px;color:#f
     function frame(ts){
       if(!still){requestAnimationFrame(frame)}
       if(document.hidden)return;
-      if(ts-last<33&&!still)return;var dt=last?Math.min(3,(ts-last)/16.7):1;last=ts;T+=.016*dt;
+      if(ts-last<(small?50:33)&&!still)return;var dt=last?Math.min(3,(ts-last)/16.7):1;last=ts;T+=.016*dt;
       var d=depth();g.clearRect(0,0,W,H);
       // light rays from the surface, fading as you go deeper
       var la=Math.max(0,1-scrollY/1600);
@@ -901,7 +901,7 @@ h3{font:700 19px/1.25 var(--disp);letter-spacing:-.01em;margin:0 0 10px;color:#f
       if(!still&&Math.random()<.02*dt){
         var q=Math.random(),want=d<.45?(q<.3?'turtle':q<.55?'fish':q<.72?'ray':q<.87?'dugong':'bubbles'):(q<.55?'jelly':q<.7?'bubbles':q<.85?'turtle':'ray');
         var cnt=crit.filter(function(c){return c.k===want}).length;
-        if(crit.length<(small?4:8)&&cnt<3){spawn(want);if(want!=='jelly'&&want!=='bubbles'&&Math.random()<.3){var L=crit[crit.length-1];L.far=1;L.sc*=1.9;L.v*=.55}}
+        if(crit.length<(small?3:8)&&cnt<(small?1:3)){spawn(want);if(want!=='jelly'&&want!=='bubbles'&&Math.random()<.3){var L=crit[crit.length-1];L.far=1;L.sc*=1.9;L.v*=.55}}
       }
       crit=crit.filter(function(c){
         c.t+=.016*dt;
