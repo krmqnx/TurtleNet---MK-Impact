@@ -1,5 +1,5 @@
-@font-face{font-family:"Bricolage";src:url(../dashboard/fonts/Bricolage.ttf) format("truetype");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
-@font-face{font-family:"Instrument";src:url(../dashboard/fonts/InstrumentSans.ttf) format("truetype");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Bricolage";src:url(../dashboard/fonts/Bricolage.woff2) format("woff2"),url(../dashboard/fonts/Bricolage.ttf) format("truetype");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Instrument";src:url(../dashboard/fonts/InstrumentSans.woff2) format("woff2"),url(../dashboard/fonts/InstrumentSans.ttf) format("truetype");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
 :root{
   --sand:#dcf1ec;--paper:#f5fbf9;--ink:#0b2545;--ink2:#3d5571;--rule:rgba(11,37,69,.14);
   --ocean:#0a3a66;--deep:#072a4c;--blue:#1f6fd6;--turq:#16c2b0;--turq-ink:#08756b;--coral:#ff6a52;--sun:#ffc83d;--foam:#e6f6ff;
