@@ -204,6 +204,13 @@ h3{font:700 19px/1.25 var(--disp);letter-spacing:-.01em;margin:0 0 10px}
 
 /* hardware */
 .hw{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+.dt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.dt figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow)}
+.dt figure.wide{grid-column:1/-1}
+.dt img{width:100%;height:auto;border-radius:10px;display:block}
+.dt figcaption{color:var(--dim);font-size:14px;margin-top:8px}
+.dt .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#dff3ea;color:#11684a;margin-right:6px}
+@media(max-width:760px){.dt{grid-template-columns:1fr}}
 .hw figure{margin:0}
 .hw figure img{border-radius:16px;border:1px solid var(--line);background:#e9ecef}
 .hw figcaption{color:var(--dim);font-size:14px;margin-top:8px}
@@ -285,6 +292,7 @@ h3{font:700 19px/1.25 var(--disp);letter-spacing:-.01em;margin:0 0 10px}
       <a href="#status">Status</a>
       <a href="#check">3-minute check</a>
       <a href="#proof">Proof</a>
+      <a href="#data">Data &amp; tests</a>
       <a href="#how">How it works</a>
       <a href="#code">Code</a>
       <a href="#hardware">Hardware</a>
@@ -461,6 +469,27 @@ h3{font:700 19px/1.25 var(--disp);letter-spacing:-.01em;margin:0 0 10px}
           <div class="go"><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/evidence/TurtleNet-Evidence-Pack.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>Evidence Pack (PDF)</a></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="wrap">
+      <div class="head">
+        <h2>Real data and real tests</h2>
+        <p>What we measured, on what data. Every chart is built from files in the repo and can be re-run. Full page: <a href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/DATA-AND-TESTS.md">DATA-AND-TESTS.md</a>.</p>
+      </div>
+      <div class="dt">
+        <figure class="wide"><img src="docs/data-and-tests/01-sound-lab-all-tests.png" alt="Bar chart of Sound Lab accuracy on real NOAA recordings: 67% blind on 39, 77% with small-boat rule on seen clips, 61% on 61 new clips, 57% on 14 hidden-site clips, 77% for pretrained YAMNet on 100 clips from unseen sanctuaries" loading="lazy" width="1500" height="630"><figcaption><span class="tag">Real test</span>Five accuracy tests on 100 real underwater recordings (NOAA / US Navy SanctSound). Random guessing would score 33%. <a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/sound-lab-real-test">Data and scripts</a></figcaption></figure>
+        <figure><img src="docs/data-and-tests/06-live-sound-lab-real-dolphin.png" alt="Live Sound Lab labelling a real NOAA dolphin recording as Dolphin whistles with 99% confidence" loading="lazy" width="2880" height="1800"><figcaption><span class="tag">Live site</span>The live Sound Lab on a real NOAA dolphin recording: "Dolphin whistles", 99%.</figcaption></figure>
+        <figure><img src="docs/data-and-tests/07-live-sound-lab-real-vessel.png" alt="Live Sound Lab labelling a real NOAA vessel recording as Boat engine with 99% confidence" loading="lazy" width="2880" height="1800"><figcaption><span class="tag">Live site</span>The same page on a real NOAA vessel recording: "Boat engine", 99%.</figcaption></figure>
+        <figure class="wide"><img src="docs/data-and-tests/03-real-recordings-spectrograms.png" alt="Spectrograms of four real NOAA recordings: vessel, dolphin and snapping shrimp labelled correctly, fish chorus wrongly labelled boat" loading="lazy" width="2250" height="630"><figcaption><span class="tag">Real data</span>What the Sound Lab "sees" in four real recordings, including one it gets wrong (a fish chorus hums like an engine).</figcaption></figure>
+        <figure><img src="docs/data-and-tests/02-sound-lab-confusion-61-unseen.png" alt="Confusion matrix for 61 new real recordings, 37 correct" loading="lazy" width="960" height="780"><figcaption><span class="tag">Real test</span>Where it is right and wrong on 61 recordings it had never heard (37 of 61).</figcaption></figure>
+        <figure><img src="docs/data-and-tests/04-ais-gap-satellite-radar.png" alt="Donut charts: 32% of 1,344 radar ship detections in Marawah and 73% of 52 in Al Yasat had no AIS signal" loading="lazy" width="1500" height="630"><figcaption><span class="tag">Real data</span>12 months of satellite radar (Global Fishing Watch): many boats inside the reserves send no identity signal.</figcaption></figure>
+        <figure class="wide"><img src="docs/data-and-tests/08-live-dashboard-real-ships-card.png" alt="Dashboard card with real ship detections per month for Marawah and Al Yasat, with and without AIS" loading="lazy" width="2296" height="890"><figcaption><span class="tag">Live site</span>The same real ship data inside the live dashboard (Reserve analytics), month by month.</figcaption></figure>
+        <figure><img src="docs/data-and-tests/05-wildlife-records-gbif.png" alt="Chart of public wildlife records inside the reserves: 3,931 green turtle, 133 and 65 Socotra cormorant, 2 dugong, 0 dolphin" loading="lazy" width="1500" height="600"><figcaption><span class="tag">Real data</span>Public wildlife records (GBIF) inside the reserves: 0 dolphins and 2 dugongs. This is the data gap TurtleNet fills.</figcaption></figure>
+        <figure><img src="docs/data-and-tests/09-live-dashboard-real-species-card.png" alt="Dashboard card listing real marine-life records per species inside each reserve" loading="lazy" width="988" height="1116"><figcaption><span class="tag">Live site</span>The species records as shown in the live dashboard.</figcaption></figure>
+      </div>
+      <p style="margin-top:14px;color:var(--dim);font-size:14px">Simulated in the demo: the turtle and buoy sensor readings, boats and alerts (no device is at sea yet). Real: the map, depth, ship detections, species records, sea state and the Sound Lab on any audio you give it.</p>
     </div>
   </section>
 

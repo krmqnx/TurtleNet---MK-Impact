@@ -15,6 +15,7 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 [![Demo video](https://img.shields.io/badge/▶_Demo_video-1:24-c4302b)](https://youtu.be/sUqr9YB4o08)
 [![Reviewed by EAD experts](https://img.shields.io/badge/Reviewed_by-EAD_experts-2fb39b)](partnership-proof/)
 [![Sound Lab](https://img.shields.io/badge/Sound_Lab-61%25_on_61_unseen_real_clips-E9A23B)](evidence/sound-lab-real-test/)
+[![Data and tests](https://img.shields.io/badge/📊_Real_data_%26_tests-100_real_recordings_·_12_months_satellite_radar-0f3d5c)](DATA-AND-TESTS.md)
 [![Testers](https://img.shields.io/badge/Real_testers-4_+_EAD_review-16825d)](#-real-people-who-tested-it)
 [![Judges page](https://img.shields.io/badge/▶_Judges_page-3_minutes-1d4e89)](https://krmqnx.github.io/TurtleNet---MK-Impact/judges.html)
 
@@ -43,6 +44,7 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 | 🌐 **Try it yourself** | [Live dashboard](https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/) → **Scenarios → Night boat**, then **Sound Lab** |
 | 🤝 **Partnership proof** | [partnership-proof/](partnership-proof/): EAD experts' feedback and every email |
 | 📄 **All evidence in one PDF** | [TurtleNet-Evidence-Pack.pdf](evidence/TurtleNet-Evidence-Pack.pdf) (26 pages) |
+| 📊 **Real data & tests (with charts)** | [DATA-AND-TESTS.md](DATA-AND-TESTS.md): every test, the real datasets behind it, live screenshots, and what is simulated |
 | 🔊 **Real accuracy test** | [Sound Lab on real NOAA recordings](evidence/sound-lab-real-test/): **61% on 61 recordings it had never heard** ([third test](evidence/sound-lab-real-test/third-test/)); 67% blind on the first 39 · a pretrained model (YAMNet) reached 77% on fully unseen sites ([offline test](evidence/sound-lab-real-test/pretrained-yamnet/)) |
 | 🧪 **Real testers** | [4 people used the live site (signed sheets and feedback)](evidence/user-testing/feedback/), plus EAD's expert review by email |
 | 🧑‍⚖️ **Judges page and guide** | [Judges page](https://krmqnx.github.io/TurtleNet---MK-Impact/judges.html) and [JUDGES.md](JUDGES.md): what to check, what is real, what is simulated |
@@ -51,11 +53,19 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 
 [![TurtleNet working prototype demo](evidence/demo-video/thumbnail.jpg)](https://youtu.be/sUqr9YB4o08)
 
+### 📊 Tested on real data
+
+![Sound Lab accuracy on real NOAA recordings](docs/data-and-tests/01-sound-lab-all-tests.png)
+
+![12 months of satellite radar: boats with no AIS](docs/data-and-tests/04-ais-gap-satellite-radar.png)
+
+More charts and live screenshots: **[DATA-AND-TESTS.md](DATA-AND-TESTS.md)**.
+
 ## 🏅 Where to find each scoring criterion
 
 | Criterion | Where to look |
 |---|---|
-| **Working MVP** (30) | [Live dashboard](https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/) · [demo video](https://youtu.be/sUqr9YB4o08) · [Sound Lab test on 39 real recordings](evidence/sound-lab-real-test/) · [what works today](#-what-works-today) |
+| **Working MVP** (30) | [Live dashboard](https://krmqnx.github.io/TurtleNet---MK-Impact/dashboard/) · [demo video](https://youtu.be/sUqr9YB4o08) · [Sound Lab tested on 100 real recordings](evidence/sound-lab-real-test/) · [real data and tests, with charts](DATA-AND-TESTS.md) · [what works today](#-what-works-today) |
 | **Problem and fit** (20) | [The problem, with numbers](#-the-problem) · [who it is for](#-who-it-is-for) |
 | **Evidence from real users** (20) | [Testers and signed sheets](#-real-people-who-tested-it) · [what we changed after EAD feedback](#-what-we-changed-after-ead-feedback) · [LEARNED.md](LEARNED.md): every note and what we did |
 | **Novelty** (15) | [What already exists and what is new](#-what-already-exists-and-what-is-new) · [prior art](docs/PRIOR-ART.md) |
@@ -325,6 +335,7 @@ PLAN.md             Check-in 2 build plan, with the status of each task
 | Everyone we contacted, with results | [Outreach log (PDF)](evidence/partnership/outreach/TurtleNet-Outreach-Log.pdf) |
 | Demo video (MP4 copy and raw screen recording) | [evidence/demo-video/](evidence/demo-video/) |
 | Data sources | [dashboard/DATA-SOURCES.md](dashboard/DATA-SOURCES.md) |
+| Real data and tests, with charts | [DATA-AND-TESTS.md](DATA-AND-TESTS.md) · [docs/data-and-tests/](docs/data-and-tests/) |
 | What already exists and what is new | [docs/PRIOR-ART.md](docs/PRIOR-ART.md) |
 | AI tools we used | [docs/AI-TOOLS.md](docs/AI-TOOLS.md) |
 

@@ -26,10 +26,13 @@ A one-page guide to checking our work in a few minutes. Web version: **https://k
 
 ## Where each claim is proven
 
+All tests and real datasets with charts: **[DATA-AND-TESTS.md](DATA-AND-TESTS.md)**.
+
 | Claim | Proof |
 |---|---|
 | EAD's marine experts reviewed TurtleNet and answered our 7 questions | [partnership-proof/](partnership-proof/) |
 | The Sound Lab is right on 26 of 39 real NOAA recordings blind (67%), and 30 of 39 (77%) after we added a small-boat rule (boats 5/12 → 9/12). On **61 new recordings** it had never heard: **37 of 61 (61%)** | [evidence/sound-lab-real-test/](evidence/sound-lab-real-test/), re-run with one command |
+| The map, ships and species come from real public data: 12 months of satellite radar (32% of 1,344 detections in Marawah sent no AIS), GBIF species records, OpenStreetMap, GEBCO | [DATA-AND-TESTS.md](DATA-AND-TESTS.md) (charts + live screenshots) · [dashboard/DATA-SOURCES.md](dashboard/DATA-SOURCES.md) |
 | 5 real people reviewed or tried it | [Testers](README.md#-real-people-who-tested-it) and [signed sheets](evidence/user-testing/feedback/) |
 | The physics (energy, battery, pressure, tether, sound) is correct | [Signed physics review](evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf) |
 | We changed the system after feedback | [LEARNED.md](LEARNED.md) |
