@@ -188,6 +188,13 @@ h3{font:700 19px/1.25 var(--disp);letter-spacing:-.01em;margin:0 0 10px;color:#f
 .dt .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(61,220,151,.14);border:1px solid rgba(61,220,151,.4);color:#8ff0c4;margin-right:6px}
 .dtnote{margin-top:14px;color:var(--dim);font-size:14px}
 
+.srcwrap{margin-bottom:8px}
+.tbl.srctbl td:first-child{width:118px;font-weight:500}
+.tbl.srctbl td:nth-child(2){font-weight:650;color:#fff;width:22%}
+.tbl.srctbl td:nth-child(4){color:var(--mut);width:26%}
+.src{display:inline-block;font:700 12px/1 var(--ui);padding:5px 8px;border-radius:6px;white-space:nowrap}
+.src.real{background:rgba(61,220,151,.14);color:#8ff0c4}.src.model{background:rgba(120,170,255,.16);color:#b6d0ff}.src.sim{background:rgba(255,255,255,.08);color:#cfdbe3}
+.srcnote{margin:0;padding:14px 20px 18px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 /* data flow */
 .flow{padding:28px;display:grid;grid-template-columns:minmax(0,1.1fr) 46px minmax(0,.8fr) 46px minmax(0,1.25fr);align-items:stretch;gap:0}
 .col{display:flex;flex-direction:column;gap:12px;justify-content:center}
@@ -224,6 +231,7 @@ h3{font:700 19px/1.25 var(--disp);letter-spacing:-.01em;margin:0 0 10px;color:#f
 .ead .tbl td:first-child{width:44%}
 .tblwrap{overflow-x:auto}
 .sub-h{margin:36px 0 14px}
+.sub-h.first{margin-top:0}
 
 /* run */
 .run{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -522,6 +530,15 @@ h3{font:700 19px/1.25 var(--disp);letter-spacing:-.01em;margin:0 0 10px;color:#f
         <h2>Real data and real tests</h2>
         <p>What we measured, on what data. Every chart is built from files in the repo and can be re-run. Full page: <a href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/DATA-AND-TESTS.md">DATA-AND-TESTS.md</a>.</p>
       </div>
+      <h3 class="sub-h first">Where the data comes from, and what we use it for</h3>
+      <div class="panel tblwrap srcwrap">
+        <table class="tbl srctbl">
+          <thead><tr><th>Type</th><th>Data</th><th>Source</th><th>Used for</th></tr></thead>
+          <tbody><tr><td><span class="src real">Real data</span></td><td>Reserve boundaries</td><td><a href="https://www.openstreetmap.org/way/1327190396">OpenStreetMap (ODbL): Marawah Marine Biosphere Reserve, Al Yasat Marine Protected Area, operator EAD</a></td><td>Map outlines, zone and coverage maths</td></tr><tr><td><span class="src real">Real data</span></td><td>Coastline and islands</td><td><a href="https://osmdata.openstreetmap.de/">OpenStreetMap natural=coastline (ODbL)</a></td><td>Map land</td></tr><tr><td><span class="src real">Real data</span></td><td>Water depth</td><td><a href="https://www.gebco.net/">GEBCO 2020 grid, via OpenTopoData</a></td><td>Depth layer, buoy spots (9 m), pod depths, water area</td></tr><tr><td><span class="src model">Ocean model</span></td><td>Sea temperature, waves, currents, wind</td><td><a href="https://open-meteo.com/en/docs/marine-weather-api">Open-Meteo Marine + Forecast API (ECMWF / Météo-France / Copernicus models)</a></td><td>Sea-state card (live), 30-day chart, starting values of the simulation</td></tr><tr><td><span class="src real">Real data</span></td><td>Marine-life records</td><td><a href="https://www.gbif.org/">GBIF occurrence API: Gulf Green Turtle Project 2016–2019, eBird, iNaturalist</a></td><td>Sightings layer, species table, seasons</td></tr><tr><td><span class="src real">Real data</span></td><td>Ship traffic (with and without AIS)</td><td><a href="https://globalfishingwatch.org/our-apis/">Global Fishing Watch API: Sentinel-1 SAR vessel detections + AIS fishing effort, Dec 2025 – Nov 2026</a></td><td>Ships map layer, vessel card in Reserve analytics</td></tr><tr><td><span class="src real">Real data</span></td><td>Speed limits</td><td><a href="https://www.admaritime.ae/">Abu Dhabi Maritime Safety Map (2025)</a></td><td>Speed rule, boat alerts</td></tr><tr><td><span class="src real">Real data</span></td><td>Reserve facts</td><td><a href="https://www.protectedplanet.net/">UNESCO MAB, Protected Planet (WDPA), MOCCAE</a></td><td>About page</td></tr><tr><td><span class="src real">Real data</span></td><td>Real underwater recordings</td><td><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/sound-lab-real-test">NOAA / US Navy SanctSound (100 clips: vessels, dolphins, sea noise)</a></td><td>Testing the Sound Lab (the accuracy charts below)</td></tr><tr><td><span class="src sim">Simulated</span></td><td>Turtle and buoy readings, boats, alerts, history</td><td>TurtleNet simulation (the device is a prototype)</td><td>Everything else</td></tr></tbody>
+        </table>
+        <p class="srcnote">Snapshot fetched 12 Dec 2026, 02:59 (Gulf Standard Time); sea state is live. The same table is in the dashboard (About page), and every card there carries the same Real data / Ocean model / Simulated tag. Full list: <a href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/dashboard/DATA-SOURCES.md">DATA-SOURCES.md</a>.</p>
+      </div>
+      <h3 class="sub-h">What the tests show</h3>
       <div class="dt">
         <figure class="wide"><img src="docs/data-and-tests/01-sound-lab-all-tests.png" alt="Bar chart of Sound Lab accuracy on real NOAA recordings: 67% blind on 39, 77% with small-boat rule on seen clips, 61% on 61 new clips, 57% on 14 hidden-site clips, 77% for pretrained YAMNet on 100 clips from unseen sanctuaries" loading="lazy" width="1500" height="630"><figcaption><span class="tag">Real test</span>Five accuracy tests on 100 real underwater recordings (NOAA / US Navy SanctSound). Random guessing would score 33%. <a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/sound-lab-real-test">Data and scripts</a></figcaption></figure>
         <figure><img src="docs/data-and-tests/06-live-sound-lab-real-dolphin.png" alt="Live Sound Lab labelling a real NOAA dolphin recording as Dolphin whistles with 99% confidence" loading="lazy" width="2880" height="1800"><figcaption><span class="tag">Live site</span>The live Sound Lab on a real NOAA dolphin recording: "Dolphin whistles", 99%.</figcaption></figure>
