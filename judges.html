@@ -80,7 +80,7 @@ p code,td code,li code{background:rgba(62,224,201,.08);border:1px solid rgba(62,
 .kicker li{font:600 13px/1 var(--ui);color:#d8fbf5;border:1px solid rgba(62,224,201,.45);background:rgba(4,24,46,.35);padding:7px 11px;border-radius:99px}
 .hero h1{font:800 clamp(48px,7.6vw,92px)/.92 var(--disp);font-stretch:85%;letter-spacing:-.035em;margin:0 0 20px;
   background:linear-gradient(180deg,#ffffff 30%,#9ff1e6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
-.hero .lede{font:400 clamp(18px,1.9vw,21px)/1.5 var(--ui);color:#dcedf4;max-width:34em;margin:0 0 30px}
+.hero .lede{font:400 clamp(18px,1.9vw,21px)/1.5 var(--ui);color:#dcedf4;max-width:34em;margin:0 0 24px}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font:600 15.5px/1 var(--ui);padding:13px 17px;border-radius:12px;border:1px solid transparent;transition:transform .2s var(--ease),background .2s,border-color .2s;color:inherit}
 .btn svg{width:18px;height:18px;flex:none}
@@ -94,6 +94,23 @@ p code,td code,li code{background:rgba(62,224,201,.08);border:1px solid rgba(62,
 .btn .t{opacity:.7;font-weight:500}
 .more{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
 
+.try{margin:0 0 16px;max-width:560px}
+.try-main{position:relative;display:block;text-decoration:none;color:#2a0b05;background:linear-gradient(135deg,#ff7b63,#ff5a43);border-radius:18px 18px 0 0;padding:18px 70px 18px 20px;box-shadow:0 18px 40px -18px rgba(255,90,67,.8);transition:transform .2s var(--ease),box-shadow .2s}
+.try-main:hover{color:#2a0b05;transform:translateY(-2px);box-shadow:0 24px 50px -18px rgba(255,90,67,.95)}
+.try-main b{display:block;font:800 clamp(24px,2.6vw,30px)/1.1 var(--disp);font-stretch:88%;letter-spacing:-.02em;color:#2a0b05;margin:6px 0 4px}
+.try-sub{display:block;font-size:15.5px;line-height:1.4;color:#4a140a}
+.try-live{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 var(--ui);color:#3a0f07;background:rgba(255,255,255,.35);padding:6px 10px;border-radius:99px}
+.try-live i{width:8px;height:8px;border-radius:50%;background:#0d8a4f;box-shadow:0 0 0 3px rgba(13,138,79,.25);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.try-go{position:absolute;right:18px;top:50%;width:40px;height:40px;margin-top:-20px;padding:8px;border-radius:50%;background:#2a0b05;color:#ff7b63}
+.try-paths{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(255,123,99,.45);border-top:0;border-radius:0 0 18px 18px;overflow:hidden;background:rgba(4,24,46,.55)}
+.try-paths a{display:block;text-decoration:none;padding:12px 16px;color:#fff;font-size:14px;line-height:1.35}
+.try-paths a+a{border-left:1px solid rgba(255,123,99,.3)}
+.try-paths a:hover{background:rgba(255,123,99,.14);color:#fff}
+.try-paths b{display:block;font-size:15px}
+.try-paths span{color:var(--mut)}
+@media (max-width:520px){.try-paths{grid-template-columns:1fr}.try-paths a+a{border-left:0;border-top:1px solid rgba(255,123,99,.3)}}
+@media (prefers-reduced-motion:reduce){.try-live i{animation:none}.try-main{transition:none}.try-main:hover{transform:none}}
 .podwrap{position:relative}
 .sonar{position:absolute;left:50%;top:50%;width:0;height:0;z-index:-1;pointer-events:none}
 .sonar i{position:absolute;left:-260px;top:-260px;width:520px;height:520px;border-radius:50%;border:1.5px solid rgba(62,224,201,.5);opacity:0;animation:ping 6s var(--ease) infinite}
@@ -359,8 +376,19 @@ h3{font:700 19px/1.25 var(--disp);letter-spacing:-.01em;margin:0 0 10px;color:#f
       </ul>
       <h1>TurtleNet</h1>
       <p class="lede">Robotic turtles that listen to the Marawah and Al Yasat marine reserves, and a dashboard that turns what they hear into located, human-confirmed alerts for rangers.</p>
+      <div class="try">
+        <a class="try-main" href="dashboard/">
+          <span class="try-live"><i></i>Live now, nothing to install</span>
+          <b>Try TurtleNet yourself</b>
+          <span class="try-sub">Open the real dashboard in your browser and use it like a ranger would.</span>
+          <svg class="try-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <div class="try-paths">
+          <a href="dashboard/"><b>Watch an alert happen</b><span>Scenarios, then Night boat in reserve</span></a>
+          <a href="dashboard/#sound"><b>Test the Sound Lab</b><span>Upload a real recording, the AI labels it</span></a>
+        </div>
+      </div>
       <div class="cta">
-        <a class="btn primary" href="dashboard/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14l3-3 3 2 4-5"/><path d="M8 21h8"/></svg>Open the live dashboard</a>
         <a class="btn sun" href="https://youtu.be/5wm_UKLNVGQ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Final video <span class="t">2:40</span></a>
         <a class="btn ghost" href="https://youtu.be/sUqr9YB4o08"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Demo video <span class="t">1:24</span></a>
       </div>
