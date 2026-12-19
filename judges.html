@@ -1,71 +1,703 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TurtleNet · For judges</title>
+<meta name="description" content="TurtleNet by Team MK Impact: robotic turtles that listen to the Marawah and Al Yasat marine reserves, and a dashboard that turns what they hear into located, human-confirmed alerts for rangers.">
+<link rel="icon" href="design/logo-icon-192.png">
+<link rel="preload" href="dashboard/fonts/Bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="dashboard/fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--deep:#03111d;--ink:#0b2a40;--teal:#2fd3b5;--gold:#E9A23B;--paper:#f4f8f8}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:#13232e;line-height:1.55}
-header{background:linear-gradient(135deg,var(--deep),#0b3a52);color:#fff;padding:42px 20px 56px;text-align:center}
-header img{width:84px;border-radius:20px}h1{font-size:clamp(28px,5vw,44px);margin:12px 0 6px}header p{color:#cfe3e6;max-width:720px;margin:6px auto}
-.pill{display:inline-block;background:rgba(47,211,181,.15);border:1px solid var(--teal);color:var(--teal);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;margin:4px}
-main{max-width:980px;margin:-30px auto 40px;padding:0 16px}
-.card{background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(3,17,29,.08);padding:22px 24px;margin:16px 0}
-h2{color:var(--ink);margin:0 0 12px;font-size:22px}
-.btns{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 16px;background:var(--ink);color:#fff}.btn.gold{background:var(--gold);color:var(--deep)}.btn.teal{background:var(--teal);color:var(--deep)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.col h3{margin:0 0 8px;font-size:16px}.col ul{margin:0;padding-left:18px}.ok h3{color:#16825d}.sim h3{color:#b5730f}.no h3{color:#8a2b2b}
-table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px;border-bottom:1px solid #e2eaed;text-align:left;vertical-align:top}th{color:#4b6470;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
-.step{display:flex;gap:14px;align-items:flex-start;margin:10px 0}.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--deep);font-weight:800;display:flex;align-items:center;justify-content:center}
-blockquote{margin:0;border-left:4px solid var(--teal);padding:8px 14px;background:#eef7f5;border-radius:0 10px 10px 0}
-a{color:#0b6e8a}footer{text-align:center;color:#6b7f88;font-size:13px;padding:20px}
-</style></head><body>
-<header><img src="design/logo-icon.png" alt="TurtleNet"><h1>TurtleNet · For judges</h1>
-<p>Robotic turtles that listen to the Marawah and Al Yasat marine reserves, and a dashboard that turns what they hear into located, human-confirmed alerts for rangers.</p>
-<div><span class="pill">Tatweer Hackathon Ed. 2 · Environment</span><span class="pill">Team MK Impact</span><span class="pill">Reviewed by EAD experts</span></div></header>
+@font-face{font-family:"Bricolage";src:url(dashboard/fonts/Bricolage.woff2) format("woff2"),url(dashboard/fonts/Bricolage.ttf) format("truetype");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Instrument";src:url(dashboard/fonts/InstrumentSans.woff2) format("woff2"),url(dashboard/fonts/InstrumentSans.ttf) format("truetype");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+
+/* TurtleNet field-chart palette (same as the dashboard): mint ground, paper, navy ink,
+   sun for the active thing, coral for the one primary action, alert ladder yellow > orange > red */
+:root{
+  --ground:#dcf1ec;--paper:#fbfefd;--well:#eef8f6;
+  --navy:#072a4c;--ocean:#0a3a66;--ink:#0b2545;--mut:#4f6680;--dim:#6b8098;
+  --line:rgba(11,37,69,.12);--line2:rgba(11,37,69,.22);
+  --teal:#08756b;--turq:#16c2b0;--sun:#ffc83d;--coral:#ff6a52;
+  --y:#ffc83d;--o:#ff8a3d;--r:#ff4d6d;--ok:#1f9d63;
+  --y-t:#fff6d8;--o-t:#ffeadb;--r-t:#ffe1e6;--ok-t:#e1f5ea;
+  --disp:"Bricolage",ui-sans-serif,system-ui,sans-serif;
+  --ui:"Instrument",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --shadow:0 14px 30px -22px rgba(11,37,69,.45);
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+code,kbd{font-family:var(--mono);font-size:.86em}
+p code,td code,li code{background:var(--well);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink);white-space:nowrap}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--sun);color:var(--navy);padding:8px 14px;border-radius:10px;font-weight:700;z-index:50}
+.skip:focus{left:12px}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:20;background:rgba(7,42,76,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.bar .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 19px/1 var(--disp);letter-spacing:-.01em;flex:none}
+.brand img{width:32px;height:32px;border-radius:9px}
+.brand small{font:500 13px/1 var(--ui);color:#9fc3d6;letter-spacing:0}
+.toc{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.toc::-webkit-scrollbar{display:none}
+.toc a{color:#cfe2ee;text-decoration:none;font:500 14px/1 var(--ui);padding:9px 11px;border-radius:9px;white-space:nowrap}
+.toc a:hover{background:rgba(255,255,255,.08);color:#fff}
+.toc a.on{background:var(--sun);color:var(--navy);font-weight:700}
+
+/* ---------- hero ---------- */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 85% 0%,rgba(22,194,176,.20),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(10,58,102,.9),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:40px}
+.kicker{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.kicker li{font:600 13px/1 var(--ui);color:#bfe9e2;border:1px solid rgba(22,194,176,.45);background:rgba(22,194,176,.10);padding:7px 11px;border-radius:99px}
+.hero h1{font:800 clamp(44px,7.2vw,86px)/.92 var(--disp);font-stretch:85%;letter-spacing:-.035em;margin:0 0 20px}
+.hero .lede{font:400 clamp(18px,1.9vw,21px)/1.5 var(--ui);color:#d5e7f0;max-width:34em;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font:600 15.5px/1 var(--ui);padding:13px 17px;border-radius:12px;border:1px solid transparent;transition:transform .2s var(--ease),background .2s,border-color .2s;color:inherit}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--coral);color:#2a0b05}
+.btn.primary:hover{background:#ff7d68;color:#2a0b05}
+.btn.sun{background:var(--sun);color:var(--navy)}
+.btn.sun:hover{background:#ffd462;color:var(--navy)}
+.btn.ghost{border-color:rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.04)}
+.btn.ghost:hover{border-color:rgba(255,255,255,.5);color:#fff}
+.btn.line{border-color:var(--line2);color:var(--ink);background:var(--paper)}
+.btn.line:hover{border-color:var(--ink);color:var(--ink)}
+.btn .t{opacity:.7;font-weight:500}
+.more{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+.more a{color:#9fd8ee}
+.more a:hover{color:#fff}
+
+.pod{margin:0;border-radius:20px;overflow:hidden;background:#e9ecef;box-shadow:0 40px 80px -40px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.pod img{width:100%;height:auto;aspect-ratio:1172/659;object-fit:cover}
+.pod figcaption{background:#0d3a62;color:#b7d2e2;font-size:13.5px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px}
+.pod figcaption b{color:var(--sun);font-weight:600}
+
+.listen{position:relative;border-top:1px solid rgba(255,255,255,.08)}
+.listen .wrap{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;padding-top:18px;padding-bottom:22px}
+.listen p{margin:0;font-size:14px;line-height:1.45;color:#9fc3d6}
+.listen p b{display:block;color:#fff;font:600 15px/1.3 var(--ui);margin-bottom:4px}
+.spec{position:relative;height:96px;border-radius:12px;overflow:hidden;background:#041d36;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.spec canvas{width:100%;height:100%;display:block}
+.spec .ax{position:absolute;inset:0;pointer-events:none;font:500 11px/1 var(--ui);color:rgba(207,226,238,.75)}
+.spec .ax span{position:absolute;right:10px;background:rgba(4,29,54,.75);padding:3px 6px;border-radius:5px}
+.spec .ax .k1{bottom:10px}.spec .ax .k2{top:10px}.spec .ax .k3{top:38px}
+
+/* ---------- sections ---------- */
+main{padding:8px 0 40px}
+section{padding:64px 0 8px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 48px;align-items:end;margin-bottom:26px}
+h2{font:750 clamp(28px,3.6vw,40px)/1.05 var(--disp);font-stretch:88%;letter-spacing:-.025em;margin:0;color:var(--ink)}
+.head p{margin:0;color:var(--mut);max-width:40em}
+h3{font:700 19px/1.25 var(--disp);letter-spacing:-.01em;margin:0 0 10px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+
+/* deck */
+.deck{padding:14px}
+.deckbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 14px}
+.seg{display:inline-flex;background:var(--well);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{font:600 14.5px/1 var(--ui);border:0;background:transparent;color:var(--mut);padding:9px 14px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.seg button:not([aria-pressed="true"]):hover{color:var(--ink)}
+.screen{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--navy)}
+.screen iframe{display:block;width:100%;height:100%;border:0}
+.deckfoot{display:flex;flex-wrap:wrap;gap:8px;padding:14px 4px 4px;align-items:center}
+.deckfoot .hint{color:var(--dim);font-size:14px;margin-right:auto}
+
+/* status */
+.status{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.st{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;position:relative;overflow:hidden}
+.st::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--c)}
+.st .tag{display:inline-flex;align-items:center;gap:8px;font:700 14px/1 var(--ui);color:var(--cd);background:var(--ct);padding:7px 11px;border-radius:99px;margin-bottom:14px}
+.st .tag i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.st ul{margin:0;padding:0;list-style:none}
+.st li{padding:10px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.st li:first-child{border-top:0;padding-top:0}
+.st.real{--c:var(--ok);--ct:var(--ok-t);--cd:#0f6b40}
+.st.sim{--c:var(--y);--ct:var(--y-t);--cd:#7a5a00}
+.st.no{--c:var(--coral);--ct:#ffe6e1;--cd:#9b2a17}
+
+/* 3-minute check */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.steps li{padding:0 20px 0 0;position:relative}
+.steps .min{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.steps .min b{font:800 15px/1 var(--disp);background:var(--navy);color:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative;z-index:1}
+.steps .min span{color:var(--dim);font-size:14px}
+.steps .min::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--line2) 0 6px,transparent 6px 12px)}
+.steps li:last-child .min::after{display:none}
+.steps .do{font-weight:600;margin:0 0 8px;line-height:1.45}
+.steps .see{margin:0;color:var(--mut);font-size:15.5px;line-height:1.5;border-left:3px solid var(--turq);padding-left:12px}
+
+/* proof table */
+.proof{padding:6px 0}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 230px;gap:22px;align-items:center;padding:18px 24px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.fig{font:800 clamp(28px,3vw,34px)/1 var(--disp);font-stretch:85%;letter-spacing:-.02em;color:var(--ink)}
+.fig small{display:block;font:500 13px/1.3 var(--ui);color:var(--dim);letter-spacing:0;margin-top:6px}
+.claim{margin:0;line-height:1.5}
+.claim em{font-style:normal;color:var(--mut)}
+.row .go{justify-self:end;text-align:right}
+.go a{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;color:var(--teal);border:1px solid rgba(8,117,107,.3);background:#f1fbf9;padding:9px 13px;border-radius:10px;font-size:15px}
+.go a:hover{border-color:var(--teal);color:var(--ink)}
+.go svg{width:16px;height:16px}
+
+/* data flow */
+.flow{padding:28px;display:grid;grid-template-columns:minmax(0,1.1fr) 46px minmax(0,.8fr) 46px minmax(0,1.25fr);align-items:stretch;gap:0}
+.col{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.node{border:1px solid var(--line2);border-radius:14px;padding:13px 15px;background:#fff;font-size:15px;line-height:1.4}
+.node b{display:block;font:700 16px/1.25 var(--disp);margin-bottom:3px}
+.node span{color:var(--mut)}
+.node code{font-size:12.5px;color:var(--teal)}
+.badge{display:inline-block;font:700 12px/1 var(--ui);padding:5px 8px;border-radius:6px;margin-top:8px}
+.badge.real{background:var(--ok-t);color:#0f6b40}
+.badge.sim{background:var(--y-t);color:#7a5a00}
+.node.sub{margin-left:22px;position:relative;border-style:dashed}
+.node.sub::before{content:"";position:absolute;left:-16px;top:-13px;bottom:50%;width:12px;border-left:2px solid var(--line2);border-bottom:2px solid var(--line2);border-bottom-left-radius:8px}
+.node.hub{background:var(--navy);color:#fff;border-color:var(--navy);padding:20px 18px;text-align:left}
+.node.hub span{color:#b7d2e2}.node.hub code{color:var(--turq)}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--dim)}
+.arrow svg{width:34px;height:34px}
+.ladder{display:flex;flex-direction:column;gap:0}
+.lv{display:grid;grid-template-columns:14px 1fr;gap:12px;align-items:start;padding:11px 14px;border-radius:12px;background:var(--bg);font-size:15px;line-height:1.4}
+.lv i{width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:3px;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent)}
+.lv b{font-weight:700}
+.lv span{display:block;color:var(--mut);font-size:14px}
+.lv code{font-size:12.5px;color:var(--teal)}
+.lv.y{--c:var(--y);--bg:var(--y-t)}.lv.o{--c:var(--o);--bg:var(--o-t)}.lv.a{--c:var(--turq);--bg:#e3f7f4}.lv.r{--c:var(--r);--bg:var(--r-t)}.lv.out{--c:var(--navy);--bg:#e4ebf3}
+.join{height:14px;margin-left:20px;border-left:2px dotted var(--line2)}
+.flowkey{display:flex;flex-wrap:wrap;gap:8px 20px;padding:0 28px 22px;color:var(--dim);font-size:14px}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px}
+.tbl th{text-align:left;font:600 14px/1.3 var(--ui);color:var(--mut);padding:14px 20px;background:var(--well);border-bottom:1px solid var(--line)}
+.tbl th:first-child{border-top-left-radius:20px}.tbl th:last-child{border-top-right-radius:20px}
+.tbl td{padding:15px 20px;border-top:1px solid var(--line);vertical-align:top;line-height:1.5}
+.tbl tr:first-child td{border-top:0}
+.tbl td:first-child{font-weight:600;width:24%}
+.tbl.wide td:first-child{width:46%;font-weight:500}
+.ead .tbl td:first-child{width:44%}
+.tblwrap{overflow-x:auto}
+.sub-h{margin:36px 0 14px}
+
+/* run */
+.run{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.run>*,.hw>*,.ead>*,.status>*,.col,.flow>*{min-width:0}
+.run .panel{padding:22px}
+.run ul{margin:0;padding-left:20px}
+.run li{margin:6px 0}
+.cmd{position:relative;margin:10px 0 12px;background:var(--navy);color:#e6f2f8;border-radius:12px;padding:14px 56px 14px 16px;font:500 13.5px/1.6 var(--mono);white-space:pre-wrap;word-break:break-all}
+.cmd .p{color:var(--turq);user-select:none}
+.copy{position:absolute;top:8px;right:8px;font:600 12.5px/1 var(--ui);background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:7px 9px;cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.2)}
+.run p{margin:0 0 8px}
+
+/* hardware */
+.hw{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+.hw figure{margin:0}
+.hw figure img{border-radius:16px;border:1px solid var(--line);background:#e9ecef}
+.hw figcaption{color:var(--dim);font-size:14px;margin-top:8px}
+.hwlist{padding:22px 24px}
+.hwlist .warn{background:var(--y-t);border:1px solid #f1dc9a;border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:15.5px}
+.hwlist ul{margin:0;padding:0;list-style:none}
+.hwlist li{padding:11px 0;border-top:1px solid var(--line);line-height:1.5}
+.hwlist li:first-child{border-top:0;padding-top:0}
+.hwlist li b{display:block}
+
+/* EAD */
+.ead{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;align-items:start}
+.quote{background:var(--navy);color:#fff;border-radius:20px;padding:30px 28px;position:relative;margin:0}
+.quote p{font:600 clamp(24px,2.6vw,30px)/1.2 var(--disp);font-stretch:90%;letter-spacing:-.015em;margin:0 0 18px}
+.quote footer{color:#9fc3d6;font-size:14.5px}
+.quote .note{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);color:#b7d2e2;font-size:14.5px;line-height:1.5}
+.done,.plan{display:inline-flex;align-items:center;gap:6px;font:700 12.5px/1 var(--ui);padding:5px 8px;border-radius:6px;margin-right:8px;vertical-align:1px}
+.done{background:var(--ok-t);color:#0f6b40}.plan{background:var(--y-t);color:#7a5a00}
+
+/* limits */
+.limits{padding:8px 0}
+.limits li{list-style:none;display:grid;grid-template-columns:28px 1fr;gap:12px;padding:16px 24px;border-top:1px solid var(--line);line-height:1.55}
+.limits li:first-child{border-top:0}
+.limits svg{width:22px;height:22px;color:var(--o);margin-top:2px}
+.limits ul{margin:0;padding:0}
+
+/* footer */
+.foot{margin-top:72px;background:var(--navy);color:#b7d2e2;font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;padding-top:28px;padding-bottom:28px}
+.foot b{color:#fff;font-weight:600}
+.foot a{color:#9fd8ee}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:44px}
+  .head{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;row-gap:30px}
+  .steps li:nth-child(2) .min::after{display:none}
+  .flow{grid-template-columns:1fr;gap:6px;padding:20px}
+  .arrow svg{transform:rotate(90deg)}
+  .hw,.ead,.run{grid-template-columns:1fr}
+  .row{grid-template-columns:120px minmax(0,1fr)}
+  .row .go{grid-column:2;justify-self:start;text-align:left}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .brand small{display:none}
+  .toc{display:none}
+  section{padding-top:48px}
+  .status{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .steps .min::after{display:none}
+  .steps li{padding:0}
+  .listen .wrap{grid-template-columns:1fr;gap:12px}
+  .row{grid-template-columns:1fr;gap:10px;padding:18px}
+  .row .go{grid-column:1}
+  .tbl{font-size:15px}
+  .tbl thead{display:none}
+  .tbl tr{display:block;padding:14px 16px;border-top:1px solid var(--line)}
+  .tbl tr:first-child{border-top:0}
+  .tbl td{display:block;padding:0;border:0;width:auto!important}
+  .tbl td+td{margin-top:6px;color:var(--mut)}
+  .deck{padding:10px}
+  p code,td code,li code{white-space:normal;word-break:break-word}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+@media print{.bar,.listen,.deck .screen,.copy{display:none}.hero{background:#fff;color:#000}.hero .lede{color:#333}body{background:#fff}.panel,.st{box-shadow:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#start">Skip to the page</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="design/logo-icon-192.png" alt="" width="32" height="32">TurtleNet <small>For judges</small></a>
+    <nav class="toc" aria-label="Sections">
+      <a href="#deck">Presentation</a>
+      <a href="#status">Status</a>
+      <a href="#check">3-minute check</a>
+      <a href="#proof">Proof</a>
+      <a href="#how">How it works</a>
+      <a href="#code">Code</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#ead">EAD feedback</a>
+      <a href="#limits">Limits</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap" id="start">
+    <div>
+      <ul class="kicker" aria-label="About this entry">
+        <li>Tatweer Hackathon Ed. 2, Environment track</li>
+        <li>Team MK Impact</li>
+        <li>Reviewed by EAD experts</li>
+      </ul>
+      <h1>TurtleNet</h1>
+      <p class="lede">Robotic turtles that listen to the Marawah and Al Yasat marine reserves, and a dashboard that turns what they hear into located, human-confirmed alerts for rangers.</p>
+      <div class="cta">
+        <a class="btn primary" href="dashboard/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14l3-3 3 2 4-5"/><path d="M8 21h8"/></svg>Open the live dashboard</a>
+        <a class="btn sun" href="https://youtu.be/5wm_UKLNVGQ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Final video <span class="t">2:40</span></a>
+        <a class="btn ghost" href="https://youtu.be/sUqr9YB4o08"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Demo video <span class="t">1:24</span></a>
+      </div>
+      <div class="more">
+        <a href="#deck">Presentation, 8 slides</a>
+        <a href="deck/ar.html" lang="ar">العرض بالعربية</a>
+        <a href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/evidence/TurtleNet-Evidence-Pack.pdf">Evidence Pack (PDF)</a>
+        <a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/partnership-proof">Partnership proof (EAD)</a>
+        <a href="https://github.com/krmqnx/TurtleNet---MK-Impact">GitHub repository</a>
+      </div>
+    </div>
+    <figure class="pod">
+      <img src="design/renders/turtle-pod-final.jpg" alt="Design render of the TurtleNet turtle pod from four views, with its oil sensor, hydrophones, thrusters, sonar, probe bay, antenna and tether labelled" width="1172" height="659">
+      <figcaption><span>The turtle pod design</span><b>Render, not built yet</b></figcaption>
+    </figure>
+  </div>
+  <div class="listen" aria-hidden="true">
+    <div class="wrap">
+      <p><b>What a turtle listens for</b>Illustration of a spectrogram, the kind of picture the Sound Lab reads.</p>
+      <div class="spec"><canvas id="spec"></canvas><div class="ax"><span class="k2">dolphin whistles</span><span class="k3">clicks</span><span class="k1">engine tones</span></div></div>
+    </div>
+  </div>
+</div>
+
 <main>
-<div class="card"><h2>Start here</h2><div class="btns">
-<a class="btn gold" href="https://youtu.be/5wm_UKLNVGQ">🎬 Final video</a>
-<a class="btn gold" href="https://youtu.be/sUqr9YB4o08">▶ Demo video (1:24)</a>
-<a class="btn gold" href="deck/">📊 Presentation (8 slides)</a>
-<a class="btn" href="deck/ar.html">العرض بالعربية</a>
-<a class="btn teal" href="dashboard/">Open the live dashboard</a>
-<a class="btn" href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/partnership-proof">Partnership proof (EAD)</a>
-<a class="btn" href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/evidence/TurtleNet-Evidence-Pack.pdf">Evidence Pack (PDF)</a>
-<a class="btn" href="https://github.com/krmqnx/TurtleNet---MK-Impact">GitHub repository</a></div></div>
+  <section id="deck">
+    <div class="wrap">
+      <div class="head">
+        <h2>Presentation</h2>
+        <p>Eight slides. Click the slides or use the arrow keys. Switch to Arabic any time.</p>
+      </div>
+      <div class="panel deck">
+        <div class="deckbar">
+          <div class="seg" role="group" aria-label="Presentation language">
+            <button type="button" data-src="deck/" aria-pressed="true">English</button>
+            <button type="button" data-src="deck/ar.html" aria-pressed="false" lang="ar">العربية</button>
+          </div>
+          <a class="btn line" id="deckfull" href="deck/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Open full screen</a>
+        </div>
+        <div class="screen"><iframe id="deckf" src="deck/" title="TurtleNet presentation" loading="lazy" allowfullscreen></iframe></div>
+        <div class="deckfoot">
+          <span class="hint">Also as PDF files in the repository.</span>
+          <a class="btn line" href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/TurtleNet-Presentation.pdf">PDF (English)</a>
+          <a class="btn line" href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/TurtleNet-Presentation-AR.pdf">PDF (Arabic)</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div class="card" id="deck"><h2>Presentation (8 slides)</h2><p style="margin:4px 0 12px;color:#5b6b7a">Click the slides or use the arrow keys. <a href="#deck" onclick="document.getElementById('deckf').src='deck/';return false">English</a> · <a href="#deck" onclick="document.getElementById('deckf').src='deck/ar.html';return false">العربية</a></p>
-<div style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#03111d"><iframe id="deckf" src="deck/" title="TurtleNet presentation" loading="lazy" allowfullscreen style="display:block;width:100%;height:100%;border:0"></iframe></div>
-<div class="btns" style="margin-top:12px"><a class="btn gold" href="deck/" target="_blank" rel="noopener">Open full screen</a><a class="btn" href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/TurtleNet-Presentation.pdf">PDF (English)</a><a class="btn" href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/TurtleNet-Presentation-AR.pdf">PDF (Arabic)</a></div></div>
+  <section id="status">
+    <div class="wrap">
+      <div class="head">
+        <h2>The honest status</h2>
+        <p>What is real, what is simulated for the demo, and what we have not built yet.</p>
+      </div>
+      <div class="status">
+        <div class="st real"><span class="tag"><i></i>Real and working</span>
+          <ul>
+            <li>The live dashboard, in English and Arabic</li>
+            <li>The Sound Lab AI on any recording</li>
+            <li>Real data: reserve outlines, depth, species records, 12 months of ship detections, live sea state</li>
+            <li>EAD expert feedback, 4 testers who used the live site, signed physics review</li>
+          </ul>
+        </div>
+        <div class="st sim"><span class="tag"><i></i>Simulated</span>
+          <ul>
+            <li>Turtle and buoy sensor readings</li>
+            <li>Boats and alerts in the demo scenarios</li>
+          </ul>
+        </div>
+        <div class="st no"><span class="tag"><i></i>Not built yet</span>
+          <ul>
+            <li>The physical turtles and buoy</li>
+            <li>Anything at sea</li>
+            <li>The oil sensor (research item)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div class="card"><h2>The honest status</h2><div class="grid">
-<div class="col ok"><h3>✅ Real and working</h3><ul><li>The live dashboard, in English and Arabic</li><li>The Sound Lab AI on any recording</li><li>Real data: reserve outlines, depth, species records, 12 months of ship detections, live sea state</li><li>EAD expert feedback, 4 testers who used the live site, signed physics review</li></ul></div>
-<div class="col sim"><h3>🟡 Simulated</h3><ul><li>Turtle and buoy sensor readings</li><li>Boats and alerts in the demo scenarios</li></ul></div>
-<div class="col no"><h3>❌ Not built yet</h3><ul><li>The physical turtles and buoy</li><li>Anything at sea</li><li>The oil sensor (research item)</li></ul></div></div></div>
+  <section id="check">
+    <div class="wrap">
+      <div class="head">
+        <h2>Check it yourself in 3 minutes</h2>
+        <p>Four short steps, in order. Nothing to install.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <div class="min"><b>0</b><span>minute</span></div>
+          <p class="do">Watch the <a href="https://youtu.be/5wm_UKLNVGQ">final video (2:40)</a>.</p>
+          <p class="see">The story of one turtle's day: 13 jobs, each shown next to the real dashboard.</p>
+        </li>
+        <li>
+          <div class="min"><b>1</b><span>minute</span></div>
+          <p class="do">Watch the <a href="https://youtu.be/sUqr9YB4o08">demo video (1:24)</a>.</p>
+          <p class="see">The whole loop: boat heard → second turtle confirms → ranger confirms → message to EAD.</p>
+        </li>
+        <li>
+          <div class="min"><b>2</b><span>minutes</span></div>
+          <p class="do">Open the <a href="dashboard/">dashboard</a>, then <b>Scenarios → Night boat in reserve</b>.</p>
+          <p class="see">Two turtles confirm, an emergency alert with coordinates and confidence, then press <b>Send to EAD + Coast Guard</b>.</p>
+        </li>
+        <li>
+          <div class="min"><b>3</b><span>minutes</span></div>
+          <p class="do">Open <b>Sound Lab</b> and upload one of our <a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/sound-lab-real-test/clips">39 real NOAA clips</a>.</p>
+          <p class="see">The AI labels it in your browser (boat / dolphin / ambient).</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-<div class="card"><h2>Check it yourself in 3 minutes</h2>
-<div class="step"><div class="n">1</div><div>Watch the <a href="https://youtu.be/sUqr9YB4o08">demo video</a>: boat heard → second turtle confirms → ranger confirms → message to EAD.</div></div>
-<div class="step"><div class="n">2</div><div>Open the <a href="dashboard/">dashboard</a> → <b>Scenarios → Night boat in reserve</b>. Watch two turtles confirm, then press <b>Send to EAD + Coast Guard</b>.</div></div>
-<div class="step"><div class="n">3</div><div>Open <b>Sound Lab</b> and upload one of our <a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/sound-lab-real-test/clips">39 real NOAA clips</a>. The AI labels it in your browser.</div></div></div>
+  <section id="proof">
+    <div class="wrap">
+      <div class="head">
+        <h2>Where each claim is proven</h2>
+        <p>Each claim links to the file behind it.</p>
+      </div>
+      <div class="panel proof">
+        <div class="row">
+          <div class="fig">61%<small>37 of 61 new recordings it had never heard</small></div>
+          <p class="claim">Sound Lab: 26 of 39 real recordings right blind (67%); 30 of 39 (77%) with the new small-boat rule (boats 5/12 → 9/12); <b>61% on 61 new recordings</b> it had never heard. <em>The 61% is the number we trust.</em></p>
+          <div class="go"><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/sound-lab-real-test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>Test, clips and script</a></div>
+        </div>
+        <div class="row">
+          <div class="fig">7<small>questions answered</small></div>
+          <p class="claim">EAD's marine experts reviewed TurtleNet and answered our 7 questions.</p>
+          <div class="go"><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/partnership-proof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>Partnership proof</a></div>
+        </div>
+        <div class="row">
+          <div class="fig">5<small>real people</small></div>
+          <p class="claim">5 real people reviewed or tried it.</p>
+          <div class="go"><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/user-testing/feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>Signed sheets and feedback</a></div>
+        </div>
+        <div class="row">
+          <div class="fig">8<small>calculations checked</small></div>
+          <p class="claim">The physics (energy, battery, pressure, tether, sound) is correct.</p>
+          <div class="go"><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>Signed physics review</a></div>
+        </div>
+        <div class="row">
+          <div class="fig">11<small>organisations</small></div>
+          <p class="claim">We contacted 11 organisations.</p>
+          <div class="go"><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/partnership/outreach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>Outreach log</a></div>
+        </div>
+        <div class="row">
+          <div class="fig"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><small>changed after feedback</small></div>
+          <p class="claim">We changed the system after feedback.</p>
+          <div class="go"><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/LEARNED.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>What we learned</a></div>
+        </div>
+        <div class="row">
+          <div class="fig">1<small>file with everything</small></div>
+          <p class="claim">Everything in one file.</p>
+          <div class="go"><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/evidence/TurtleNet-Evidence-Pack.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>Evidence Pack (PDF)</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div class="card"><h2>Where each claim is proven</h2><table><tr><th>Claim</th><th>Proof</th></tr>
-<tr><td>EAD's marine experts reviewed TurtleNet and answered our 7 questions</td><td><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/partnership-proof">Partnership proof</a></td></tr>
-<tr><td>Sound Lab: 26 of 39 real recordings right blind (67%); 30 of 39 (77%) with the new small-boat rule (boats 9/12); <b>61% on 61 new recordings</b> it had never heard</td><td><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/sound-lab-real-test">Test, clips and script</a></td></tr>
-<tr><td>5 real people reviewed or tried it</td><td><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/user-testing/feedback">Signed sheets and feedback</a></td></tr>
-<tr><td>The physics is correct</td><td><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf">Signed physics review</a></td></tr>
-<tr><td>We changed the system after feedback</td><td><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/LEARNED.md">What we learned</a></td></tr>
-<tr><td>We contacted 11 organisations</td><td><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/partnership/outreach">Outreach log</a></td></tr></table></div>
+  <section id="how">
+    <div class="wrap">
+      <div class="head">
+        <h2>How it works: data flow</h2>
+        <p>From a sound in the sea to a message for EAD. Each box names the file that does the work, and says if it is real or simulated today.</p>
+      </div>
+      <div class="panel">
+        <div class="flow">
+          <div class="col">
+            <div class="node"><b>4 turtle pods</b><span>Hydrophone and water sensors, readings every few seconds.</span><br><code>sim.js</code><br><span class="badge sim">Simulated</span></div>
+            <div class="node"><b>Any real recording</b><span>Upload a file or use the microphone.</span><br><span class="badge real">Real</span></div>
+            <div class="node sub"><b>Sound Lab</b><span>Gives a label and a confidence.</span><br><code>classifier.js</code><br><span class="badge real">Real</span></div>
+            <div class="node"><b>Real public data</b><span>OpenStreetMap, GEBCO, GBIF, Global Fishing Watch, Open-Meteo.</span><br><code>real.js</code>, <code>realui.js</code><br><span class="badge real">Real</span></div>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+          <div class="col">
+            <div class="node hub"><b>Dashboard in the browser</b><span>Map, alerts, agents and reports.</span><br><code>dashboard/js</code></div>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+          <div class="col ladder" aria-label="How an alert is confirmed, in order">
+            <div class="lv y"><i></i><div><b>1 turtle hears it: yellow</b></div></div>
+            <div class="join"></div>
+            <div class="lv o"><i></i><div><b>2nd turtle agrees: orange</b></div></div>
+            <div class="join"></div>
+            <div class="lv a"><i></i><div><b>Agents room</b><span>Checks AIS, the zone and the time of night. <code>agent.js</code>, <code>team.js</code></span></div></div>
+            <div class="join"></div>
+            <div class="lv r"><i></i><div><b>Ranger confirms: red</b></div></div>
+            <div class="join"></div>
+            <div class="lv out"><i></i><div><b>Message to EAD + Coast Guard</b><span>In the EAD alert format.</span></div></div>
+          </div>
+        </div>
+        <div class="flowkey"><span>Simulated parts are labelled in the dashboard too, on every card: Real, Ocean model or Simulated.</span></div>
+      </div>
 
-<div class="card"><h2>What EAD's experts told us, and what we changed</h2>
-<blockquote>"a very interesting and promising project" · EAD marine experts, 15 December 2026</blockquote>
-<table><tr><th>Experts said</th><th>We did</th></tr>
-<tr><td>No AIS does not prove illegal fishing</td><td>✅ Alerts say "possibly unauthorised vessel activity"</td></tr>
-<tr><td>Alerts need event type, coordinates, time, confidence, sensor readings</td><td>✅ Every alert to EAD and the Coast Guard uses this format</td></tr>
-<tr><td>Watch harmful algal blooms too</td><td>✅ Algal-bloom alert</td></tr>
-<tr><td>Use EAD's existing monitoring buoys</td><td>⏳ First deployment option, cost updated</td></tr>
-<tr><td>Eco-friendly moorings, fewer loose cables</td><td>⏳ Planned redesign</td></tr></table></div>
+      <h3 class="sub-h">How the data is structured</h3>
+      <div class="panel tblwrap">
+        <table class="tbl">
+          <thead><tr><th>Object</th><th>Fields</th><th>Where</th></tr></thead>
+          <tbody>
+            <tr><td>Turtle pod</td><td>id (A1…B4), buoy, position, depth, battery, tether, temperature, salinity, oxygen, pH, chlorophyll, turbidity, oil (UV), noise, state</td><td><code>dashboard/js/sim.js</code></td></tr>
+            <tr><td>Alert</td><td>id, level (yellow / orange / red), kind (boat, oil, water, species, fault), pod, title, detail, confidence, time, status, confirmed by</td><td><code>addAlert0</code> in <code>dashboard/js/sim.js</code></td></tr>
+            <tr><td>Alert sent out</td><td>event type, coordinates, date and time, confidence, sensor readings (the format EAD's experts asked for)</td><td><code>dashboard/js/app.js</code> (around line 55)</td></tr>
+            <tr><td>Sound Lab result</td><td>label (boat / dolphin / boat + dolphin / ambient), confidence, reason in words, features (band energy, engine tones, whistles, clicks, kurtosis, flatness)</td><td><code>classify</code> in <code>dashboard/js/classifier.js</code></td></tr>
+            <tr><td>Real data snapshot</td><td>reserve outlines, coastline, depth grid, species records, 12 months of ship detections</td><td><code>dashboard/js/real.js</code>, sources in <a href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/dashboard/DATA-SOURCES.md">DATA-SOURCES.md</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-<div class="card"><h2>Known limits</h2><ul>
-<li>The small-boat rule was written after seeing the test clips, so its 77% needed new recordings to confirm. On 61 new recordings (18 Dec) it scored 61%: that is the number we trust. Sound alone only ever says "possible vessel".</li>
-<li>No device built or tested at sea; costs are early estimates (4 turtles on an EAD buoy ≈ AED 2,920 plus a mounting kit).</li>
-<li>Thin oil sheens are hard to detect; the oil sensor is a research item.</li>
-<li>EAD gave expert feedback; no pilot has been agreed.</li></ul></div>
-</main><footer>Team MK Impact · Moaz Ibrahim &amp; Kareem Bahgat · Al Falah Academy · Tatweer Hackathon Edition 2, December 2026</footer>
-</body></html>
+  <section id="code">
+    <div class="wrap">
+      <div class="head">
+        <h2>What is new in the code, and where to see it</h2>
+        <p>The parts we wrote ourselves, with the file and line to open.</p>
+      </div>
+      <div class="panel tblwrap">
+        <table class="tbl wide">
+          <thead><tr><th>What is new</th><th>Where</th></tr></thead>
+          <tbody>
+            <tr><td>Sound Lab that runs in any browser with no library: engine tones, dolphin whistles, a <b>small-boat rule</b> (steady broadband hiss) and a <b>dolphin click-train detector</b>, each explained in words</td><td><code>dashboard/js/classifier.js</code> (rules around lines 85–100)</td></tr>
+            <tr><td>Sound alone never confirms a boat: small boats say "possible vessel", at most 70% confidence, as EAD advised</td><td>Same file, small-boat rule</td></tr>
+            <tr><td><b>Two turtles must agree</b> before an alert turns orange, then a <b>person</b> confirms before it turns red</td><td><code>dashboard/js/fleet.js</code> (around line 174: "confirmed by 2 turtles"), <code>dashboard/js/sim.js</code> (scenarios and <code>confirmAlert</code>)</td></tr>
+            <tr><td>Alerts leave in <b>EAD's format</b> (type, coordinates, time, confidence, readings)</td><td><code>dashboard/js/app.js</code></td></tr>
+            <tr><td>Agents that check AIS, the zone and the time of night, and say "possibly unauthorised", never "illegal"</td><td><code>dashboard/js/agent.js</code></td></tr>
+            <tr><td>Real public data joined with the simulated turtles, every card tagged Real / Ocean model / Simulated</td><td><code>dashboard/js/realui.js</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h">Run it yourself</h3>
+      <div class="run">
+        <div class="panel">
+          <p><b>The dashboard</b> is a static website (HTML, CSS, plain JavaScript, Leaflet maps): no server, no build step, no keys. From the repo root:</p>
+          <div class="cmd"><span class="p">$ </span><span class="c">python3 -m http.server 8000</span><button class="copy" type="button">Copy</button></div>
+          <p>Then open <a href="http://localhost:8000/dashboard/">http://localhost:8000/dashboard/</a></p>
+          <ul>
+            <li><code>sim.js</code> simulates the turtles and the demo scenarios</li>
+            <li><code>app.js</code> draws the pages and alerts</li>
+            <li><code>classifier.js</code> is the Sound Lab</li>
+            <li><code>agent.js</code> and <code>team.js</code> are the rule-based AI agents (each step is shown, and a ranger approves anything that leaves the reserve)</li>
+            <li><code>realui.js</code> shows the real data; <code>i18n.js</code> switches English and Arabic</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <p><b>Re-run the Sound Lab test</b> (Node 18+):</p>
+          <div class="cmd"><span class="p">$ </span><span class="c">node evidence/sound-lab-real-test/run.js evidence/sound-lab-real-test/sel.tsv evidence/sound-lab-real-test/clips/</span><button class="copy" type="button">Copy</button></div>
+          <p>Result: 32 of 39 with today's classifier.</p>
+          <p>The 61-clip test and the YAMNet test have their own instructions in <a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/sound-lab-real-test/third-test">third-test</a> and <a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/sound-lab-real-test/pretrained-yamnet">pretrained-yamnet</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hardware">
+    <div class="wrap">
+      <div class="head">
+        <h2>Hardware: what exists today</h2>
+        <p>No turtle pod or buoy has been built or put in the sea yet. This is what we have for the hardware.</p>
+      </div>
+      <div class="hw">
+        <figure>
+          <img src="design/renders/system-concept-early-web.jpg" alt="Early concept render of one buoy at the surface with four turtle pods tethered near the seabed, with the solar panel, oil sensors, cables and anchor labelled" width="1400" height="788" loading="lazy">
+          <figcaption>Early system concept render: one buoy with 4 tethered turtle pods. Not built; details may change. More in <a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/design/renders">design/renders</a> and the <a href="./">scroll tour</a> of the pod coming apart.</figcaption>
+        </figure>
+        <div class="panel hwlist">
+          <p class="warn">There is <b>no video of hardware working</b>, because no hardware exists yet.</p>
+          <ul>
+            <li><b>Designs</b><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/design/renders">Turtle pod renders</a>, <a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/design/3d-models">3D models (GLB)</a>, and the <a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/design-history">design history</a> with every change and why.</li>
+            <li><b>Checked numbers</b>Our 8 physics calculations (energy, battery, pressure, tether, sound, oil sensor), <a href="https://github.com/krmqnx/TurtleNet---MK-Impact/blob/main/evidence/scientific-review/TurtleNet-Physics-Review-Signed-2026-12-14.pdf">signed by a physics teacher</a>.</li>
+            <li><b>Parts and costs</b>The <a href="https://github.com/krmqnx/TurtleNet---MK-Impact#%EF%B8%8F-device-concept">device concept and key numbers</a> and <a href="https://github.com/krmqnx/TurtleNet---MK-Impact#-feasibility-cost-and-deployment">costs</a> in the README.</li>
+            <li><b>What already works with real sound</b>The Sound Lab software, tested on 100 real underwater recordings (<a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/evidence/sound-lab-real-test">tests</a>).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ead">
+    <div class="wrap">
+      <div class="head">
+        <h2>What EAD's experts told us, and what we changed</h2>
+        <p>Expert feedback by email on 15 December 2026. They reviewed the idea; no pilot has been agreed.</p>
+      </div>
+      <div class="ead">
+        <blockquote class="quote">
+          <p>"a very interesting and promising project"</p>
+          <footer>EAD marine experts, 15 December 2026</footer>
+          <div class="note"><a href="https://github.com/krmqnx/TurtleNet---MK-Impact/tree/main/partnership-proof" style="color:#9fd8ee">Read the full feedback</a></div>
+        </blockquote>
+        <div class="panel tblwrap">
+          <table class="tbl">
+            <thead><tr><th>Experts said</th><th>We did</th></tr></thead>
+            <tbody>
+              <tr><td>No AIS does not prove illegal fishing</td><td><span class="done">Done</span>Alerts say "possibly unauthorised vessel activity"</td></tr>
+              <tr><td>Alerts need event type, coordinates, time, confidence, sensor readings</td><td><span class="done">Done</span>Every alert to EAD and the Coast Guard uses this format</td></tr>
+              <tr><td>Watch harmful algal blooms too</td><td><span class="done">Done</span>Algal-bloom alert</td></tr>
+              <tr><td>Use EAD's existing monitoring buoys</td><td><span class="plan">Planned</span>First deployment option, cost updated</td></tr>
+              <tr><td>Eco-friendly moorings, fewer loose cables</td><td><span class="plan">Planned</span>Planned redesign</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <div class="head">
+        <h2>Known limits</h2>
+        <p>We would rather you hear them from us.</p>
+      </div>
+      <div class="panel limits"><ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg><span>The small-boat rule was written after seeing the test clips, so its 77% needed new recordings to confirm. On 61 new recordings (18 Dec) it scored <b>61%</b>: that is the number we trust. Sound alone only ever says "possible vessel".</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg><span>No device built or tested at sea; costs are early estimates (4 turtles on an EAD buoy ≈ AED 2,920 plus a mounting kit).</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg><span>Thin oil sheens are hard to detect; the oil sensor is a research item.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg><span>EAD gave expert feedback; no pilot has been agreed.</span></li>
+      </ul></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span><b>Team MK Impact</b>, Moaz Ibrahim &amp; Kareem Bahgat, Al Falah Academy</span>
+    <span>Tatweer Hackathon Edition 2, December 2026 · <a href="https://github.com/krmqnx/TurtleNet---MK-Impact">GitHub repository</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Presentation language switch
+  var frame=document.getElementById('deckf'),full=document.getElementById('deckfull');
+  document.querySelectorAll('.seg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      frame.src=b.dataset.src;full.href=b.dataset.src;
+    });
+  });
+
+  // Copy buttons
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=btn.parentNode.querySelector('.c').textContent;
+      var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1500)};
+      if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}
+    });
+  });
+
+  // Highlight the section in view
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}});
+    },{rootMargin:'-40% 0px -55% 0px'});
+    links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
+  }
+
+  // Illustrative spectrogram: engine tones (low steady lines), whistles (rising curves), click trains (short columns)
+  var c=document.getElementById('spec');if(!c||!c.getContext)return;
+  var ctx=c.getContext('2d'),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),t=0,col=0;
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){var r=c.getBoundingClientRect();W=Math.max(1,Math.round(r.width*dpr));H=Math.max(1,Math.round(r.height*dpr));c.width=W;c.height=H;ctx.fillStyle='#041d36';ctx.fillRect(0,0,W,H);for(var i=0;i<W;i+=2){column(i)}}
+  function lerp(a,b,k){return a+(b-a)*k}
+  function colr(v){ // navy -> teal -> sun
+    v=Math.max(0,Math.min(1,v));var a,b,k;
+    if(v<.55){a=[4,29,54];b=[22,194,176];k=v/.55}else{a=[22,194,176];b=[255,200,61];k=(v-.55)/.45}
+    return 'rgb('+Math.round(lerp(a[0],b[0],k))+','+Math.round(lerp(a[1],b[1],k))+','+Math.round(lerp(a[2],b[2],k))+')';
+  }
+  function hash(n){var x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)}
+  function column(x){
+    col++;var s=col*.02,rows=Math.ceil(H/2);
+    var boat=(Math.sin(s*.35)+1)/2;                       // engine passes by
+    var wPhase=(s*1.1)%7, whistle=wPhase<2.4;              // a whistle every so often
+    var wY=.42-.30*Math.sin(wPhase/2.4*Math.PI)+.06*Math.sin(wPhase*5); // up-and-down whistle contour
+    var click=(col%19)<2 && Math.sin(s*.45)>.35;             // click trains
+    for(var j=0;j<rows;j++){
+      var y=j/rows, v=.02+.13*Math.pow(hash(col*7.3+j*1.7),3)+.06*y;
+      [.92,.86,.80,.74].forEach(function(h,i){v+=boat*(.75-i*.13)*Math.exp(-Math.pow((y-h)*90,2))});
+      v+=boat*.18*(y>.6?(y-.6):0);
+      if(whistle){v+=.95*Math.exp(-Math.pow((y-wY)*60,2))+.3*Math.exp(-Math.pow((y-wY/2)*70,2))}
+      if(click&&y>.28&&y<.62){v+=(.25+.35*hash(col+j))*(1-Math.abs(y-.45)*3)}
+      ctx.fillStyle=colr(v);ctx.fillRect(x,j*2,2,2);
+    }
+  }
+  function step(){
+    if(document.hidden){requestAnimationFrame(step);return}
+    t++; if(t%2===0){ctx.drawImage(c,-2,0);column(W-2)}
+    requestAnimationFrame(step);
+  }
+  size();
+  var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(size,150)});
+  if(!still)requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>
