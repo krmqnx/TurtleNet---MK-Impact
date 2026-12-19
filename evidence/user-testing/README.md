@@ -18,3 +18,5 @@ Each tester agreed to their name and signed sheet being published.
 ## Demo video
 
 The working prototype in action (real screen recording of the live dashboard, 15 Dec 2026): [YouTube](https://youtu.be/sUqr9YB4o08) · [MP4 copy](../demo-video/TurtleNet-Prototype-Demo.mp4) · [raw screen recording](../demo-video/raw-dashboard-screen-recording.mp4).
+
+> **Note (19 Dec 2026):** the signed tester sheets also mention our sister project Hala Dhafra at `hala-dhafra-store.netlify.app`. That store now runs at **https://hala-dhafra.pages.dev** (moved after our free Netlify credits ran out).
