@@ -24,6 +24,12 @@ Tatweer Hackathon Edition 2 (2026) · **Track 1: Environment**
 > **✅ Reviewed by experts at the Environment Agency – Abu Dhabi (EAD):** *"a very interesting and promising project."* (15 December 2026)<br>
 > → [Partnership proof](partnership-proof/) · [Expert feedback (PDF)](evidence/partnership/ead/05-2026-12-15-EAD-Expert-Feedback.pdf) · [Every email with EAD (PDF)](evidence/partnership/ead/06-EAD-Email-Exchange-8-15-Dec-2026.pdf)
 
+> ## ⏸️ Status (28 December 2026): on hold
+> - TurtleNet was submitted to Track 1: Environment of Tatweer Hackathon Edition 2. It did **not** reach the final top 10.
+> - On 22 December 2026 we presented TurtleNet to a marine water-quality expert at **EAD**. EAD said the biggest value would be **detecting oil leaks near ports and marinas**, offered sample buoy data under a data-use agreement, and connected us with the company that operates its buoys for technical support.
+> - The project is **paused for now** while we focus on school. If we continue, we will narrow TurtleNet to **oil-leak detection only**, on existing buoys.
+> - The repository stays public as a record of what we built.
+
 > **Honest status:** a student hackathon project. The **dashboard and Sound Lab are real and working**; the turtle sensor data and alerts in the demo are **simulated**, and no device is at sea.
 
 ### The problem
